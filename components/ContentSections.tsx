@@ -166,7 +166,7 @@ const ContentSections = () => {
             Join hundreds of madrasahs using Madarisuna to streamline operations and engage parents
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="https://app.madarisuna.com" className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
+            <a href="https://app.madarisuna.com/signup" className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
               Start for free
             </a>
             <button className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-md active:scale-95" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--internal-color-subtle-stroke)' }}>

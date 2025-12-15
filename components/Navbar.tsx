@@ -41,14 +41,14 @@ const Navbar = () => {
           {/* Right Side CTAs - Desktop */}
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href="#signin"
+              href="https://app.madarisuna.com/login"
               className="text-[15px] font-medium transition-colors duration-200"
               style={{ color: 'var(--text-primary)' }}
             >
               Sign in
             </a>
             <a
-              href="#getstarted"
+              href="https://app.madarisuna.com/signup"
               className="px-5 py-2.5 text-[15px] font-medium rounded-lg transition-all duration-200"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
             >

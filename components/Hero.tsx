@@ -52,7 +52,7 @@ const Hero = () => {
         {/* CTA Buttons */}
         <div className="flex items-center justify-center gap-3 mt-6 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
           {/* Primary CTA - Black Button */}
-          <a href="https://app.madarisuna.com" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-3 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-3.5 max-lg:text-base" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)', borderColor: 'var(--button-primary)' }}>
+          <a href="https://app.madarisuna.com/signup" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-3 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-3.5 max-lg:text-base" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)', borderColor: 'var(--button-primary)' }}>
             Start for free
           </a>
 
