@@ -56,7 +56,7 @@ export default function Home() {
             ]
           }
         ]}
-        copyright="All Rights Reserved © 2024 Madarisuna"
+        copyright="All Rights Reserved © 2025 Madarisuna"
         credits={{
           text: "Built with ❤️ for Islamic Education",
           link: "#"
