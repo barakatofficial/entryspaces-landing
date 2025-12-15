@@ -18,27 +18,27 @@ interface FooterProps {
 
 const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, credits }: FooterProps) => {
   return (
-    <footer className="w-full px-8 py-12" style={{ backgroundColor: 'var(--bg-primary)', borderTop: '1px solid var(--border)' }}>
+    <footer className="w-full px-8 py-12" style={{ backgroundColor: 'var(--internal-color-primary-foreground)', borderTop: '1px solid var(--internal-color-strong-stroke)' }}>
       <div className="w-full max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           {/* Left Container - Brand */}
           <div className="lg:col-span-2">
             {/* Brand Name */}
-            <h4 className="text-xl font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+            <h4 className="text-xl font-semibold mb-4" style={{ color: 'var(--color-white-100)' }}>
               {brandName}
             </h4>
 
             {/* Tagline */}
-            <p className="leading-relaxed mb-6 max-w-md" style={{ color: 'var(--text-secondary)' }}>
+            <p className="leading-relaxed mb-6 max-w-md" style={{ color: 'var(--color-white-700)' }}>
               {tagline}
             </p>
 
             {/* CTA Button */}
             <a
-              href={ctaLink}
-              className="inline-block px-6 py-3 font-medium rounded-lg transition-all duration-200"
-              style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
+              href="https://app.madarisuna.com"
+              className="inline-block px-6 py-3 font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95"
+              style={{ backgroundColor: 'var(--color-white-100)', color: 'var(--color-black-100)' }}
             >
               {ctaText}
             </a>
@@ -47,7 +47,7 @@ const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, cre
           {/* Links Sections */}
           {sections.map((section, index) => (
             <div key={index}>
-              <h5 className="text-sm font-semibold mb-4" style={{ color: 'var(--text-primary)' }}>
+              <h5 className="text-sm font-semibold mb-4" style={{ color: 'var(--color-white-100)' }}>
                 {section.title}
               </h5>
               <div className="space-y-3">
@@ -57,8 +57,8 @@ const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, cre
                       href={link.href}
                       target={link.external ? '_blank' : undefined}
                       rel={link.external ? 'noopener noreferrer' : undefined}
-                      className="transition-colors duration-200 block text-sm"
-                      style={{ color: 'var(--text-secondary)' }}
+                      className="transition-colors duration-200 block text-sm hover:text-white"
+                      style={{ color: 'var(--color-white-700)' }}
                     >
                       {link.text}
                     </a>
@@ -70,8 +70,8 @@ const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, cre
         </div>
 
         {/* Bottom Section */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style={{ borderTop: '1px solid var(--border)' }}>
-          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4" style={{ borderTop: '1px solid var(--internal-color-strong-stroke)' }}>
+          <p className="text-sm" style={{ color: 'var(--color-white-700)' }}>
             {copyright}
           </p>
           {credits && (
@@ -79,8 +79,8 @@ const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, cre
               href={credits.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm transition-colors duration-200"
-              style={{ color: 'var(--text-secondary)' }}
+              className="text-sm transition-colors duration-200 hover:text-white"
+              style={{ color: 'var(--color-white-700)' }}
             >
               {credits.text}
             </a>

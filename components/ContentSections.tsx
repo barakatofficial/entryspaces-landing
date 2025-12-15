@@ -1,127 +1,81 @@
 'use client';
 
 const ContentSections = () => {
-  const features = [
-    {
-      title: 'Student Management',
-      description: 'Comprehensive student profiles with attendance tracking, progress monitoring, and detailed academic records all in one place.',
-      icon: '📚'
-    },
-    {
-      title: 'Parent Portal',
-      description: 'Keep parents engaged with real-time updates, instant notifications, and transparent communication channels.',
-      icon: '👥'
-    },
-    {
-      title: 'Smart Attendance',
-      description: 'Automated attendance tracking with pattern recognition, alerts for absences, and detailed reporting.',
-      icon: '✓'
-    },
-    {
-      title: 'Analytics & Reports',
-      description: 'Data-driven insights with customizable reports, trend analysis, and performance metrics at your fingertips.',
-      icon: '📊'
-    }
-  ];
-
   const testimonials = [
     {
-      quote: "Madarisuna has completely transformed how we manage our madrasah. What used to take hours now takes minutes.",
+      quote: "Madarisuna has completely transformed how we manage our madrasah. What used to take hours now takes minutes. The parent portal has been a game-changer for engagement.",
       author: "Ahmed Rahman",
-      role: "Principal",
-      organization: "Sheffield Madrasah"
+      role: "Principal, Sheffield Madrasah"
     },
     {
-      quote: "The parent portal has been a game-changer. Parents are more engaged and we've seen attendance improve significantly.",
+      quote: "Finally, a system built specifically for madrasahs. The support team understands our needs perfectly, and the attendance tracking has improved our operations significantly.",
       author: "Fatima Khan",
-      role: "Administrator",
-      organization: "Green Lane Institute"
+      role: "Administrator, Green Lane Institute"
     },
     {
-      quote: "Finally, a system built specifically for madrasahs. The support team understands our needs perfectly.",
+      quote: "The analytics and reporting features give us insights we never had before. We can now make data-driven decisions that truly benefit our students and community.",
       author: "Yusuf Ali",
-      role: "Director",
-      organization: "Al-Furqan Academy"
+      role: "Director, Al-Furqan Academy"
     }
   ];
 
   return (
     <>
-      {/* Features Section */}
-      <section className="relative py-20 md:py-24" style={{ backgroundColor: 'var(--bg-primary)' }}>
-        {/* Vertical border lines */}
-        <div className="absolute inset-0 max-w-[1600px] mx-auto pointer-events-none">
-          <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-px hidden md:block" style={{
-            backgroundColor: 'var(--internal-color-subtle-stroke)'
-          }}></div>
-          <div className="absolute right-6 md:right-12 lg:right-16 top-0 bottom-0 w-px hidden md:block" style={{
-            backgroundColor: 'var(--internal-color-subtle-stroke)'
-          }}></div>
-        </div>
-
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-[36px] md:text-[44px] lg:text-[48px] font-bold leading-[1.1] tracking-[-0.02em] mb-4" style={{ color: 'var(--text-primary)' }}>
-              Everything you need
-            </h2>
-            <p className="text-[18px] md:text-[20px] leading-[1.5] max-w-[700px] mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              Powerful features designed specifically for Islamic education management
-            </p>
-          </div>
-
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-[1000px] mx-auto">
-            {features.map((feature, index) => (
-              <div key={index} className="text-left">
-                <div className="text-[32px] mb-4">{feature.icon}</div>
-                <h3 className="text-[20px] md:text-[24px] font-semibold mb-3" style={{ color: 'var(--text-primary)' }}>
-                  {feature.title}
-                </h3>
-                <p className="text-[16px] leading-[1.6]" style={{ color: 'var(--text-secondary)' }}>
-                  {feature.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Testimonials Section */}
-      <section className="relative py-20 md:py-24" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+      <section className="relative py-20 md:py-24 border-b" style={{
+        backgroundColor: 'var(--bg-primary)',
+        borderColor: 'var(--internal-color-subtle-stroke)'
+      }}>
         {/* Vertical border lines */}
         <div className="absolute inset-0 max-w-[1600px] mx-auto pointer-events-none">
-          <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-px hidden md:block" style={{
+          <div className="absolute left-4 md:left-12 lg:left-16 top-0 bottom-0 w-px" style={{
             backgroundColor: 'var(--internal-color-subtle-stroke)'
           }}></div>
-          <div className="absolute right-6 md:right-12 lg:right-16 top-0 bottom-0 w-px hidden md:block" style={{
+          <div className="absolute right-4 md:right-12 lg:right-16 top-0 bottom-0 w-px" style={{
             backgroundColor: 'var(--internal-color-subtle-stroke)'
           }}></div>
         </div>
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16">
+
+        {/* Grey background - contained within vertical lines */}
+        <div className="absolute inset-0 max-w-[1600px] mx-auto">
+          <div
+            className="absolute top-0 bottom-0 left-4 md:left-12 lg:left-16 right-4 md:right-12 lg:right-16"
+            style={{
+              backgroundColor: 'var(--bg-secondary)'
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-12 lg:px-16">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-[36px] md:text-[44px] lg:text-[48px] font-bold leading-[1.1] tracking-[-0.02em] mb-4" style={{ color: 'var(--text-primary)' }}>
-              Trusted by educators
-            </h2>
-            <p className="text-[18px] md:text-[20px] leading-[1.5] max-w-[700px] mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              See what madrasahs are saying about Madarisuna
+          <div className="mb-16 px-4 md:px-0">
+            <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
+              <span className="font-bold">Trusted by educators.</span> See what madrasahs are saying about Madarisuna.
             </p>
           </div>
 
           {/* Testimonials Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-[1100px] mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
             {testimonials.map((testimonial, index) => (
-              <div key={index} className="p-8 rounded-2xl" style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border)' }}>
-                <p className="text-[16px] leading-[1.6] mb-6 italic" style={{ color: 'var(--text-primary)' }}>
+              <div
+                key={index}
+                className="p-8 rounded-lg opacity-0 animate-fadeInUp"
+                style={{
+                  backgroundColor: 'var(--bg-primary)',
+                  border: '1px solid var(--internal-color-subtle-stroke)',
+                  animationDelay: `${index * 100}ms`,
+                  animationFillMode: 'forwards'
+                }}
+              >
+                <p className="text-[15px] md:text-[16px] leading-[1.6] mb-6" style={{ color: 'var(--text-secondary)' }}>
                   "{testimonial.quote}"
                 </p>
-                <div className="pt-4" style={{ borderTop: '1px solid var(--border)' }}>
-                  <p className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                <div className="pt-4" style={{ borderTop: '1px solid var(--internal-color-subtle-stroke)' }}>
+                  <p className="text-[14px] font-medium" style={{ color: 'var(--text-primary)' }}>
                     {testimonial.author}
                   </p>
-                  <p className="text-[14px]" style={{ color: 'var(--text-secondary)' }}>
-                    {testimonial.role}, {testimonial.organization}
+                  <p className="text-[13px] mt-1" style={{ color: 'var(--text-secondary)' }}>
+                    {testimonial.role}
                   </p>
                 </div>
               </div>
@@ -131,80 +85,95 @@ const ContentSections = () => {
       </section>
 
       {/* Pricing Section */}
-      <section className="relative py-20 md:py-24" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <section className="relative py-20 md:py-24 border-b" style={{
+        backgroundColor: 'var(--bg-primary)',
+        borderColor: 'var(--internal-color-subtle-stroke)'
+      }}>
         {/* Vertical border lines */}
         <div className="absolute inset-0 max-w-[1600px] mx-auto pointer-events-none">
-          <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-px hidden md:block" style={{
+          <div className="absolute left-4 md:left-12 lg:left-16 top-0 bottom-0 w-px" style={{
             backgroundColor: 'var(--internal-color-subtle-stroke)'
           }}></div>
-          <div className="absolute right-6 md:right-12 lg:right-16 top-0 bottom-0 w-px hidden md:block" style={{
+          <div className="absolute right-4 md:right-12 lg:right-16 top-0 bottom-0 w-px" style={{
             backgroundColor: 'var(--internal-color-subtle-stroke)'
           }}></div>
         </div>
-        <div className="max-w-[1280px] mx-auto px-6 md:px-12 lg:px-16">
+
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-12 lg:px-16">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-[36px] md:text-[44px] lg:text-[48px] font-bold leading-[1.1] tracking-[-0.02em] mb-4" style={{ color: 'var(--text-primary)' }}>
-              Simple, transparent pricing
-            </h2>
-            <p className="text-[18px] md:text-[20px] leading-[1.5] max-w-[700px] mx-auto" style={{ color: 'var(--text-secondary)' }}>
-              One plan that includes everything you need
+          <div className="mb-16 px-4 md:px-0">
+            <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
+              <span className="font-bold">Simple, transparent pricing.</span> One plan that includes everything you need.
             </p>
           </div>
 
           {/* Pricing Card */}
-          <div className="max-w-[600px] mx-auto rounded-2xl p-10" style={{ backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border)' }}>
+          <div className="w-full mx-auto rounded-lg p-8 md:p-10" style={{
+            backgroundColor: 'var(--internal-color-secondary-background)',
+            border: '1px solid var(--internal-color-subtle-stroke)'
+          }}>
             <div className="text-center mb-8">
               <div className="mb-2">
-                <span className="text-[56px] md:text-[64px] font-bold" style={{ color: 'var(--text-primary)' }}>£30</span>
-                <span className="text-[20px] ml-2" style={{ color: 'var(--text-secondary)' }}>per month</span>
+                <span className="text-[48px] md:text-[56px] font-bold" style={{ color: 'var(--text-primary)' }}>£30</span>
+                <span className="text-[18px] md:text-[20px] ml-2" style={{ color: 'var(--text-secondary)' }}>per month</span>
               </div>
-              <p className="text-[16px]" style={{ color: 'var(--text-secondary)' }}>14-day free trial • No credit card required</p>
+              <p className="text-[14px] md:text-[15px]" style={{ color: 'var(--text-secondary)' }}>14-day free trial • No credit card required</p>
             </div>
 
-            <ul className="space-y-4 mb-8">
+            <ul className="space-y-3 md:space-y-4 mb-8">
               {['Unlimited students', 'Attendance tracking', 'Parent portal & notifications', 'Progress reports', 'Analytics & insights', 'Email & SMS support', 'Mobile app access', 'Data export'].map((feature, index) => (
-                <li key={index} className="flex items-start text-[15px]" style={{ color: 'var(--text-primary)' }}>
+                <li key={index} className="flex items-start text-[14px] md:text-[15px]" style={{ color: 'var(--text-primary)' }}>
                   <span className="mr-3 flex-shrink-0 mt-0.5" style={{ color: 'var(--text-primary)' }}>✓</span>
                   <span>{feature}</span>
                 </li>
               ))}
             </ul>
 
-            <button className="w-full py-3 text-[16px] font-medium rounded-lg transition-all duration-200" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
+            <a href="https://app.madarisuna.com" className="w-full py-3 text-[15px] md:text-[16px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center block" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
               Start free trial
-            </button>
+            </a>
           </div>
         </div>
       </section>
 
       {/* Final CTA Section */}
-      <section className="relative py-20 md:py-32" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+      <section className="relative py-20 md:py-32" style={{ backgroundColor: 'var(--bg-primary)' }}>
         {/* Vertical border lines */}
-        <div className="absolute inset-0 max-w-[1600px] mx-auto pointer-events-none">
-          <div className="absolute left-6 md:left-12 lg:left-16 top-0 bottom-0 w-px hidden md:block" style={{
+        <div className="absolute inset-0 max-w-[1600px] mx-auto pointer-events-none z-20">
+          <div className="absolute left-4 md:left-12 lg:left-16 top-0 bottom-0 w-px" style={{
             backgroundColor: 'var(--internal-color-subtle-stroke)'
           }}></div>
-          <div className="absolute right-6 md:right-12 lg:right-16 top-0 bottom-0 w-px hidden md:block" style={{
+          <div className="absolute right-4 md:right-12 lg:right-16 top-0 bottom-0 w-px" style={{
             backgroundColor: 'var(--internal-color-subtle-stroke)'
           }}></div>
         </div>
-        <div className="max-w-[800px] mx-auto px-6 md:px-12 lg:px-16 text-center">
-          <h2 className="text-[40px] md:text-[52px] lg:text-[56px] font-bold leading-[1.1] tracking-[-0.02em] mb-6" style={{ color: 'var(--text-primary)' }}>
+
+        {/* Grey background - contained within vertical lines */}
+        <div className="absolute inset-0 max-w-[1600px] mx-auto">
+          <div
+            className="absolute top-0 bottom-0 left-4 md:left-12 lg:left-16 right-4 md:right-12 lg:right-16"
+            style={{
+              backgroundColor: 'var(--bg-secondary)'
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-[800px] mx-auto px-4 md:px-12 lg:px-16 text-center">
+          <h2 className="text-[32px] md:text-[44px] lg:text-[52px] font-bold leading-[1.1] tracking-[-0.02em] mb-6" style={{ color: 'var(--text-primary)' }}>
             Ready to transform your madrasah?
           </h2>
-          <p className="text-[18px] md:text-[20px] leading-[1.5] mb-10" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[1.5] mb-10" style={{ color: 'var(--text-secondary)' }}>
             Join hundreds of madrasahs using Madarisuna to streamline operations and engage parents
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button className="w-full sm:w-auto px-6 py-3 text-[15px] font-medium rounded-lg transition-all duration-200" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
+            <a href="https://app.madarisuna.com" className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
               Start for free
-            </button>
-            <button className="w-full sm:w-auto px-6 py-3 text-[15px] font-medium rounded-lg transition-all duration-200" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--border)' }}>
+            </a>
+            <button className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-md active:scale-95" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--internal-color-subtle-stroke)' }}>
               Schedule a demo
             </button>
           </div>
-          <p className="text-[14px] mt-8" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-[13px] md:text-[14px] mt-8" style={{ color: 'var(--text-muted)' }}>
             No credit card required • Free forever plan available
           </p>
         </div>
