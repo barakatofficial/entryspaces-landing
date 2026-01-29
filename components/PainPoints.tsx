@@ -106,7 +106,7 @@ const PainPoints = () => {
                 <div
                   className="text-[40px] md:text-[48px] lg:text-[56px] font-bold leading-none mb-3 md:mb-4 transition-transform duration-500 hover:scale-110"
                   style={{
-                    color: 'var(--internal-color-subtle-stroke)',
+                    color: 'var(--color-purple-200)',
                     fontWeight: '700',
                     display: 'inline-block'
                   }}

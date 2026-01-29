@@ -88,7 +88,7 @@ const Steps = () => {
               <div
                 className="text-[56px] md:text-[72px] lg:text-[80px] font-bold leading-none mb-4 group-hover:text-opacity-50 transition-opacity"
                 style={{
-                  color: 'var(--internal-color-subtle-stroke)',
+                  color: 'var(--color-purple-200)',
                   fontWeight: '700'
                 }}
               >

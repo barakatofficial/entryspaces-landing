@@ -79,7 +79,7 @@ const BentoFeatures = () => {
                 transitionDelay: '0ms'
               }}
             >
-              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--internal-color-tertiary-foreground)' }}>
+              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--color-purple-500)' }}>
                 STUDENT MANAGEMENT
               </div>
               <h3 className="text-[20px] md:text-[24px] lg:text-[28px] font-semibold mb-3 md:mb-4" style={{ color: 'var(--text-primary)' }}>
@@ -100,7 +100,7 @@ const BentoFeatures = () => {
                 transitionDelay: '100ms'
               }}
             >
-              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--internal-color-tertiary-foreground)' }}>
+              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--color-purple-500)' }}>
                 ATTENDANCE
               </div>
               <h3 className="text-[20px] md:text-[22px] lg:text-[24px] font-semibold mb-3 md:mb-4" style={{ color: 'var(--text-primary)' }}>
@@ -121,7 +121,7 @@ const BentoFeatures = () => {
                 transitionDelay: '200ms'
               }}
             >
-              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--internal-color-tertiary-foreground)' }}>
+              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--color-purple-500)' }}>
                 PARENT PORTAL
               </div>
               <h3 className="text-[20px] md:text-[22px] lg:text-[24px] font-semibold mb-3 md:mb-4" style={{ color: 'var(--text-primary)' }}>
@@ -142,7 +142,7 @@ const BentoFeatures = () => {
                 transitionDelay: '300ms'
               }}
             >
-              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--internal-color-tertiary-foreground)' }}>
+              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--color-purple-500)' }}>
                 ANALYTICS
               </div>
               <h3 className="text-[20px] md:text-[24px] lg:text-[28px] font-semibold mb-3 md:mb-4" style={{ color: 'var(--text-primary)' }}>
@@ -163,7 +163,7 @@ const BentoFeatures = () => {
                 transitionDelay: '400ms'
               }}
             >
-              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--internal-color-tertiary-foreground)' }}>
+              <div className="text-[11px] md:text-[12px] font-medium mb-3 md:mb-4" style={{ color: 'var(--color-purple-500)' }}>
                 COMMUNICATION
               </div>
               <h3 className="text-[20px] md:text-[24px] lg:text-[28px] font-semibold mb-3 md:mb-4" style={{ color: 'var(--text-primary)' }}>

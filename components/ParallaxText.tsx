@@ -30,7 +30,7 @@ const ParallaxText = () => {
 
         // Reveal characters progressively as we scroll
         if (scrollProgress > charProgress) {
-          (char as HTMLElement).style.color = 'var(--internal-color-primary-foreground)';
+          (char as HTMLElement).style.color = 'var(--color-purple-700)';
         } else {
           (char as HTMLElement).style.color = 'var(--internal-color-disabled-foreground)';
         }

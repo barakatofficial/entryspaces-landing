@@ -36,6 +36,17 @@
   --color-yellow-500: lab(79.0964% 13.374 80.5465);
   --color-yellow-600: lab(71.6198% 11.7839 74.107);
 
+  /* Purple Brand Palette (#522F80 base) */
+  --color-purple-100: #F3EEFA;
+  --color-purple-200: #E0D0F5;
+  --color-purple-300: #B896E0;
+  --color-purple-400: #8F5CC8;
+  --color-purple-500: #6B3FA3;
+  --color-purple-600: #522F80;
+  --color-purple-700: #3E2360;
+  --color-purple-800: #2B1843;
+  --color-purple-900: #1A0E29;
+
   /* Attio Internal Usage Mapping */
   --internal-color-primary-background: var(--color-white-100);
   --internal-color-secondary-background: var(--color-white-200);
@@ -48,9 +59,9 @@
   --internal-color-default-stroke: var(--color-white-700);
   --internal-color-strong-stroke: var(--color-white-800);
   --internal-color-accent-stroke: var(--color-blue-400);
-  --internal-color-primary-foreground: var(--color-black-100);
+  --internal-color-primary-foreground: var(--color-purple-800);
   --internal-color-secondary-foreground: var(--color-black-300);
-  --internal-color-tertiary-foreground: var(--color-black-600);
+  --internal-color-tertiary-foreground: var(--color-purple-500);
   --internal-color-accent-foreground: var(--color-black-700);
   --internal-color-caption-foreground: var(--color-black-900);
   --internal-color-disabled-foreground: var(--color-white-700);
@@ -73,8 +84,8 @@
 
   /* Interactive States */
   --surface-hover: var(--internal-color-surface-subtle);
-  --button-primary: var(--internal-color-primary-foreground);
-  --button-primary-hover: var(--internal-color-secondary-foreground);
+  --button-primary: var(--color-purple-600);
+  --button-primary-hover: var(--color-purple-700);
 
   /* Spacing System (8px base grid) */
   --space-1: 8px;
@@ -192,7 +203,7 @@ body {
 
 /* Utility Classes */
 .text-gradient {
-  background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+  background: linear-gradient(135deg, var(--color-purple-700), var(--color-purple-500));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

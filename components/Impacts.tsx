@@ -96,7 +96,7 @@ const Impacts = () => {
               <div
                 className="text-[40px] md:text-[48px] lg:text-[56px] font-bold leading-none mb-3"
                 style={{
-                  color: 'var(--text-primary)',
+                  color: 'var(--color-purple-600)',
                   fontWeight: '700'
                 }}
               >

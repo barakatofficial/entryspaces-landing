@@ -18,9 +18,9 @@ const Navbar = () => {
           {/* Logo and Navigation - Left Side */}
           <div className="flex items-center gap-8">
             {/* Logo */}
-            <a href="/" className="flex items-center gap-2 flex-shrink-0">
-              <img src="/m-logo1.png" alt="Madarisuna Logo" className="h-8 w-8" />
-              <span className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>Madarisuna</span>
+            <a href="/" className="flex items-center gap-2 flex-shrink-0 rounded-lg">
+              <img src="/m-logo1.png" alt="Madarisuna Logo" className="h-8 w-8 rounded-lg" />
+              <span className="text-lg font-semibold" style={{ color: 'var(--color-purple-600)' }}>Madarisuna</span>
             </a>
 
             {/* Navigation Links - Desktop Only */}

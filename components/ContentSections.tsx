@@ -114,7 +114,7 @@ const ContentSections = () => {
           }}>
             <div className="text-center mb-8">
               <div className="mb-2">
-                <span className="text-[48px] md:text-[56px] font-bold" style={{ color: 'var(--text-primary)' }}>£30</span>
+                <span className="text-[48px] md:text-[56px] font-bold" style={{ color: 'var(--color-purple-600)' }}>£30</span>
                 <span className="text-[18px] md:text-[20px] ml-2" style={{ color: 'var(--text-secondary)' }}>per month</span>
               </div>
               <p className="text-[14px] md:text-[15px]" style={{ color: 'var(--text-secondary)' }}>14-day free trial • No credit card required</p>
@@ -123,7 +123,7 @@ const ContentSections = () => {
             <ul className="space-y-3 md:space-y-4 mb-8">
               {['Unlimited students', 'Attendance tracking', 'Parent portal & notifications', 'Progress reports', 'Analytics & insights', 'Email & SMS support', 'Mobile app access', 'Data export'].map((feature, index) => (
                 <li key={index} className="flex items-start text-[14px] md:text-[15px]" style={{ color: 'var(--text-primary)' }}>
-                  <span className="mr-3 flex-shrink-0 mt-0.5" style={{ color: 'var(--text-primary)' }}>✓</span>
+                  <span className="mr-3 flex-shrink-0 mt-0.5" style={{ color: 'var(--color-purple-500)' }}>✓</span>
                   <span>{feature}</span>
                 </li>
               ))}

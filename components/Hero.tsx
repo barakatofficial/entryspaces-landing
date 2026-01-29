@@ -23,12 +23,12 @@ const Hero = () => {
         <div className="text-center mb-3 animate-fadeInUp" style={{ animationDelay: '0ms' }}>
           <a href="#" className="relative inline-flex items-center gap-x-1 py-[5px] pr-[7px] pl-[11px] font-medium text-[13px] leading-[18px] transition-colors duration-300 ease-in-out hover:bg-[#FBFBFC]" style={{
             backgroundColor: 'var(--color-white-100)',
-            color: 'var(--internal-color-secondary-foreground)',
+            color: 'var(--color-purple-600)',
             borderRadius: '13px'
           }}>
             <span className="text-balance">Trusted by madrasahs across the UK</span>
             <svg width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="m5.5 4 3 3-3 3" stroke="#23252A" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"></path>
+              <path d="m5.5 4 3 3-3 3" stroke="#522F80" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
           </a>
         </div>
@@ -51,7 +51,7 @@ const Hero = () => {
 
         {/* CTA Buttons */}
         <div className="flex items-center justify-center gap-3 mt-6 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
-          {/* Primary CTA - Black Button */}
+          {/* Primary CTA */}
           <a href="https://app.madarisuna.com/signup" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-3 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-3.5 max-lg:text-base" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)', borderColor: 'var(--button-primary)' }}>
             Start for free
           </a>
@@ -88,7 +88,7 @@ const Hero = () => {
                     borderRight: index % 2 === 0 && index < tabs.length - 1 ? '1px solid var(--internal-color-subtle-stroke)' : 'none',
                     borderBottom: index < 2 ? '1px solid var(--internal-color-subtle-stroke)' : 'none',
                     color: activeTab === tab.id
-                      ? 'var(--internal-color-secondary-foreground)'
+                      ? 'var(--color-purple-600)'
                       : 'var(--internal-color-accent-foreground)'
                   }}
                 >
