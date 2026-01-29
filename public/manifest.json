@@ -1,0 +1,16 @@
+{
+  "name": "Madarisuna - Simplifying Madrasah Management",
+  "short_name": "Madarisuna",
+  "description": "The all-in-one CRM for Islamic education institutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#522F80",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

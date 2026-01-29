@@ -9,9 +9,35 @@ import ContentSections from '@/components/ContentSections';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Madarisuna",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description:
+    "The all-in-one CRM for Islamic education institutions. Manage students, track attendance, engage parents, and streamline madrasah operations.",
+  url: "https://madarisuna.com",
+  offers: {
+    "@type": "Offer",
+    price: "30.00",
+    priceCurrency: "GBP",
+    priceValidUntil: "2026-12-31",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: "4.8",
+    ratingCount: "500",
+  },
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <ScrollToTop />
       <Navbar />
       <main>
