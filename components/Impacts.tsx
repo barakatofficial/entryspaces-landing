@@ -21,7 +21,7 @@ const Impacts = () => {
     },
     {
       value: "500+",
-      label: "Madrasahs trust Madarisuna"
+      label: "Education providers trust Refyne"
     }
   ];
 
@@ -69,7 +69,7 @@ const Impacts = () => {
         {/* Section Header */}
         <div className="mb-16 px-4 md:px-0">
           <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-bold">Real impact.</span> Trusted by madrasahs across the UK, Madarisuna delivers measurable results that transform how you manage your institution.
+            <span className="font-bold">Real impact.</span> Trusted by education providers across the UK, Refyne delivers measurable results that transform how you manage your institution.
           </p>
         </div>
 

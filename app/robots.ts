@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://madarisuna.com/sitemap.xml",
+    sitemap: "https://refyne.so/sitemap.xml",
   };
 }

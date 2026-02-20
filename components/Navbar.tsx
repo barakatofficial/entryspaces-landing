@@ -14,45 +14,42 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'var(--bg-primary)', borderBottom: '1px solid var(--border)' }}>
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-18">
-          {/* Logo and Navigation - Left Side */}
-          <div className="flex items-center gap-8">
-            {/* Logo */}
-            <a href="/" className="flex items-center gap-2 flex-shrink-0 rounded-lg">
-              <img src="/m-logo1.png" alt="Madarisuna Logo" className="h-8 w-8 rounded-lg" />
-              <span className="text-lg font-semibold" style={{ color: 'var(--color-purple-600)' }}>Madarisuna</span>
-            </a>
+        <div className="relative flex items-center justify-between h-16 md:h-18">
+          {/* Logo - Left */}
+          <a href="/" className="flex items-center gap-2 flex-shrink-0 rounded-lg">
+            <img src="/refyne-final-v1-bg.png" alt="Refyne Logo" className="h-8 w-8 rounded-md" />
+            <span className="text-2xl font-semibold" style={{ color: 'var(--color-purple-600)' }}>REFYNE</span>
+          </a>
 
-            {/* Navigation Links - Desktop Only */}
-            <div className="hidden lg:flex items-center gap-6">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-[15px] font-medium transition-colors duration-200"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
+          {/* Navigation Links - Centered */}
+          <div className="hidden lg:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-[15px] font-medium transition-colors duration-200"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {link.name}
+              </a>
+            ))}
           </div>
 
           {/* Right Side CTAs - Desktop */}
           <div className="hidden lg:flex items-center gap-4">
             <a
-              href="https://app.madarisuna.com/login"
+              href="https://app.refyne.so/login"
               className="text-[15px] font-medium transition-colors duration-200"
               style={{ color: 'var(--text-primary)' }}
             >
               Sign in
             </a>
             <a
-              href="https://app.madarisuna.com/signup"
+              href="https://app.refyne.so/signup"
               className="px-5 py-2.5 text-[15px] font-medium rounded-lg transition-all duration-200"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
             >
-              Start for free
+              Get Started
             </a>
           </div>
 
@@ -113,7 +110,7 @@ const Navbar = () => {
 
           <div className="pt-4 space-y-3">
             <a
-              href="#signin"
+              href="https://app.refyne.so/login"
               className="block w-full px-4 py-3 text-center text-[15px] font-medium rounded-lg transition-all duration-200"
               style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border)' }}
               onClick={() => setMobileMenuOpen(false)}
@@ -121,12 +118,12 @@ const Navbar = () => {
               Sign in
             </a>
             <a
-              href="#getstarted"
+              href="https://app.refyne.so/signup"
               className="block w-full px-4 py-3 text-center text-[15px] font-medium rounded-lg transition-all duration-200"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
               onClick={() => setMobileMenuOpen(false)}
             >
-              Start for free
+              Get Started
             </a>
           </div>
         </div>

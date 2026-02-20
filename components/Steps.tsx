@@ -9,18 +9,18 @@ const Steps = () => {
   const steps = [
     {
       number: "01",
-      title: "Setup madrasah",
-      description: "Create your madrasah profile with basic information and organizational structure."
+      title: "Setup your center",
+      description: "Create your institution profile with basic information and organizational structure."
     },
     {
       number: "02",
       title: "Add details",
-      description: "Import or add students, teachers, classes, and curriculum details to your system."
+      description: "Import or add students, educators, classes, and subject details to your system."
     },
     {
       number: "03",
       title: "Manage",
-      description: "Track attendance, monitor progress, communicate with parents, and run your madrasah efficiently."
+      description: "Track attendance, monitor progress, communicate with parents, and run your center efficiently."
     }
   ];
 

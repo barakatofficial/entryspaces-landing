@@ -26,7 +26,7 @@ const Hero = () => {
             color: 'var(--color-purple-600)',
             borderRadius: '13px'
           }}>
-            <span className="text-balance">Trusted by madrasahs across the UK</span>
+            <span className="text-balance">Trusted by education providers across the UK</span>
             <svg width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="m5.5 4 3 3-3 3" stroke="#522F80" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"></path>
             </svg>
@@ -38,7 +38,7 @@ const Hero = () => {
           color: 'var(--text-primary)',
           animationDelay: '100ms'
         }}>
-          Simplifying<br />Madrasah Management.
+          Education management,<br />refined.
         </h1>
 
         {/* Subheadline */}
@@ -46,20 +46,20 @@ const Hero = () => {
           color: 'var(--internal-color-tertiary-foreground)',
           animationDelay: '200ms'
         }}>
-          Madarisuna is the all-in-one CRM.
+          Refyne is the all-in-one platform for learning centers and tutors.
         </p>
 
         {/* CTA Buttons */}
         <div className="flex items-center justify-center gap-3 mt-6 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
           {/* Primary CTA */}
-          <a href="https://app.madarisuna.com/signup" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-3 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-3.5 max-lg:text-base" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)', borderColor: 'var(--button-primary)' }}>
-            Start for free
+          <a href="https://app.refyne.so/signup" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-4 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-4 max-lg:text-base" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)', borderColor: 'var(--button-primary)' }}>
+            Get Started
           </a>
 
           {/* Secondary CTA - White Button with Border */}
-          <button className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-md active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-3 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-3.5 max-lg:text-base max-md:hidden" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', borderColor: 'var(--border)' }}>
-            Talk to Sales
-          </button>
+          <a href="mailto:hello@refyne.so" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-md active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-4 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-4 max-lg:text-base max-md:hidden" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', borderColor: 'var(--border)' }}>
+            Contact Sales
+          </a>
         </div>
       </div>
 
@@ -110,7 +110,7 @@ const Hero = () => {
               <img
                 key={activeTab}
                 src={currentImage}
-                alt="Madarisuna Dashboard"
+                alt="Refyne Dashboard"
                 className="w-full h-auto rounded-xl animate-fadeIn"
               />
           </div>

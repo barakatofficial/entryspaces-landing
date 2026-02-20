@@ -43,7 +43,7 @@ const ParallaxText = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const text = "Madarisuna empowers Islamic education institutions with modern tools to manage students, engage parents, and streamline operations—all in one beautiful platform.";
+  const text = "Refyne empowers education providers with modern tools to manage students, engage parents, and streamline operations—all in one beautiful platform.";
 
   return (
     <section

@@ -10,51 +10,53 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: "Madarisuna - Simplifying Madrasah Management",
-    template: "%s | Madarisuna",
+    default: "Refyne - Education Management, Refined",
+    template: "%s | Refyne",
   },
   description:
-    "The all-in-one CRM for Islamic education institutions. Manage students, track attendance, engage parents, and streamline madrasah operations — all in one platform.",
+    "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations — all in one platform.",
   keywords: [
-    "madrasah management",
-    "Islamic education",
-    "madrasah CRM",
+    "education management",
+    "learning center software",
+    "tuition center management",
     "student management",
     "attendance tracking",
     "parent portal",
-    "Islamic school software",
-    "madrasah software",
-    "madarisuna",
+    "education CRM",
+    "academy management",
+    "refyne",
+    "tutoring software",
+    "education platform",
   ],
-  authors: [{ name: "Madarisuna" }],
-  creator: "Madarisuna",
-  publisher: "Madarisuna",
-  metadataBase: new URL("https://madarisuna.com"),
+  authors: [{ name: "Refyne" }],
+  creator: "Refyne",
+  publisher: "Refyne",
+  metadataBase: new URL("https://refyne.so"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://madarisuna.com",
-    siteName: "Madarisuna",
-    title: "Madarisuna - Simplifying Madrasah Management",
+    url: "https://refyne.so",
+    siteName: "Refyne",
+    title: "Refyne - Education Management, Refined",
     description:
-      "The all-in-one CRM for Islamic education institutions. Manage students, track attendance, engage parents, and streamline operations.",
+      "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Madarisuna - Simplifying Madrasah Management",
+        alt: "Refyne - Education Management, Refined",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Madarisuna - Simplifying Madrasah Management",
+    title: "Refyne - Education Management, Refined",
     description:
-      "The all-in-one CRM for Islamic education institutions. Manage students, track attendance, engage parents, and streamline operations.",
+      "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -70,7 +72,7 @@ export const metadata: Metadata = {
     "theme-color": "#522F80",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
-    "apple-mobile-web-app-title": "Madarisuna",
+    "apple-mobile-web-app-title": "Refyne",
   },
 };
 

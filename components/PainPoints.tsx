@@ -20,7 +20,7 @@ const PainPoints = () => {
     {
       number: "03",
       title: "Time-consuming admin tasks",
-      description: "Teachers spending hours on administrative work instead of teaching? Manual processes drain energy and reduce teaching quality."
+      description: "Educators spending hours on administrative work instead of teaching? Manual processes drain energy and reduce teaching quality."
     }
   ];
 
@@ -78,7 +78,7 @@ const PainPoints = () => {
         {/* Section Header */}
         <div className="mb-12 md:mb-20 px-4 md:px-0">
           <p className="text-[16px] md:text-[20px] lg:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-bold">Common challenges we solve.</span> Running a madrasah shouldn't be this difficult.
+            <span className="font-bold">Common challenges we solve.</span> Running a learning center shouldn't be this difficult.
           </p>
         </div>
 

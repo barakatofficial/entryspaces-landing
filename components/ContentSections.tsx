@@ -3,19 +3,19 @@
 const ContentSections = () => {
   const testimonials = [
     {
-      quote: "Madarisuna has completely transformed how we manage our madrasah. What used to take hours now takes minutes. The parent portal has been a game-changer for engagement.",
-      author: "Ahmed Rahman",
-      role: "Principal, Sheffield Madrasah"
+      quote: "Refyne has completely transformed how we manage our learning center. What used to take hours now takes minutes. The parent portal has been a game-changer for engagement.",
+      author: "James Mitchell",
+      role: "Director, Bright Futures Academy"
     },
     {
-      quote: "Finally, a system built specifically for madrasahs. The support team understands our needs perfectly, and the attendance tracking has improved our operations significantly.",
-      author: "Fatima Khan",
-      role: "Administrator, Green Lane Institute"
+      quote: "Finally, a system built specifically for education providers. The support team understands our needs perfectly, and the attendance tracking has improved our operations significantly.",
+      author: "Sarah Chen",
+      role: "Administrator, Excel Tuition Center"
     },
     {
       quote: "The analytics and reporting features give us insights we never had before. We can now make data-driven decisions that truly benefit our students and community.",
-      author: "Yusuf Ali",
-      role: "Director, Al-Furqan Academy"
+      author: "David Okonkwo",
+      role: "Head of Operations, Pinnacle Learning"
     }
   ];
 
@@ -50,7 +50,7 @@ const ContentSections = () => {
           {/* Section Header */}
           <div className="mb-16 px-4 md:px-0">
             <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
-              <span className="font-bold">Trusted by educators.</span> See what madrasahs are saying about Madarisuna.
+              <span className="font-bold">Trusted by educators.</span> See what learning centers are saying about Refyne.
             </p>
           </div>
 
@@ -85,7 +85,7 @@ const ContentSections = () => {
       </section>
 
       {/* Pricing Section */}
-      <section className="relative py-20 md:py-24 border-b" style={{
+      <section id="pricing" className="relative py-20 md:py-24 border-b" style={{
         backgroundColor: 'var(--bg-primary)',
         borderColor: 'var(--internal-color-subtle-stroke)'
       }}>
@@ -103,35 +103,80 @@ const ContentSections = () => {
           {/* Section Header */}
           <div className="mb-16 px-4 md:px-0">
             <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
-              <span className="font-bold">Simple, transparent pricing.</span> One plan that includes everything you need.
+              <span className="font-bold">Simple, transparent pricing.</span> One plan that includes everything you need to run your institution.
             </p>
           </div>
 
           {/* Pricing Card */}
-          <div className="w-full mx-auto rounded-lg p-8 md:p-10" style={{
-            backgroundColor: 'var(--internal-color-secondary-background)',
-            border: '1px solid var(--internal-color-subtle-stroke)'
+          <div className="max-w-[600px] mx-auto rounded-2xl p-8 md:p-12 relative overflow-hidden" style={{
+            backgroundColor: 'var(--color-purple-800)',
+            border: '1px solid var(--color-purple-600)'
           }}>
-            <div className="text-center mb-8">
-              <div className="mb-2">
-                <span className="text-[48px] md:text-[56px] font-bold" style={{ color: 'var(--color-purple-600)' }}>£30</span>
-                <span className="text-[18px] md:text-[20px] ml-2" style={{ color: 'var(--text-secondary)' }}>per month</span>
-              </div>
-              <p className="text-[14px] md:text-[15px]" style={{ color: 'var(--text-secondary)' }}>14-day free trial • No credit card required</p>
+            {/* Background decoration */}
+            <div className="absolute top-0 right-0 w-64 h-64 opacity-10" style={{
+              background: 'radial-gradient(circle, var(--color-purple-400) 0%, transparent 70%)'
+            }}></div>
+
+            {/* Badge */}
+            <div className="inline-block px-3 py-1 rounded-full text-[12px] font-medium mb-6" style={{
+              backgroundColor: 'var(--color-purple-600)',
+              color: 'var(--color-white-100)'
+            }}>
+              Enterprise Plan
             </div>
 
-            <ul className="space-y-3 md:space-y-4 mb-8">
-              {['Unlimited students', 'Attendance tracking', 'Parent portal & notifications', 'Progress reports', 'Analytics & insights', 'Email & SMS support', 'Mobile app access', 'Data export'].map((feature, index) => (
-                <li key={index} className="flex items-start text-[14px] md:text-[15px]" style={{ color: 'var(--text-primary)' }}>
-                  <span className="mr-3 flex-shrink-0 mt-0.5" style={{ color: 'var(--color-purple-500)' }}>✓</span>
-                  <span>{feature}</span>
+            {/* Price */}
+            <div className="mb-6">
+              <div className="flex items-baseline gap-2">
+                <span className="text-[56px] md:text-[72px] font-bold leading-none" style={{ color: 'var(--color-white-100)' }}>£35</span>
+                <span className="text-[18px] md:text-[20px]" style={{ color: 'var(--color-purple-300)' }}>/month</span>
+              </div>
+              <p className="text-[14px] md:text-[15px] mt-2" style={{ color: 'var(--color-purple-300)' }}>
+                per institution • billed monthly or annually
+              </p>
+            </div>
+
+            {/* Divider */}
+            <div className="w-full h-px mb-8" style={{ backgroundColor: 'var(--color-purple-600)' }}></div>
+
+            {/* Features */}
+            <ul className="space-y-4 mb-8">
+              {[
+                { feature: 'Unlimited students & educators', highlight: true },
+                { feature: 'Attendance tracking & reports', highlight: false },
+                { feature: 'Parent portal with notifications', highlight: false },
+                { feature: 'Progress tracking & analytics', highlight: false },
+                { feature: 'Class & subject management', highlight: false },
+                { feature: 'Email & SMS communication', highlight: false },
+                { feature: 'Mobile app access', highlight: false },
+                { feature: 'Priority support', highlight: true },
+              ].map((item, index) => (
+                <li key={index} className="flex items-center gap-3 text-[14px] md:text-[15px]" style={{ color: 'var(--color-white-100)' }}>
+                  <span className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center" style={{
+                    backgroundColor: item.highlight ? 'var(--color-purple-500)' : 'var(--color-purple-600)'
+                  }}>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M2.5 6L5 8.5L9.5 3.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </span>
+                  <span>{item.feature}</span>
                 </li>
               ))}
             </ul>
 
-            <a href="https://app.madarisuna.com" className="w-full py-3 text-[15px] md:text-[16px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center block" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
-              Start free trial
+            {/* CTA Button */}
+            <a
+              href="https://app.refyne.so/signup"
+              className="w-full py-4 text-[15px] md:text-[16px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-[0.98] text-center block"
+              style={{ backgroundColor: 'var(--color-white-100)', color: 'var(--color-purple-700)' }}
+            >
+              Get Started
             </a>
+
+            {/* Trust text */}
+            <p className="text-center text-[13px] mt-4" style={{ color: 'var(--color-purple-300)' }}>
+              Dedicated onboarding • Priority support included
+            </p>
           </div>
         </div>
       </section>
@@ -160,21 +205,21 @@ const ContentSections = () => {
 
         <div className="relative z-10 max-w-[800px] mx-auto px-4 md:px-12 lg:px-16 text-center">
           <h2 className="text-[32px] md:text-[44px] lg:text-[52px] font-bold leading-[1.1] tracking-[-0.02em] mb-6" style={{ color: 'var(--text-primary)' }}>
-            Ready to transform your madrasah?
+            Ready to refyne your operations?
           </h2>
           <p className="text-[16px] md:text-[18px] lg:text-[20px] leading-[1.5] mb-10" style={{ color: 'var(--text-secondary)' }}>
-            Join hundreds of madrasahs using Madarisuna to streamline operations and engage parents
+            Join hundreds of education providers using Refyne to streamline operations and engage their community
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="https://app.madarisuna.com/signup" className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
-              Start for free
+            <a href="https://app.refyne.so/signup" className="w-full sm:w-auto px-8 py-3.5 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95 text-center" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}>
+              Get Started
             </a>
-            <button className="w-full sm:w-auto px-6 py-3 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-md active:scale-95" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--internal-color-subtle-stroke)' }}>
-              Schedule a demo
-            </button>
+            <a href="mailto:hello@refyne.so" className="w-full sm:w-auto px-8 py-3.5 text-[14px] md:text-[15px] font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-md active:scale-95 text-center" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', border: '1px solid var(--internal-color-subtle-stroke)' }}>
+              Contact Sales
+            </a>
           </div>
           <p className="text-[13px] md:text-[14px] mt-8" style={{ color: 'var(--text-muted)' }}>
-            No credit card required • Free forever plan available
+            Dedicated onboarding included • Custom solutions available
           </p>
         </div>
       </section>

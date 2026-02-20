@@ -36,7 +36,7 @@ const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, cre
 
             {/* CTA Button */}
             <a
-              href="https://app.madarisuna.com"
+              href="https://app.refyne.so"
               className="inline-block px-6 py-3 font-medium rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg active:scale-95"
               style={{ backgroundColor: 'var(--color-white-100)', color: 'var(--color-purple-600)' }}
             >

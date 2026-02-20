@@ -47,7 +47,7 @@ const BentoFeatures = () => {
         {/* Section Header - Left aligned paragraph */}
         <div className="mb-16 px-4 md:px-0">
           <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-bold">Powerful features.</span> Designed specifically for Islamic education management. Everything you need to streamline operations and engage your community.
+            <span className="font-bold">Powerful features.</span> Built for modern education providers. Everything you need to streamline operations and engage your community.
           </p>
         </div>
 
@@ -170,7 +170,7 @@ const BentoFeatures = () => {
                 Seamless notifications & messaging
               </h3>
               <p className="text-[14px] md:text-[15px] lg:text-[16px] leading-[1.6]" style={{ color: 'var(--text-secondary)' }}>
-                Keep everyone informed with instant notifications, SMS, email, and in-app messaging. Streamline communication with parents, teachers, and students.
+                Keep everyone informed with instant notifications, SMS, email, and in-app messaging. Streamline communication with parents, educators, and students.
               </p>
             </div>
           </div>

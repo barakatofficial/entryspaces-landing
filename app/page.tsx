@@ -12,15 +12,15 @@ import Footer from '@/components/Footer';
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Madarisuna",
+  name: "Refyne",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "The all-in-one CRM for Islamic education institutions. Manage students, track attendance, engage parents, and streamline madrasah operations.",
-  url: "https://madarisuna.com",
+    "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations.",
+  url: "https://refyne.so",
   offers: {
     "@type": "Offer",
-    price: "30.00",
+    price: "35.00",
     priceCurrency: "GBP",
     priceValidUntil: "2026-12-31",
   },
@@ -50,9 +50,9 @@ export default function Home() {
         <ContentSections />
       </main>
       <Footer
-        brandName="Madarisuna"
-        tagline="Transform your madrasah management with our comprehensive platform designed specifically for Islamic institutions. Streamline operations and engage your community."
-        ctaText="Get Started Free"
+        brandName="Refyne"
+        tagline="The modern education management platform for learning centers, tuition centers, and academies. Streamline operations and engage your community."
+        ctaText="Get Started"
         ctaLink="#"
         sections={[
           {
@@ -82,9 +82,9 @@ export default function Home() {
             ]
           }
         ]}
-        copyright="All Rights Reserved © 2025 Madarisuna"
+        copyright="All Rights Reserved © 2025 Refyne"
         credits={{
-          text: "Built with ❤️ for Islamic Education",
+          text: "Built with ❤️ for Education",
           link: "#"
         }}
       />
