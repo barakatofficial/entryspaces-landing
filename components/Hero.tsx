@@ -1,121 +1,69 @@
 'use client';
 
-import { useState } from 'react';
-
 const Hero = () => {
-  const [activeTab, setActiveTab] = useState('data');
-
-  const tabs = [
-    { id: 'data', label: 'Data', image: '/m-screenshot.png' },
-    { id: 'attendance', label: 'Attendance', image: '/m-screenshot.png' },
-    { id: 'reporting', label: 'Reporting', image: '/m-screenshot.png' },
-    { id: 'communication', label: 'Communication', image: '/m-screenshot.png' }
-  ];
-
-  const currentImage = tabs.find(tab => tab.id === activeTab)?.image || '/m-screenshot.png';
-
   return (
-    <section className="relative" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      {/* Top Content - Centered Container */}
-      <div className="max-w-[900px] mx-auto px-6 md:px-12 lg:px-16 pt-28 md:pt-40 md:pb-15 pb-12">
+    <section className="relative overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      {/* Content */}
+      <div className="relative z-10 max-w-[1200px] mx-auto px-5 pt-36 md:pt-48 pb-10 md:pb-14">
 
-        {/* Optional Eyebrow Text */}
+        {/* Eyebrow */}
         <div className="text-center mb-3 animate-fadeInUp" style={{ animationDelay: '0ms' }}>
-          <a href="#" className="relative inline-flex items-center gap-x-1 py-[5px] pr-[7px] pl-[11px] font-medium text-[13px] leading-[18px] transition-colors duration-300 ease-in-out hover:bg-[#FBFBFC]" style={{
-            backgroundColor: 'var(--color-white-100)',
+          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[12px] font-medium" style={{
+            backgroundColor: 'var(--color-purple-100)',
             color: 'var(--color-purple-600)',
-            borderRadius: '13px'
           }}>
-            <span className="text-balance">Trusted by education providers across the UK</span>
-            <svg width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="m5.5 4 3 3-3 3" stroke="#522F80" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"></path>
-            </svg>
-          </a>
+            Trusted by education providers across the UK
+          </span>
         </div>
 
-        {/* Main Headline */}
-        <h1 className="text-center text-[2.75rem] sm:text-[3rem] md:text-[3.5rem] font-semibold leading-[1.1] tracking-[-0.02em] mx-auto animate-fadeInUp" style={{
-          color: 'var(--text-primary)',
+        {/* Headline */}
+        <h1 className="text-center text-[2.25rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem] font-bold leading-[1.08] tracking-[-0.03em] max-w-[700px] mx-auto animate-fadeInUp" style={{
+          color: 'var(--color-purple-800)',
           animationDelay: '100ms'
         }}>
-          Education management,<br />refined.
+          Education management, refined.
         </h1>
 
         {/* Subheadline */}
-        <p className="mt-4 max-w-md text-pretty text-center text-base md:text-lg lg:text-xl mx-auto animate-fadeInUp" style={{
-          color: 'var(--internal-color-tertiary-foreground)',
+        <p className="mt-4 max-w-[480px] text-center text-[15px] md:text-[17px] leading-[1.6] mx-auto animate-fadeInUp" style={{
+          color: 'var(--internal-color-accent-foreground)',
           animationDelay: '200ms'
         }}>
-          Refyne is the all-in-one platform for learning centers and tutors.
+          The all-in-one platform to manage students, track attendance, engage parents, and streamline your operations.
         </p>
 
-        {/* CTA Buttons */}
-        <div className="flex items-center justify-center gap-3 mt-6 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
-          {/* Primary CTA */}
-          <a href="https://app.refyne.so/signup" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-4 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-4 max-lg:text-base" style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)', borderColor: 'var(--button-primary)' }}>
+        {/* CTAs */}
+        <div className="flex items-center justify-center gap-2.5 mt-7 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
+          <a
+            href="https://app.refyne.so/signup"
+            className="inline-flex items-center justify-center px-6 py-2 text-[14px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-lg active:scale-[0.97]"
+            style={{ backgroundColor: 'var(--color-purple-600)', color: 'white' }}
+          >
             Get Started
           </a>
-
-          {/* Secondary CTA - White Button with Border */}
-          <a href="mailto:hello@refyne.so" className="relative inline-flex cursor-pointer items-center justify-center text-nowrap border transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-md active:scale-95 h-9 gap-x-1.5 rounded-[10px] px-4 text-sm max-lg:h-11.5 max-lg:gap-x-2 max-lg:rounded-xl max-lg:px-4 max-lg:text-base max-md:hidden" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)', borderColor: 'var(--border)' }}>
+          <a
+            href="mailto:hello@refyne.so"
+            className="inline-flex items-center justify-center px-6 py-2 text-[14px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-md active:scale-[0.97]"
+            style={{ backgroundColor: 'var(--color-purple-100)', color: 'var(--color-purple-700)' }}
+          >
             Contact Sales
           </a>
         </div>
       </div>
 
-      {/* Tab Navigation & Screenshot Section - Full Width Background */}
-      <div className="relative w-full pb-24 border-t border-b z-10" style={{
-        borderColor: 'var(--internal-color-subtle-stroke)',
-        backgroundImage: 'linear-gradient(to bottom in oklab, #FDFDFD, var(--color-white-100))'
-      }}>
-
-        {/* Tab Navigation */}
-        <div className="w-full px-4 md:px-0 mb-12">
-          <div className="max-w-[1600px] mx-auto">
-            <div className="grid grid-cols-2 gap-0 md:flex md:items-center md:justify-center md:gap-0 border md:border-0 md:rounded-none overflow-hidden" style={{
-              borderColor: 'var(--internal-color-subtle-stroke)'
-            }}>
-              {tabs.map((tab, index) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className="flex h-16 w-full items-center justify-center px-4 font-medium text-[15px] leading-5 cursor-pointer hover:bg-opacity-80 transition-all duration-200 md:flex-1 md:max-w-[290px] md:border-t md:border-b md:border-l md:border-r"
-                  style={{
-                    backgroundColor: activeTab === tab.id
-                      ? 'var(--internal-color-secondary-background)'
-                      : 'var(--internal-color-primary-background)',
-                    borderColor: 'var(--internal-color-subtle-stroke)',
-                    borderRight: index % 2 === 0 && index < tabs.length - 1 ? '1px solid var(--internal-color-subtle-stroke)' : 'none',
-                    borderBottom: index < 2 ? '1px solid var(--internal-color-subtle-stroke)' : 'none',
-                    color: activeTab === tab.id
-                      ? 'var(--color-purple-600)'
-                      : 'var(--internal-color-accent-foreground)'
-                  }}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
+      {/* Screenshot - Full Width */}
+      <div className="relative z-10 w-full px-5 animate-fadeInUp" style={{ animationDelay: '400ms' }}>
+        <div className="relative rounded-2xl overflow-hidden p-2 md:p-3" style={{
+          backgroundColor: 'var(--color-purple-100)',
+          border: '1px solid var(--color-purple-200)',
+          boxShadow: '0 20px 60px rgba(82, 47, 128, 0.15), 0 8px 24px rgba(82, 47, 128, 0.08)',
+        }}>
+          <img
+            src="/dashboard.png"
+            alt="Refyne Dashboard"
+            className="w-full h-auto block rounded-xl"
+          />
         </div>
-
-        {/* Product Screenshot with fade animation */}
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16">
-          <div className="relative w-full max-w-[570px] p-1 max-sm:pr-0 md:max-w-none mx-auto rounded-xl overflow-hidden" style={{
-            maskImage: 'linear-gradient(to bottom, black, black 65%, transparent 100%)',
-            WebkitMaskImage: 'linear-gradient(to bottom, black, black 65%, transparent 100%)',
-            backgroundColor: 'var(--internal-color-surface-subtle)',
-            border: '1px solid var(--internal-color-subtle-stroke)'
-          }}>
-              <img
-                key={activeTab}
-                src={currentImage}
-                alt="Refyne Dashboard"
-                className="w-full h-auto rounded-xl animate-fadeIn"
-              />
-          </div>
-        </div>
-
       </div>
     </section>
   );

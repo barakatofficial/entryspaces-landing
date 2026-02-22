@@ -65,9 +65,9 @@ const Impacts = () => {
         }}></div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-4 md:px-12 lg:px-16">
+      <div className="max-w-[1200px] mx-auto px-5">
         {/* Section Header */}
-        <div className="mb-16 px-4 md:px-0">
+        <div className="mb-16">
           <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
             <span className="font-bold">Real impact.</span> Trusted by education providers across the UK, Refyne delivers measurable results that transform how you manage your institution.
           </p>

@@ -46,9 +46,9 @@ const ContentSections = () => {
           />
         </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-12 lg:px-16">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-5">
           {/* Section Header */}
-          <div className="mb-16 px-4 md:px-0">
+          <div className="mb-16">
             <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
               <span className="font-bold">Trusted by educators.</span> See what learning centers are saying about Refyne.
             </p>
@@ -99,9 +99,9 @@ const ContentSections = () => {
           }}></div>
         </div>
 
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 md:px-12 lg:px-16">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-5">
           {/* Section Header */}
-          <div className="mb-16 px-4 md:px-0">
+          <div className="mb-16">
             <p className="text-[18px] md:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
               <span className="font-bold">Simple, transparent pricing.</span> One plan that includes everything you need to run your institution.
             </p>
@@ -203,7 +203,7 @@ const ContentSections = () => {
           />
         </div>
 
-        <div className="relative z-10 max-w-[800px] mx-auto px-4 md:px-12 lg:px-16 text-center">
+        <div className="relative z-10 max-w-[800px] mx-auto px-5 text-center">
           <h2 className="text-[32px] md:text-[44px] lg:text-[52px] font-bold leading-[1.1] tracking-[-0.02em] mb-6" style={{ color: 'var(--text-primary)' }}>
             Ready to refyne your operations?
           </h2>

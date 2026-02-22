@@ -13,7 +13,7 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'var(--bg-primary)', borderBottom: '1px solid var(--border)' }}>
-      <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8">
+      <div className="w-full px-5">
         <div className="relative flex items-center justify-between h-16 md:h-18">
           {/* Logo - Left */}
           <a href="/" className="flex items-center gap-2 flex-shrink-0 rounded-lg">
@@ -46,7 +46,7 @@ const Navbar = () => {
             </a>
             <a
               href="https://app.refyne.so/signup"
-              className="px-5 py-2.5 text-[15px] font-medium rounded-lg transition-all duration-200"
+              className="px-6 py-2 text-[14px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-lg active:scale-[0.97]"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
             >
               Get Started

@@ -76,7 +76,7 @@ const ParallaxText = () => {
         }}></div>
       </div>
 
-      <div className="sticky top-1/2 -translate-y-1/2 max-w-[1200px] mx-auto px-6 md:px-12 lg:px-16">
+      <div className="sticky top-1/2 -translate-y-1/2 max-w-[1200px] mx-auto px-5">
         <p
           ref={textRef}
           className="text-[2rem] md:text-[2.5rem] lg:text-[3rem] font-medium leading-[1.3] tracking-[-0.02em] text-center"

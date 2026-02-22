@@ -18,7 +18,7 @@ interface FooterProps {
 
 const Footer = ({ brandName, tagline, ctaText, ctaLink, sections, copyright, credits }: FooterProps) => {
   return (
-    <footer className="w-full px-8 py-12" style={{ backgroundColor: 'var(--color-purple-800)', borderTop: '1px solid var(--color-purple-600)' }}>
+    <footer className="w-full px-5 py-12" style={{ backgroundColor: 'var(--color-purple-800)', borderTop: '1px solid var(--color-purple-600)' }}>
       <div className="w-full max-w-7xl mx-auto">
         {/* Top Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">

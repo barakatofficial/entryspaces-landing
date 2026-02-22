@@ -1,11 +1,7 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import ParallaxText from '@/components/ParallaxText';
-import BentoFeatures from '@/components/BentoFeatures';
-import Steps from '@/components/Steps';
-import PainPoints from '@/components/PainPoints';
-import Impacts from '@/components/Impacts';
-import ContentSections from '@/components/ContentSections';
+import LogoBar from '@/components/LogoBar';
+import Features from '@/components/Features';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
 
@@ -42,12 +38,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <ParallaxText />
-        <BentoFeatures />
-        <Steps />
-        <PainPoints />
-        <Impacts />
-        <ContentSections />
+        <LogoBar />
+        <Features />
       </main>
       <Footer
         brandName="Refyne"
