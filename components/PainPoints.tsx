@@ -1,133 +1,156 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-
 const PainPoints = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  const painPoints = [
-    {
-      number: "01",
-      title: "Manual tracking & paperwork",
-      description: "Drowning in spreadsheets and paper records? Losing track of attendance, grades, and student progress across scattered files wastes precious time."
-    },
-    {
-      number: "02",
-      title: "Parent communication challenges",
-      description: "Struggling to keep parents informed and engaged? Phone calls, text messages, and paper notices create inconsistent communication."
-    },
-    {
-      number: "03",
-      title: "Time-consuming admin tasks",
-      description: "Educators spending hours on administrative work instead of teaching? Manual processes drain energy and reduce teaching quality."
-    }
-  ];
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full py-20 md:py-32 border-b"
-      style={{
-        backgroundColor: 'var(--bg-primary)',
-        borderColor: 'var(--internal-color-subtle-stroke)'
-      }}
-    >
-      {/* Vertical border lines */}
-      <div className="absolute inset-0 max-w-[1600px] mx-auto pointer-events-none z-20">
-        <div className="absolute left-4 md:left-12 lg:left-16 top-0 bottom-0 w-px" style={{
-          backgroundColor: 'var(--internal-color-subtle-stroke)'
-        }}></div>
-        <div className="absolute right-4 md:right-12 lg:right-16 top-0 bottom-0 w-px" style={{
-          backgroundColor: 'var(--internal-color-subtle-stroke)'
-        }}></div>
+    <section className="relative pt-16 md:pt-28 pb-24 md:pb-40 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
+
+      {/* Vertical grid lines */}
+      <div className="absolute inset-0 max-w-[1250px] mx-auto pointer-events-none" style={{ zIndex: 1 }}>
+        <div className="absolute left-5 top-0 bottom-0 w-px" style={{ backgroundColor: 'var(--internal-color-default-stroke)' }} />
+        <div className="absolute right-5 top-0 bottom-0 w-px" style={{ backgroundColor: 'var(--internal-color-default-stroke)' }} />
       </div>
 
-      {/* Grey background - contained within vertical lines */}
-      <div className="absolute inset-0 max-w-[1600px] mx-auto">
+      {/* Center content */}
+      <div className="relative z-10 max-w-[1250px] mx-auto px-5">
+
+        {/* Floating cards - stacked on each side, vertically centered with title/desc */}
+        {/* Left stack */}
         <div
-          className="absolute top-0 bottom-0 left-4 md:left-12 lg:left-16 right-4 md:right-12 lg:right-16"
-          style={{
-            backgroundColor: 'var(--bg-secondary)'
-          }}
-        />
-      </div>
+          className="absolute hidden lg:block pointer-events-none select-none"
+          style={{ top: '42%', left: '60px', transform: 'translateY(-50%)', zIndex: 0 }}
+        >
+          {/* Back card */}
+          <div
+            className="absolute bg-white rounded-lg px-4 py-3 shadow-md border"
+            style={{ borderColor: 'var(--border-subtle)', maxWidth: '200px', transform: 'rotate(-6deg) translateY(-18px)', zIndex: 1 }}
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide block mb-0.5" style={{ color: 'var(--color-purple-600)' }}>To-Do</span>
+            <p className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text-primary)' }}>Chase parent payments for term 2</p>
+          </div>
+          {/* Front card */}
+          <div
+            className="relative bg-white rounded-lg px-4 py-3 shadow-lg border"
+            style={{ borderColor: 'var(--border-subtle)', maxWidth: '200px', transform: 'rotate(-2deg) translateY(35px) translateX(10px)', zIndex: 2 }}
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide block mb-0.5" style={{ color: '#e53e3e' }}>Urgent</span>
+            <p className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text-primary)' }}>Update attendance registers manually</p>
+          </div>
+        </div>
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-5">
-        {/* Section Header */}
-        <div className="mb-12 md:mb-20">
-          <p className="text-[16px] md:text-[20px] lg:text-[25px] leading-[1.6] max-w-[1000px]" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-bold">Common challenges we solve.</span> Running a learning center shouldn't be this difficult.
+        {/* Right stack */}
+        <div
+          className="absolute hidden lg:block pointer-events-none select-none"
+          style={{ top: '42%', right: '60px', transform: 'translateY(-50%)', zIndex: 0 }}
+        >
+          {/* Back card */}
+          <div
+            className="absolute bg-white rounded-lg px-4 py-3 shadow-md border"
+            style={{ borderColor: 'var(--border-subtle)', maxWidth: '200px', transform: 'rotate(6deg) translateY(-18px)', zIndex: 1 }}
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide block mb-0.5" style={{ color: '#d69e2e' }}>Alert</span>
+            <p className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text-primary)' }}>15 parents haven&apos;t received reports</p>
+          </div>
+          {/* Front card */}
+          <div
+            className="relative bg-white rounded-lg px-4 py-3 shadow-lg border"
+            style={{ borderColor: 'var(--border-subtle)', maxWidth: '200px', transform: 'rotate(2deg) translateY(35px) translateX(-10px)', zIndex: 2 }}
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide block mb-0.5" style={{ color: '#e53e3e' }}>Notice</span>
+            <p className="text-[12.5px] leading-[1.4]" style={{ color: 'var(--text-primary)' }}>Class schedule conflict for Room 3</p>
+          </div>
+        </div>
+
+        {/* Title + description */}
+        <div className="relative z-10 text-center max-w-[700px] mx-auto mb-14 md:mb-18">
+          <h2
+            className="text-[2.75rem] sm:text-[3.25rem] md:text-[4.25rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
+            style={{ color: 'var(--color-purple-800)' }}
+          >
+            Manual admin<br />kills momentum.
+          </h2>
+          <p
+            className="text-[15px] md:text-[17px] leading-[1.6] max-w-[520px] mx-auto"
+            style={{ color: 'var(--internal-color-accent-foreground)' }}
+          >
+            Paper registers. WhatsApp groups. Scattered spreadsheets. Your team spends more time on admin than on what matters — educating students.
           </p>
         </div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 gap-6 md:gap-8">
-          {painPoints.map((point, index) => (
-            <div
-              key={index}
-              className={`transition-all duration-700 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-              }`}
-              style={{
-                transitionDelay: `${index * 150}ms`
-              }}
-            >
-              <div
-                className="w-full p-6 md:p-10 lg:p-12 rounded-lg hover:shadow-lg transition-shadow duration-300"
-                style={{
-                  backgroundColor: 'var(--bg-primary)',
-                  border: '1px solid var(--internal-color-subtle-stroke)',
-                  boxShadow: '0 4px 24px rgba(0, 0, 0, 0.04)'
-                }}
-              >
-                {/* Number with animation */}
-                <div
-                  className="text-[40px] md:text-[48px] lg:text-[56px] font-bold leading-none mb-3 md:mb-4 transition-transform duration-500 hover:scale-110"
-                  style={{
-                    color: 'var(--color-purple-200)',
-                    fontWeight: '700',
-                    display: 'inline-block'
-                  }}
-                >
-                  {point.number}
-                </div>
+        {/* Workflow diagram */}
+        <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
+          {/* Step 1 */}
+          <div
+            className="rounded-xl px-6 py-5 border max-w-[300px] w-full"
+            style={{
+              backgroundColor: 'var(--color-purple-100)',
+              borderColor: 'var(--color-purple-200)',
+            }}
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide block mb-1.5" style={{ color: 'var(--color-purple-600)' }}>
+              Problem
+            </span>
+            <p className="text-[14px] md:text-[15px] font-medium leading-[1.4]" style={{ color: 'var(--color-purple-800)' }}>
+              Track attendance across 12 classes manually
+            </p>
+          </div>
 
-                {/* Title */}
-                <h3 className="text-[20px] md:text-[24px] lg:text-[28px] font-semibold mb-3 md:mb-4" style={{ color: 'var(--text-primary)' }}>
-                  {point.title}
-                </h3>
+          {/* Arrow */}
+          <div className="hidden md:flex items-center px-3" style={{ color: 'var(--color-purple-300)' }}>
+            <svg width="56" height="12" viewBox="0 0 56 12" fill="none">
+              <path d="M0 6h52M48 1l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
 
-                {/* Description */}
-                <p className="text-[14px] md:text-[16px] lg:text-[18px] leading-[1.6]" style={{ color: 'var(--text-secondary)' }}>
-                  {point.description}
-                </p>
+          {/* Step 2 */}
+          <div
+            className="rounded-xl px-6 py-5 border max-w-[300px] w-full bg-white"
+            style={{ borderColor: 'var(--border)', borderStyle: 'dashed' }}
+          >
+            <div className="flex items-center justify-between text-[12px] mb-2" style={{ color: 'var(--internal-color-caption-foreground)' }}>
+              <span>Class</span>
+              <span>Status</span>
+            </div>
+            <div className="space-y-2">
+              <div className="flex items-center justify-between text-[13px]">
+                <span style={{ color: 'var(--text-primary)' }}>Year 5 Maths</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">Done</span>
+              </div>
+              <div className="flex items-center justify-between text-[13px]">
+                <span style={{ color: 'var(--text-primary)' }}>Year 3 English</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-medium">Missing</span>
+              </div>
+              <div className="flex items-center justify-between text-[13px]">
+                <span style={{ color: 'var(--text-primary)' }}>Year 6 Science</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">Done</span>
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Arrow */}
+          <div className="hidden md:flex items-center px-3" style={{ color: 'var(--color-purple-300)' }}>
+            <svg width="56" height="12" viewBox="0 0 56 12" fill="none">
+              <path d="M0 6h52M48 1l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+
+          {/* Step 3 */}
+          <div
+            className="rounded-xl px-6 py-5 max-w-[300px] w-full"
+            style={{
+              backgroundColor: 'rgba(229, 62, 62, 0.08)',
+              border: '1px solid rgba(229, 62, 62, 0.2)',
+            }}
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide block mb-1.5" style={{ color: '#e53e3e' }}>
+              Action needed
+            </span>
+            <p className="text-[14px] md:text-[15px] font-medium leading-[1.4]" style={{ color: 'var(--text-primary)' }}>
+              Chase Year 3 teacher for missing attendance
+            </p>
+          </div>
         </div>
       </div>
+
     </section>
   );
 };

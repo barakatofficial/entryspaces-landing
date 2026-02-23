@@ -1,7 +1,10 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import LogoBar from '@/components/LogoBar';
+import PainPoints from '@/components/PainPoints';
+import Consequences from '@/components/Consequences';
+import CTA from '@/components/CTA';
 import Features from '@/components/Features';
+import FeatureCards from '@/components/FeatureCards';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
 
@@ -38,8 +41,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <LogoBar />
+        <PainPoints />
+        <Consequences />
+        <CTA />
         <Features />
+        <FeatureCards />
       </main>
       <Footer
         brandName="Refyne"

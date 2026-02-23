@@ -1,9 +1,9 @@
 'use client';
 
 const logos = [
-  { type: 'image' as const, src: '/gic-log.png', alt: 'Greenwich Islamic Centre' },
-  { type: 'image' as const, src: '/shm-logo.png', alt: 'Streatham Hill Mosque' },
-  { type: 'text' as const, name: 'Bright Futures Academy' },
+  { type: 'text' as const, name: 'Excel Tuition' },
+  { type: 'text' as const, name: 'Pinnacle Learning' },
+  { type: 'text' as const, name: 'Horizon Education' },
   { type: 'text' as const, name: 'Excel Tuition' },
   { type: 'text' as const, name: 'Pinnacle Learning' },
   { type: 'text' as const, name: 'Horizon Education' },
