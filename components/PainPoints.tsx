@@ -2,7 +2,7 @@
 
 const PainPoints = () => {
   return (
-    <section className="relative pt-16 md:pt-28 pb-24 md:pb-40 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
+    <section className="relative pt-12 md:pt-18 pb-16 md:pb-24 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
 
       {/* Vertical grid lines */}
       <div className="absolute inset-0 max-w-[1250px] mx-auto pointer-events-none" style={{ zIndex: 1 }}>

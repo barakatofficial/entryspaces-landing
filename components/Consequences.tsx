@@ -2,7 +2,7 @@
 
 const Consequences = () => {
   return (
-    <section className="relative pt-16 md:pt-24 pb-24 md:pb-36 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
+    <section className="relative pt-8 md:pt-12 pb-10 md:pb-16 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
 
       {/* Vertical grid lines + top border — matching PainPoints */}
       <div className="absolute inset-0 max-w-[1250px] mx-auto pointer-events-none" style={{ zIndex: 1 }}>
@@ -29,7 +29,7 @@ const Consequences = () => {
 
       <div className="relative z-10 max-w-[1250px] mx-auto px-5">
         {/* Title + description */}
-        <div className="text-center max-w-[750px] mx-auto mb-14 md:mb-20">
+        <div className="text-center max-w-[750px] mx-auto mb-8 md:mb-12">
           <h2
             className="text-[2.25rem] sm:text-[2.75rem] md:text-[3.5rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
             style={{ color: 'var(--color-purple-800)' }}

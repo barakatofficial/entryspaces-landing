@@ -5,6 +5,7 @@ import Consequences from '@/components/Consequences';
 import CTA from '@/components/CTA';
 import Features from '@/components/Features';
 import FeatureCards from '@/components/FeatureCards';
+import Testimonials from '@/components/Testimonials';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
 
@@ -46,6 +47,7 @@ export default function Home() {
         <CTA />
         <Features />
         <FeatureCards />
+        <Testimonials />
       </main>
       <Footer
         brandName="Refyne"
