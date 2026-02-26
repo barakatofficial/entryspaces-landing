@@ -31,7 +31,7 @@ const Consequences = () => {
         {/* Title + description */}
         <div className="text-center max-w-[750px] mx-auto mb-8 md:mb-12">
           <h2
-            className="text-[2.25rem] sm:text-[2.75rem] md:text-[3.5rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
+            className="text-[1.75rem] sm:text-[2.75rem] md:text-[3.5rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
             style={{ color: 'var(--color-purple-800)' }}
           >
             Every gap in your system<br />costs you trust.

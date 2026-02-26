@@ -63,7 +63,7 @@ const PainPoints = () => {
         {/* Title + description */}
         <div className="relative z-10 text-center max-w-[700px] mx-auto mb-14 md:mb-18">
           <h2
-            className="text-[2.75rem] sm:text-[3.25rem] md:text-[4.25rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
+            className="text-[2rem] sm:text-[3.25rem] md:text-[4.25rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
             style={{ color: 'var(--color-purple-800)' }}
           >
             Manual admin<br />kills momentum.

@@ -7,47 +7,47 @@ const testimonials = [
   {
     text: '"Refyne replaced three different tools we were using. Attendance, parent comms, and class management — all in one place."',
     name: 'Sarah Johnson',
-    role: 'Head Teacher, Bright Minds Academy',
+    role: 'Head Teacher',
   },
   {
     text: '"The parent portal alone saved us hours each week. Parents stopped calling to ask about attendance — they just check the app."',
-    name: 'Mohammed Ali',
-    role: 'Director, Al-Noor Learning Centre',
+    name: 'Ahmed Hassan',
+    role: 'Centre Director',
   },
   {
     text: '"Setting up was surprisingly quick. We had the whole team onboarded within a day and parents connected within the week."',
     name: 'Emily Chen',
-    role: 'Admin Manager, Sunrise Tuition',
+    role: 'Admin Manager',
   },
   {
     text: '"I can finally see real-time data on how our classes are performing. The dashboard is genuinely useful, not just pretty."',
     name: 'David Okonkwo',
-    role: 'Principal, Harmony Education Centre',
+    role: 'Principal',
   },
   {
     text: '"We used to track everything on paper registers. Refyne digitised our whole operation and we haven\'t looked back."',
-    name: 'Fatima Begum',
-    role: 'Founder, Crescent Academy',
+    name: 'Rachel Thompson',
+    role: 'Founder',
   },
   {
     text: '"The attendance tracking is spot on. Teachers mark it in seconds and I get full reports without chasing anyone."',
     name: 'James Patterson',
-    role: 'Operations Lead, Summit Learning Hub',
+    role: 'Operations Lead',
   },
   {
     text: '"Parents love the updates they get. It built so much more trust between us and the families we serve."',
-    name: 'Aisha Rahman',
-    role: 'Centre Manager, Iqra Institute',
+    name: 'Fatima Begum',
+    role: 'Centre Manager',
   },
   {
     text: '"We went from managing 3 classes to 12 without adding any admin overhead. Refyne scales beautifully."',
     name: 'Thomas Wright',
-    role: 'Co-Founder, Excel Tutors',
+    role: 'Co-Founder',
   },
   {
     text: '"Finally a platform that understands supplementary education. It\'s not trying to be a school MIS — it\'s built for us."',
     name: 'Priya Patel',
-    role: 'Director, Vidya Learning Centre',
+    role: 'Director',
   },
 ];
 
@@ -80,7 +80,7 @@ const TestimonialsColumn = ({
           {testimonials.map((t, i) => (
             <div
               key={`${loopIndex}-${i}`}
-              className="rounded-2xl border p-8 max-w-xs w-full"
+              className="rounded-2xl border p-6 sm:p-8 max-w-xs w-full"
               style={{
                 backgroundColor: '#ffffff',
                 borderColor: '#e8e5ea',
@@ -131,7 +131,7 @@ const Testimonials = () => {
         </div>
 
         {/* Three scrolling columns */}
-        <div className="flex mt-10 justify-left gap-14 max-h-[600px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
+        <div className="flex mt-10 justify-center gap-5 md:gap-10 lg:gap-14 max-h-[500px] md:max-h-[600px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
           <TestimonialsColumn testimonials={col1} duration={18} className="hidden md:block" />
           <TestimonialsColumn testimonials={col2} duration={14} />
           <TestimonialsColumn testimonials={col3} duration={16} className="hidden lg:block" />

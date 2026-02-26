@@ -209,6 +209,37 @@ body {
   background-clip: text;
 }
 
+/* 3D Flip Button */
+.flip-btn .flip-btn-inner {
+  position: relative;
+  display: inline-block;
+}
+
+.flip-btn .flip-btn-text {
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+}
+
+.flip-btn .flip-btn-text:last-child {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: rotateX(90deg) translateY(50%);
+}
+
+.flip-btn:hover .flip-btn-text:first-child {
+  opacity: 0;
+  transform: rotateX(-90deg) translateY(-50%);
+}
+
+.flip-btn:hover .flip-btn-text:last-child {
+  opacity: 1;
+  transform: rotateX(0deg) translateY(0);
+}
+
 /* Container Widths */
 .container-default {
   max-width: 1280px;

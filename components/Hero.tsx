@@ -2,61 +2,75 @@
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
+    <section className="relative overflow-hidden" style={{ backgroundColor: '#0a0515' }}>
+      {/* Background image */}
+      <img
+        src="/bg.jpeg"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+      />
+
       {/* Content */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-5 pt-36 md:pt-48 pb-10 md:pb-14">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-5 pt-40 sm:pt-44 md:pt-48 pb-14 md:pb-14">
 
         {/* Eyebrow */}
-        <div className="text-center mb-3 animate-fadeInUp" style={{ animationDelay: '0ms' }}>
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[12px] font-medium" style={{
-            backgroundColor: 'var(--color-purple-100)',
-            color: 'var(--color-purple-600)',
+        <div className="text-left md:text-center mb-6 animate-fadeInUp" style={{ animationDelay: '0ms' }}>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium" style={{
+            backgroundColor: 'rgba(255, 255, 255, 0.1)',
+            color: 'rgba(255, 255, 255, 0.7)',
+            border: '1px solid rgba(255, 255, 255, 0.15)',
           }}>
             Trusted by education providers across the UK
           </span>
         </div>
 
         {/* Headline */}
-        <h1 className="text-center text-[2.25rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem] font-bold leading-[1.08] tracking-[-0.03em] max-w-[700px] mx-auto animate-fadeInUp" style={{
-          color: 'var(--color-purple-800)',
+        <h1 className="text-left md:text-center text-[2.5rem] sm:text-[3rem] md:text-[3.5rem] lg:text-[4rem] font-bold leading-[1.1] tracking-[-0.03em] max-w-[700px] md:mx-auto animate-fadeInUp" style={{
+          color: '#ffffff',
           animationDelay: '100ms'
         }}>
-          Education management, refined.
+          The operating system for modern education.
         </h1>
 
         {/* Subheadline */}
-        <p className="mt-4 max-w-[480px] text-center text-[15px] md:text-[17px] leading-[1.6] mx-auto animate-fadeInUp" style={{
-          color: 'var(--internal-color-accent-foreground)',
+        <p className="mt-6 max-w-[420px] md:max-w-[500px] text-left md:text-center text-[15px] sm:text-[16px] md:text-[17px] leading-[1.6] md:mx-auto animate-fadeInUp" style={{
+          color: 'rgba(255, 255, 255, 0.55)',
           animationDelay: '200ms'
         }}>
           The all-in-one platform to manage students, track attendance, engage parents, and streamline your operations.
         </p>
 
         {/* CTAs */}
-        <div className="flex items-center justify-center gap-2.5 mt-7 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
+        <div className="flex items-center justify-start md:justify-center gap-3 mt-10 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
           <a
             href="https://app.refyne.so/signup"
-            className="inline-flex items-center justify-center px-6 py-2 text-[14px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-lg active:scale-[0.97]"
-            style={{ backgroundColor: 'var(--color-purple-600)', color: 'white' }}
+            className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
+            style={{ backgroundColor: '#ffffff', color: 'var(--color-purple-700)' }}
           >
-            Get Started
+            <span className="flip-btn-inner">
+              <span className="flip-btn-text">Get Started</span>
+              <span className="flip-btn-text">Get Started</span>
+            </span>
           </a>
           <a
             href="mailto:hello@refyne.so"
-            className="inline-flex items-center justify-center px-6 py-2 text-[14px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-md active:scale-[0.97]"
-            style={{ backgroundColor: 'var(--color-purple-100)', color: 'var(--color-purple-700)' }}
+            className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-md active:scale-[0.97]"
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.2)' }}
           >
-            Contact Sales
+            <span className="flip-btn-inner">
+              <span className="flip-btn-text">Contact Sales</span>
+              <span className="flip-btn-text">Contact Sales</span>
+            </span>
           </a>
         </div>
       </div>
 
       {/* Screenshot - Full Width */}
-      <div className="relative z-10 w-full px-5 animate-fadeInUp" style={{ animationDelay: '400ms' }}>
-        <div className="relative rounded-2xl overflow-hidden p-2 md:p-3" style={{
-          backgroundColor: 'var(--color-purple-100)',
-          border: '1px solid var(--color-purple-200)',
-          boxShadow: '0 20px 60px rgba(82, 47, 128, 0.15), 0 8px 24px rgba(82, 47, 128, 0.08)',
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-5 pb-20 md:pb-20 animate-fadeInUp" style={{ animationDelay: '400ms' }}>
+        <div className="relative rounded-2xl overflow-hidden p-2.5 md:p-3" style={{
+          backgroundColor: 'rgba(255, 255, 255, 0.08)',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2)',
         }}>
           <img
             src="/dashboard.png"

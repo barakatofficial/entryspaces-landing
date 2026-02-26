@@ -46,10 +46,13 @@ const Navbar = () => {
             </a>
             <a
               href="https://app.refyne.so/signup"
-              className="px-6 py-2 text-[14px] font-semibold rounded-xl transition-all duration-300 hover:scale-[1.03] hover:shadow-lg active:scale-[0.97]"
+              className="flip-btn px-6 py-2 text-[14px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
             >
-              Get Started
+              <span className="flip-btn-inner">
+                <span className="flip-btn-text">Get Started</span>
+                <span className="flip-btn-text">Get Started</span>
+              </span>
             </a>
           </div>
 
@@ -119,11 +122,14 @@ const Navbar = () => {
             </a>
             <a
               href="https://app.refyne.so/signup"
-              className="block w-full px-4 py-3 text-center text-[15px] font-medium rounded-lg transition-all duration-200"
+              className="flip-btn block w-full px-4 py-3 text-center text-[15px] font-medium rounded-lg transition-shadow duration-200"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
               onClick={() => setMobileMenuOpen(false)}
             >
-              Get Started
+              <span className="flip-btn-inner">
+                <span className="flip-btn-text">Get Started</span>
+                <span className="flip-btn-text">Get Started</span>
+              </span>
             </a>
           </div>
         </div>

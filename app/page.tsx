@@ -6,6 +6,9 @@ import CTA from '@/components/CTA';
 import Features from '@/components/Features';
 import FeatureCards from '@/components/FeatureCards';
 import Testimonials from '@/components/Testimonials';
+import Pricing from '@/components/Pricing';
+import FeatureGrid from '@/components/FeatureGrid';
+import CTABottom from '@/components/CTABottom';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
 
@@ -48,6 +51,9 @@ export default function Home() {
         <Features />
         <FeatureCards />
         <Testimonials />
+        <Pricing />
+        <FeatureGrid />
+        <CTABottom />
       </main>
       <Footer
         brandName="Refyne"
