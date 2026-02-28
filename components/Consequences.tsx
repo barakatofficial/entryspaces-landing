@@ -34,13 +34,13 @@ const Consequences = () => {
             className="text-[1.75rem] sm:text-[2.75rem] md:text-[3.5rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
             style={{ color: 'var(--color-purple-800)' }}
           >
-            Every gap in your system<br />costs you trust.
+            Poor tuition management<br />costs you families.
           </h2>
           <p
             className="text-[15px] md:text-[17px] leading-[1.6] max-w-[520px] mx-auto"
             style={{ color: 'var(--internal-color-accent-foreground)' }}
           >
-            Every missed register is a parent who loses confidence, a student who slips through the cracks, or a report you can&apos;t produce.
+            Every missed register is a parent who loses confidence. Every delayed update is a family that considers leaving your tuition centre.
           </p>
         </div>
 

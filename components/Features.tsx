@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 const features = [
   {
     title: 'Manage',
-    description: 'Organise students, classes, and educators with an intuitive dashboard built for learning centres.',
+    description: 'Organise students, classes, and teachers with an intuitive dashboard built for tuition centres.',
     image: '/dashboard.png',
   },
   {
@@ -64,13 +64,13 @@ const Features = () => {
             className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] mb-4"
             style={{ color: 'var(--color-purple-800)' }}
           >
-            Powerful, yet simple.
+            Tuition management, simplified.
           </h2>
           <p
             className="text-[15px] md:text-[17px] leading-[1.6]"
             style={{ color: 'var(--internal-color-accent-foreground)' }}
           >
-            Everything you need to run your institution — from enrolment to engagement — in one place.
+            Everything your tuition centre needs — from enrolment to engagement — in one place.
           </p>
         </div>
 

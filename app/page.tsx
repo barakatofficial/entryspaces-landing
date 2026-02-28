@@ -19,7 +19,7 @@ const jsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations.",
+    "Tuition management software built for tuition centres and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations.",
   url: "https://refyne.so",
   offers: {
     "@type": "Offer",
@@ -57,7 +57,7 @@ export default function Home() {
       </main>
       <Footer
         brandName="Refyne"
-        tagline="The modern education management platform for learning centers, tuition centers, and academies. Streamline operations and engage your community."
+        tagline="Tuition management software built for tuition centres and academies. Manage students, track attendance, and engage parents — all in one platform."
         ctaText="Get Started"
         ctaLink="#"
         sections={[

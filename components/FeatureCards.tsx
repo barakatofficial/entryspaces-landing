@@ -285,9 +285,9 @@ const PlatformOverlay = () => (
 const cards = [
   {
     counter: '1/4',
-    title: 'Manage your entire institution',
+    title: 'Manage your entire tuition centre',
     description:
-      'From enrolment to graduation, manage classes, students, and teachers all from one centralised dashboard. No more scattered spreadsheets.',
+      'From enrolment to graduation, manage classes, students, and teachers from one centralised dashboard. No more scattered spreadsheets.',
     image: '/prop.jpeg',
     overlay: <ManageOverlay />,
   },
@@ -309,9 +309,9 @@ const cards = [
   },
   {
     counter: '4/4',
-    title: 'One platform for everyone',
+    title: 'One platform for your whole tuition centre',
     description:
-      'Manage parents, teachers, and students from a single admin dashboard. Assign roles, control access, and keep everyone connected — no extra tools needed.',
+      'Parents, teachers, and students — managed from a single dashboard. Assign roles, control access, and keep everyone connected.',
     image: '/prop.jpeg',
     overlay: <PlatformOverlay />,
   },
@@ -392,13 +392,13 @@ const FeatureCards = () => {
           className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] mb-4"
           style={{ color: 'var(--color-purple-800)' }}
         >
-          Everything you need, nothing you don&apos;t.
+          Built for tuition centres, not schools.
         </h2>
         <p
           className="text-[15px] md:text-[17px] leading-[1.6]"
           style={{ color: 'var(--internal-color-accent-foreground)' }}
         >
-          Refyne gives your team the tools to manage, track, and engage — without the complexity of enterprise software.
+          Refyne is tuition management software designed for how tuition centres actually work — not a bloated school MIS.
         </p>
         </div>
       </div>

@@ -10,23 +10,27 @@ const hostGrotesk = Host_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Refyne - Education Management, Refined",
+    default: "Refyne - Tuition Centre Management Software | Manage, Track & Engage",
     template: "%s | Refyne",
   },
   description:
-    "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations — all in one platform.",
+    "Tuition management software built for tuition centres, learning centres, and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations — all in one platform.",
   keywords: [
-    "education management",
-    "learning center software",
-    "tuition center management",
-    "student management",
-    "attendance tracking",
+    "tuition centre management",
+    "tuition centre software",
+    "tuition management software",
+    "tuition centre app",
+    "tuition centre attendance",
+    "student management software",
+    "attendance tracking software",
     "parent portal",
-    "education CRM",
-    "academy management",
+    "tuition centre CRM",
+    "academy management software",
     "refyne",
     "tutoring software",
-    "education platform",
+    "supplementary education software",
+    "learning centre management",
+    "tuition centre UK",
   ],
   authors: [{ name: "Refyne" }],
   creator: "Refyne",
@@ -40,23 +44,23 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "https://refyne.so",
     siteName: "Refyne",
-    title: "Refyne - Education Management, Refined",
+    title: "Refyne - Tuition Centre Management Software",
     description:
-      "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations.",
+      "Tuition management software built for tuition centres and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Refyne - Education Management, Refined",
+        alt: "Refyne - Tuition Centre Management Software",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Refyne - Education Management, Refined",
+    title: "Refyne - Tuition Centre Management Software",
     description:
-      "The modern education management platform for learning centers, tuition centers, and academies. Manage students, track attendance, engage parents, and streamline operations.",
+      "Tuition management software built for tuition centres and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations.",
     images: ["/og-image.png"],
   },
   icons: {

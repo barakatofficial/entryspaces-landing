@@ -17,13 +17,13 @@ const CTA = () => {
           className="text-[1.75rem] sm:text-[2.5rem] md:text-[3.25rem] lg:text-[3.75rem] font-bold leading-[1.1] tracking-[-0.03em] mb-5"
           style={{ color: '#ffffff' }}
         >
-          Refyne automates the busywork, so you can focus on educating.
+          Tuition centre management that works, so you can focus on teaching.
         </h2>
         <p
           className="text-[15px] md:text-[17px] leading-[1.6] max-w-[560px] mx-auto"
           style={{ color: 'rgba(255, 255, 255, 0.6)' }}
         >
-          Get back to what matters — teaching students, engaging parents, and growing your institution. Let Refyne handle the rest.
+          Automate attendance, keep parents informed, and manage your tuition centre from one platform. Let Refyne handle the admin.
         </p>
       </div>
     </section>

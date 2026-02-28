@@ -23,7 +23,7 @@ const CTABottom = () => {
           className="text-[15px] md:text-[17px] leading-[1.6] max-w-[560px] mx-auto mb-6"
           style={{ color: 'rgba(255, 255, 255, 0.6)' }}
         >
-          Join learning centres across the UK already using Refyne to manage students, track attendance, and engage parents — all from one platform.
+          Join tuition centres across the UK already using Refyne to manage students, track attendance, and engage parents — all from one platform.
         </p>
         <a
           href="https://app.refyne.so/signup"

@@ -106,7 +106,7 @@ const FeatureGrid = () => {
             className="text-[15px] md:text-[17px] leading-[1.6]"
             style={{ color: 'var(--internal-color-accent-foreground)' }}
           >
-            Every feature your learning centre needs — all included from day one.
+            Every feature your tuition centre needs — included from day one.
           </p>
         </div>
 

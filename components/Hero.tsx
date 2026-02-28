@@ -20,7 +20,7 @@ const Hero = () => {
             color: 'rgba(255, 255, 255, 0.7)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
           }}>
-            Trusted by education providers across the UK
+            Tuition centre management, refined
           </span>
         </div>
 
@@ -29,7 +29,7 @@ const Hero = () => {
           color: '#ffffff',
           animationDelay: '100ms'
         }}>
-          The operating system for modern education.
+          The smarter way to run your tuition centre.
         </h1>
 
         {/* Subheadline */}
@@ -37,7 +37,7 @@ const Hero = () => {
           color: 'rgba(255, 255, 255, 0.55)',
           animationDelay: '200ms'
         }}>
-          The all-in-one platform to manage students, track attendance, engage parents, and streamline your operations.
+          Tuition management software that handles students, attendance, and parent communication — so you can focus on teaching.
         </p>
 
         {/* CTAs */}
@@ -58,8 +58,8 @@ const Hero = () => {
             style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.2)' }}
           >
             <span className="flip-btn-inner">
-              <span className="flip-btn-text">Contact Sales</span>
-              <span className="flip-btn-text">Contact Sales</span>
+              <span className="flip-btn-text">Book Demo</span>
+              <span className="flip-btn-text">Book Demo</span>
             </span>
           </a>
         </div>

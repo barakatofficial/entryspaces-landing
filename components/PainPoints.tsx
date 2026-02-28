@@ -66,13 +66,13 @@ const PainPoints = () => {
             className="text-[2rem] sm:text-[3.25rem] md:text-[4.25rem] font-bold leading-[1.08] tracking-[-0.03em] mb-5"
             style={{ color: 'var(--color-purple-800)' }}
           >
-            Manual admin<br />kills momentum.
+            Running a tuition centre<br />shouldn&apos;t feel this hard.
           </h2>
           <p
             className="text-[15px] md:text-[17px] leading-[1.6] max-w-[520px] mx-auto"
             style={{ color: 'var(--internal-color-accent-foreground)' }}
           >
-            Paper registers. WhatsApp groups. Scattered spreadsheets. Your team spends more time on admin than on what matters — educating students.
+            Paper registers. WhatsApp groups. Scattered spreadsheets. Most tuition centres spend more time on admin than on what matters — teaching students.
           </p>
         </div>
 

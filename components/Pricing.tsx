@@ -34,7 +34,7 @@ const Pricing = () => {
             className="text-[15px] md:text-[17px] leading-[1.6]"
             style={{ color: 'var(--internal-color-accent-foreground)' }}
           >
-            One plan. Everything included. No hidden fees, no long-term contracts.
+            One plan for your tuition centre. Everything included. No hidden fees, no contracts.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ const Pricing = () => {
                 className="text-[14px] md:text-[15px] leading-[1.6] mb-6 max-w-[320px]"
                 style={{ color: 'var(--internal-color-accent-foreground)' }}
               >
-                Everything you need to manage your learning centre, all in one place.
+                Everything your tuition centre needs to manage, track, and engage — all included.
               </p>
 
               <a

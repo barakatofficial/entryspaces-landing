@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 
 const testimonials = [
   {
-    text: '"Refyne replaced three different tools we were using. Attendance, parent comms, and class management — all in one place."',
+    text: '"Refyne replaced three different tools our tuition centre was using. Attendance, parent comms, and class management — all in one place."',
     name: 'Sarah Johnson',
     role: 'Head Teacher',
   },
@@ -25,7 +25,7 @@ const testimonials = [
     role: 'Principal',
   },
   {
-    text: '"We used to track everything on paper registers. Refyne digitised our whole operation and we haven\'t looked back."',
+    text: '"Our tuition centre used to track everything on paper registers. Refyne digitised our whole operation and we haven\'t looked back."',
     name: 'Rachel Thompson',
     role: 'Founder',
   },
@@ -45,7 +45,7 @@ const testimonials = [
     role: 'Co-Founder',
   },
   {
-    text: '"Finally a platform that understands supplementary education. It\'s not trying to be a school MIS — it\'s built for us."',
+    text: '"Finally a platform that understands tuition centres. It\'s not trying to be a school MIS — it\'s built for us."',
     name: 'Priya Patel',
     role: 'Director',
   },
@@ -120,13 +120,13 @@ const Testimonials = () => {
             className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] mb-4"
             style={{ color: 'var(--color-purple-800)' }}
           >
-            Trusted by education providers.
+            Trusted by tuition centres.
           </h2>
           <p
             className="text-[15px] md:text-[17px] leading-[1.6]"
             style={{ color: 'var(--internal-color-accent-foreground)' }}
           >
-            See what learning centres, tuition providers, and academies have to say about Refyne.
+            Hear from tuition centre owners and managers who switched to Refyne.
           </p>
         </div>
 
