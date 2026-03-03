@@ -53,7 +53,9 @@ const Hero = () => {
             </span>
           </a>
           <a
-            href="mailto:hello@refyne.so"
+            href="https://calendly.com/barak-kuchai/30min"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-md active:scale-[0.97]"
             style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.2)' }}
           >
