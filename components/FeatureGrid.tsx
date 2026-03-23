@@ -115,7 +115,7 @@ const FeatureGrid = () => {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1"
+              className="rounded-xl border p-6 transition-all duration-300 hover:-translate-y-1"
               style={{
                 backgroundColor: '#ffffff',
                 borderColor: '#e8e5ea',

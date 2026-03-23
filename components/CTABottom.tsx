@@ -27,7 +27,7 @@ const CTABottom = () => {
         </p>
         <a
           href="https://app.refyne.so/signup"
-          className="flip-btn inline-flex items-center justify-center px-8 py-3 text-[14px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
+          className="flip-btn inline-flex items-center justify-center px-8 py-3 text-[14px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
           style={{ backgroundColor: '#ffffff', color: 'var(--color-purple-600)' }}
         >
           <span className="flip-btn-inner">

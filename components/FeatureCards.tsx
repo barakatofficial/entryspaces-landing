@@ -142,7 +142,7 @@ const AttendanceOverlay = () => {
 /* ── Overlay for Card 3: Student Card ── */
 const StudentOverlay = () => (
   <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6 md:p-8">
-    <div className="bg-white rounded-lg border overflow-hidden relative w-full max-w-[280px] sm:max-w-[340px] shadow-md" style={{ borderColor: '#e8e5ea' }}>
+    <div className="bg-white rounded-xl border overflow-hidden relative w-full max-w-[280px] sm:max-w-[340px] shadow-md" style={{ borderColor: '#e8e5ea' }}>
       {/* Background blob accents */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -214,7 +214,7 @@ const PlatformOverlay = () => (
   <div className="absolute inset-0 flex items-center justify-center p-3 sm:p-6 md:p-8">
     <div className="w-full max-w-[300px] sm:max-w-[380px] space-y-2 sm:space-y-3">
       {/* Admin Hub Card */}
-      <div className="bg-white rounded-lg p-3 sm:p-4 border shadow-md" style={{ borderColor: '#e8e5ea' }}>
+      <div className="bg-white rounded-xl p-3 sm:p-4 border shadow-md" style={{ borderColor: '#e8e5ea' }}>
         <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
           <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center shadow-sm" style={{ backgroundColor: '#522F80' }}>
             <svg className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px]" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -417,7 +417,7 @@ const FeatureCards = () => {
                 style={getCardStyle(index)}
               >
                 <div
-                  className="flex flex-col md:flex-row rounded-2xl border overflow-hidden h-full"
+                  className="flex flex-col md:flex-row rounded-xl border overflow-hidden h-full"
                   style={{
                     backgroundColor: '#ffffff',
                     borderColor: 'rgba(0, 0, 0, 0.15)',
@@ -427,7 +427,7 @@ const FeatureCards = () => {
                   {/* Text content */}
                   <div className="md:flex-1 flex flex-col justify-center px-4 py-4 sm:px-8 md:px-12 sm:py-6 md:py-10">
                     <div
-                      className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-md text-[11px] sm:text-[12px] font-semibold mb-3 sm:mb-5 w-fit"
+                      className="inline-flex items-center px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-[11px] sm:text-[12px] font-semibold mb-3 sm:mb-5 w-fit"
                       style={{
                         backgroundColor: 'var(--color-purple-100)',
                         color: 'var(--color-purple-600)',

@@ -15,7 +15,7 @@ const Hero = () => {
 
         {/* Eyebrow */}
         <div className="text-left md:text-center mb-6 animate-fadeInUp" style={{ animationDelay: '0ms' }}>
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] sm:text-[13px] font-medium" style={{
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg text-[12px] sm:text-[13px] font-medium" style={{
             backgroundColor: 'rgba(255, 255, 255, 0.1)',
             color: 'rgba(255, 255, 255, 0.7)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
@@ -44,7 +44,7 @@ const Hero = () => {
         <div className="flex items-center justify-start md:justify-center gap-3 mt-10 animate-fadeInUp" style={{ animationDelay: '300ms' }}>
           <a
             href="https://app.refyne.so/signup"
-            className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
+            className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
             style={{ backgroundColor: '#ffffff', color: 'var(--color-purple-700)' }}
           >
             <span className="flip-btn-inner">
@@ -56,7 +56,7 @@ const Hero = () => {
             href="https://calendly.com/barak-kuchai/30min"
             target="_blank"
             rel="noopener noreferrer"
-            className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-md active:scale-[0.97]"
+            className="flip-btn inline-flex items-center justify-center px-7 py-3 text-[15px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-md active:scale-[0.97]"
             style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.2)' }}
           >
             <span className="flip-btn-inner">
@@ -69,7 +69,7 @@ const Hero = () => {
 
       {/* Screenshot - Full Width */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-5 pb-20 md:pb-20 animate-fadeInUp" style={{ animationDelay: '400ms' }}>
-        <div className="relative rounded-2xl overflow-hidden p-2.5 md:p-3" style={{
+        <div className="relative rounded-xl overflow-hidden p-2.5 md:p-3" style={{
           backgroundColor: 'rgba(255, 255, 255, 0.08)',
           border: '1px solid rgba(255, 255, 255, 0.12)',
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.2)',
@@ -77,7 +77,7 @@ const Hero = () => {
           <img
             src="/dashboard.png"
             alt="Refyne Dashboard"
-            className="w-full h-auto block rounded-xl"
+            className="w-full h-auto block rounded-lg"
           />
         </div>
       </div>

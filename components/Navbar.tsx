@@ -16,8 +16,8 @@ const Navbar = () => {
       <div className="w-full px-5">
         <div className="relative flex items-center justify-between h-16 md:h-18">
           {/* Logo - Left */}
-          <a href="/" className="flex items-center gap-2 flex-shrink-0 rounded-lg">
-            <img src="/refyne-final-v1-bg.png" alt="Refyne Logo" className="h-8 w-8 rounded-md" />
+          <a href="/" className="flex items-center gap-2 flex-shrink-0">
+            <img src="/refyne-final-v1-bg.png" alt="Refyne Logo" className="h-8 w-8 rounded-lg" />
             <span className="text-2xl font-semibold" style={{ color: 'var(--color-purple-600)' }}>REFYNE</span>
           </a>
 
@@ -46,7 +46,7 @@ const Navbar = () => {
             </a>
             <a
               href="https://app.refyne.so/signup"
-              className="flip-btn px-6 py-2 text-[14px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
+              className="flip-btn px-6 py-2 text-[14px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
               style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
             >
               <span className="flip-btn-inner">
@@ -60,7 +60,7 @@ const Navbar = () => {
           <div className="lg:hidden">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg transition-colors duration-200"
+              className="p-2 transition-colors duration-200"
               style={{ color: 'var(--text-primary)' }}
               aria-label="Toggle menu"
             >
@@ -103,7 +103,7 @@ const Navbar = () => {
             <a
               key={link.name}
               href={link.href}
-              className="block px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200"
+              className="block px-4 py-3 text-base font-medium transition-colors duration-200"
               style={{ color: 'var(--text-primary)' }}
               onClick={() => setMobileMenuOpen(false)}
             >

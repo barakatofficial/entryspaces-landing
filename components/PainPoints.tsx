@@ -80,7 +80,7 @@ const PainPoints = () => {
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
           {/* Step 1 */}
           <div
-            className="rounded-xl px-6 py-5 border max-w-[300px] w-full"
+            className="rounded-lg px-6 py-5 border max-w-[300px] w-full"
             style={{
               backgroundColor: 'var(--color-purple-100)',
               borderColor: 'var(--color-purple-200)',
@@ -103,7 +103,7 @@ const PainPoints = () => {
 
           {/* Step 2 */}
           <div
-            className="rounded-xl px-6 py-5 border max-w-[300px] w-full bg-white"
+            className="px-6 py-5 border max-w-[300px] w-full bg-white"
             style={{ borderColor: 'var(--border)', borderStyle: 'dashed' }}
           >
             <div className="flex items-center justify-between text-[12px] mb-2" style={{ color: 'var(--internal-color-caption-foreground)' }}>
@@ -113,15 +113,15 @@ const PainPoints = () => {
             <div className="space-y-2">
               <div className="flex items-center justify-between text-[13px]">
                 <span style={{ color: 'var(--text-primary)' }}>Year 5 Maths</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">Done</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-lg bg-green-100 text-green-700 font-medium">Done</span>
               </div>
               <div className="flex items-center justify-between text-[13px]">
                 <span style={{ color: 'var(--text-primary)' }}>Year 3 English</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-medium">Missing</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-lg bg-red-100 text-red-700 font-medium">Missing</span>
               </div>
               <div className="flex items-center justify-between text-[13px]">
                 <span style={{ color: 'var(--text-primary)' }}>Year 6 Science</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-green-100 text-green-700 font-medium">Done</span>
+                <span className="text-[11px] px-2 py-0.5 rounded-lg bg-green-100 text-green-700 font-medium">Done</span>
               </div>
             </div>
           </div>

@@ -80,7 +80,7 @@ const TestimonialsColumn = ({
           {testimonials.map((t, i) => (
             <div
               key={`${loopIndex}-${i}`}
-              className="rounded-2xl border p-6 sm:p-8 max-w-xs w-full"
+              className="rounded-xl border p-6 sm:p-8 max-w-xs w-full"
               style={{
                 backgroundColor: '#ffffff',
                 borderColor: '#e8e5ea',

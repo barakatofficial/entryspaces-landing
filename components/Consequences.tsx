@@ -62,7 +62,7 @@ const Consequences = () => {
               <p className="text-[14px] font-semibold" style={{ color: 'var(--text-primary)' }}>
                 Student Attendance
               </p>
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-red-100 text-red-600 font-semibold">
+              <span className="text-[11px] px-2 py-0.5 rounded-lg bg-red-100 text-red-600 font-semibold">
                 ↓ 23%
               </span>
             </div>
@@ -238,7 +238,7 @@ const Consequences = () => {
               Withdrawing My Child Due to Poor Communication
             </p>
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded flex items-center justify-center text-[11px] font-semibold text-white flex-shrink-0" style={{ backgroundColor: 'var(--color-purple-400)' }}>FA</div>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-semibold text-white flex-shrink-0" style={{ backgroundColor: 'var(--color-purple-400)' }}>FA</div>
               <div>
                 <p className="text-[13px] font-medium" style={{ color: 'var(--text-primary)' }}>Fatima Ahmed</p>
                 <p className="text-[11px]" style={{ color: 'var(--internal-color-caption-foreground)' }}>fatima.ahmed@email.com</p>

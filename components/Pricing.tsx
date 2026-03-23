@@ -40,7 +40,7 @@ const Pricing = () => {
 
         {/* Single Pricing Card */}
         <div
-          className="rounded-2xl border p-6 sm:p-8 md:p-10 lg:p-12"
+          className="rounded-xl border p-6 sm:p-8 md:p-10 lg:p-12"
           style={{
             backgroundColor: '#ffffff',
             borderColor: '#e8e5ea',
@@ -51,7 +51,7 @@ const Pricing = () => {
             {/* Left: Price + CTA */}
             <div className="flex-shrink-0">
               <span
-                className="inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold mb-5"
+                className="inline-flex items-center px-3 py-1 rounded-lg text-[12px] font-semibold mb-5"
                 style={{ backgroundColor: 'var(--color-purple-100)', color: 'var(--color-purple-600)' }}
               >
                 All-in-one plan
@@ -81,7 +81,7 @@ const Pricing = () => {
 
               <a
                 href="https://app.refyne.so/signup"
-                className="flip-btn inline-flex items-center justify-center px-8 py-3 text-[14px] font-semibold rounded-xl transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
+                className="flip-btn inline-flex items-center justify-center px-8 py-3 text-[14px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
                 style={{ backgroundColor: 'var(--color-purple-600)', color: 'white' }}
               >
                 <span className="flip-btn-inner">

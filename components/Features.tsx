@@ -80,11 +80,11 @@ const Features = () => {
           <img
             src="/prop.jpeg"
             alt=""
-            className="hidden md:block absolute -top-32 right-4 w-[320px] lg:w-[400px] h-[380px] lg:h-[460px] object-cover rounded-tl-[20rem] rounded-tr-[20rem]  pointer-events-none select-none"
+            className="hidden md:block absolute -top-32 right-4 w-[320px] lg:w-[400px] h-[380px] lg:h-[460px] object-cover pointer-events-none select-none"
             style={{ zIndex: 0, transform: 'rotate(90deg) scaleY(-1)' }}
           />
 
-        <div className="relative rounded-2xl overflow-hidden" style={{
+        <div className="relative rounded-xl overflow-hidden" style={{
           zIndex: 1,
           backgroundColor: 'var(--color-purple-100)',
           border: '1px solid var(--color-purple-200)',
