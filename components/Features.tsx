@@ -4,181 +4,151 @@ import { useState, useEffect } from 'react';
 
 const features = [
   {
-    title: 'Manage',
-    description: 'Organise students, classes, and teachers with an intuitive dashboard built for tuition centres.',
-    image: '/dashboard.png',
-  },
-  {
-    title: 'Track',
-    description: 'Monitor attendance, progress, and performance with real-time tracking and detailed reports.',
+    label: 'Attendance',
+    before: 'Chase teachers for registers. Reconcile them at the end of the day. Chase again for the ones that are missing.',
+    after: 'Teachers open the app, mark attendance in 30 seconds. You see it update before the class is over. No chasing, no end-of-day reconciliation, no gaps.',
     image: '/attendance.png',
   },
   {
-    title: 'Engage',
-    description: 'Connect with parents through a dedicated portal with notifications, updates, and communication tools.',
+    label: 'Payments',
+    before: 'Generate invoices manually. Send reminders. Follow up when they\'re ignored. Answer calls from parents asking what they owe.',
+    after: 'Every invoice, every payment, every outstanding balance in one view. Parents see their own status — they stop asking because they already know.',
+    image: '/dashboard.png',
+  },
+  {
+    label: 'Analytics',
+    before: 'No reliable data. Gut feeling on which classes are working. Realise a student dropped out two weeks after they stopped showing up.',
+    after: 'Know which students are at risk of leaving before they leave. See revenue forecasts based on current enrolment. Spot which classes are underperforming and why.',
     image: '/dashboard.png',
   },
 ];
 
-const CYCLE_DURATION = 6000;
+const CYCLE = 6000;
 
 const Features = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [shouldAdvance, setShouldAdvance] = useState(false);
+  const [advance, setAdvance] = useState(false);
 
   useEffect(() => {
-    if (shouldAdvance) {
-      setActiveIndex((prev) => (prev + 1) % features.length);
+    if (advance) {
+      setActive((p) => (p + 1) % features.length);
       setProgress(0);
-      setShouldAdvance(false);
+      setAdvance(false);
     }
-  }, [shouldAdvance]);
+  }, [advance]);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        const next = prev + (50 / CYCLE_DURATION) * 100;
-        if (next >= 100) {
-          setShouldAdvance(true);
-          return 100;
-        }
+    const iv = setInterval(() => {
+      setProgress((p) => {
+        const next = p + (50 / CYCLE) * 100;
+        if (next >= 100) { setAdvance(true); return 100; }
         return next;
       });
     }, 50);
-
-    return () => clearInterval(interval);
-  }, [activeIndex]);
-
-  const handleTabClick = (index: number) => {
-    setActiveIndex(index);
-    setProgress(0);
-  };
+    return () => clearInterval(iv);
+  }, [active]);
 
   return (
-    <section id="features" className="relative py-20 md:py-28 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <div className="max-w-[1250px] mx-auto px-5">
+    <section id="features" className="relative py-20 md:py-28" style={{ backgroundColor: '#F9F9FB' }}>
+      <div className="max-w-[1200px] mx-auto px-5">
+
         {/* Header */}
-        <div className="mb-12 md:mb-16 max-w-[600px]">
+        <div className="mb-12 md:mb-16 max-w-[560px]">
+          <p className="text-[12px] font-semibold uppercase tracking-widest mb-4" style={{ color: '#FF5900' }}>
+            Before &amp; after
+          </p>
           <h2
-            className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] mb-4"
-            style={{ color: 'var(--color-purple-800)' }}
+            className="text-[1.9rem] sm:text-[2.5rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.025em] mb-4"
+            style={{ color: '#15191E' }}
           >
-            Tuition management, simplified.
+            What changes when you stop doing it manually.
           </h2>
-          <p
-            className="text-[15px] md:text-[17px] leading-[1.6]"
-            style={{ color: 'var(--internal-color-accent-foreground)' }}
-          >
-            Everything your tuition centre needs — from enrolment to engagement — in one place.
+          <p className="text-[15px] md:text-[16px] leading-[1.65]" style={{ color: '#60646C' }}>
+            The feature is the mechanism. The copy below is the outcome it changes.
           </p>
         </div>
 
-        {/* Screenshot wrapper with prop */}
+        {/* Screenshot */}
         <div className="relative mb-10 md:mb-14">
-          {/* Prop image - behind screenshot, top-right */}
-          <img
-            src="/prop.jpeg"
-            alt=""
-            className="hidden md:block absolute -top-32 right-4 w-[320px] lg:w-[400px] h-[380px] lg:h-[460px] object-cover pointer-events-none select-none"
-            style={{ zIndex: 0, transform: 'rotate(90deg) scaleY(-1)' }}
-          />
-
-        <div className="relative rounded-xl overflow-hidden" style={{
-          zIndex: 1,
-          backgroundColor: 'var(--color-purple-100)',
-          border: '1px solid var(--color-purple-200)',
-        }}>
-          {/* Browser bar */}
-          <div className="flex items-center gap-1.5 px-4 py-3" style={{
-            borderBottom: '1px solid var(--color-purple-200)',
-          }}>
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#ff6058' }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#ffbe2e' }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#25ca40' }} />
-          </div>
-
-          {/* Screenshot with crossfade */}
-          <div className="relative">
-            {features.map((feature, index) => (
-              <img
-                key={index}
-                src={feature.image}
-                alt={`Refyne ${feature.title}`}
-                className="w-full h-auto block transition-opacity duration-700 ease-in-out"
-                style={{
-                  opacity: index === activeIndex ? 1 : 0,
-                  position: index === 0 ? 'relative' : 'absolute',
-                  top: 0,
-                  left: 0,
-                }}
+          <div
+            className="relative rounded-xl overflow-hidden border"
+            style={{ backgroundColor: '#F3F3F7', borderColor: '#E6E6EC' }}
+          >
+            {/* Browser chrome */}
+            <div className="flex items-center gap-1.5 px-4 py-3" style={{ borderBottom: '1px solid #E6E6EC' }}>
+              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#ff6058' }} />
+              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#ffbe2e' }} />
+              <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: '#25ca40' }} />
+            </div>
+            <div className="relative">
+              {features.map((f, i) => (
+                <img
+                  key={i}
+                  src={f.image}
+                  alt={`TuitionSpace ${f.label}`}
+                  className="w-full h-auto block transition-opacity duration-700 ease-in-out"
+                  style={{
+                    opacity: i === active ? 1 : 0,
+                    position: i === 0 ? 'relative' : 'absolute',
+                    top: 0,
+                    left: 0,
+                  }}
+                />
+              ))}
+              <div
+                className="absolute bottom-0 left-0 right-0 h-32 md:h-48 pointer-events-none z-10"
+                style={{ background: 'linear-gradient(to bottom, transparent, #F3F3F7)' }}
               />
-            ))}
-            {/* Bottom fade */}
-            <div
-              className="absolute bottom-0 left-0 right-0 h-32 md:h-48 pointer-events-none z-10"
-              style={{
-                background: 'linear-gradient(180deg, transparent 0%, var(--color-purple-100) 100%)',
-              }}
-            />
+            </div>
           </div>
         </div>
-        </div>
 
-        {/* Feature Tabs */}
+        {/* Tabs */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {features.map((feature, index) => {
-            const isActive = index === activeIndex;
+          {features.map((f, i) => {
+            const isActive = i === active;
             return (
               <button
-                key={index}
-                onClick={() => handleTabClick(index)}
-                className="text-left py-5 transition-all duration-300"
-                style={{
-                  borderTop: '2px solid transparent',
-                }}
+                key={i}
+                onClick={() => { setActive(i); setProgress(0); }}
+                className="text-left py-4 transition-all duration-200"
               >
                 {/* Progress bar */}
                 <div
                   className="h-[2px] mb-5 rounded-full overflow-hidden"
-                  style={{
-                    backgroundColor: isActive
-                      ? 'rgba(82, 47, 128, 0.15)'
-                      : 'var(--color-purple-200)',
-                  }}
+                  style={{ backgroundColor: isActive ? 'rgba(255,89,0,0.15)' : '#E6E6EC' }}
                 >
                   {isActive && (
                     <div
                       className="h-full rounded-full"
-                      style={{
-                        backgroundColor: 'var(--color-purple-600)',
-                        width: `${progress}%`,
-                        transition: 'width 50ms linear',
-                      }}
+                      style={{ backgroundColor: '#FF5900', width: `${progress}%`, transition: 'width 50ms linear' }}
                     />
                   )}
                 </div>
-
                 <h3
-                  className="text-[15px] md:text-[16px] font-semibold mb-2 transition-colors duration-300"
-                  style={{
-                    color: isActive
-                      ? 'var(--color-purple-800)'
-                      : 'var(--internal-color-caption-foreground)',
-                  }}
+                  className="text-[15px] font-semibold mb-3 transition-colors duration-200"
+                  style={{ color: isActive ? '#15191E' : '#8B8D98' }}
                 >
-                  {feature.title}
+                  {f.label}
                 </h3>
-                <p
-                  className="text-[14px] md:text-[15px] leading-[1.6] transition-colors duration-300"
-                  style={{
-                    color: isActive
-                      ? 'var(--internal-color-accent-foreground)'
-                      : 'var(--internal-color-disabled-foreground)',
-                  }}
-                >
-                  {feature.description}
-                </p>
+                {isActive && (
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-2">
+                      <span className="mt-1 text-[10px] font-bold uppercase tracking-wide flex-shrink-0" style={{ color: '#DC2626' }}>Before</span>
+                      <p className="text-[13px] leading-[1.55]" style={{ color: '#60646C' }}>{f.before}</p>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <span className="mt-1 text-[10px] font-bold uppercase tracking-wide flex-shrink-0" style={{ color: '#16A34A' }}>After</span>
+                      <p className="text-[13px] leading-[1.55]" style={{ color: '#60646C' }}>{f.after}</p>
+                    </div>
+                  </div>
+                )}
+                {!isActive && (
+                  <p className="text-[13px] leading-[1.55]" style={{ color: '#8B8D98' }}>
+                    {f.before.split('.')[0]}.
+                  </p>
+                )}
               </button>
             );
           })}

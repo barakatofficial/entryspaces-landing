@@ -1,119 +1,174 @@
 'use client';
 
 const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-    <circle cx="9" cy="9" r="9" fill="var(--color-purple-100)" />
-    <path d="M12.5 6.5L7.5 11.5L5.5 9.5" stroke="var(--color-purple-600)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="flex-shrink-0 mt-0.5">
+    <circle cx="8" cy="8" r="8" fill="#F0FDF4" />
+    <path d="M11 6L6.5 10.5L5 9" stroke="#16A34A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
-const features = [
-  'Unlimited students',
-  'Unlimited teachers',
-  'Unlimited classes',
-  'Attendance tracking',
-  'Parent portal & notifications',
-  'Advanced analytics & reports',
-  'Class scheduling',
-  'Priority support',
+const plans = [
+  {
+    name: 'Solo',
+    price: '£15',
+    period: '/month',
+    tagline: 'For independent tutors running their own practice.',
+    badge: null,
+    features: [
+      'Up to 30 active students',
+      '1 user account (you)',
+      'Student profiles & enrolment',
+      'Class scheduling & timetables',
+      'Attendance tracking',
+      'Invoice generation & payment tracking',
+      'Parent portal — attendance & payment history',
+      'Announcement broadcasts',
+    ],
+    cta: 'Start with Solo',
+    ctaHref: 'https://app.tuitionspace.co/signup?plan=solo',
+    highlight: false,
+  },
+  {
+    name: 'Centre',
+    price: '£49',
+    period: '/month',
+    tagline: 'For tuition centres with staff and multiple classes.',
+    badge: 'For tuition centres',
+    features: [
+      'Unlimited active students',
+      'Unlimited teacher accounts',
+      'Everything in Solo',
+      'Analytics & performance dashboard',
+      'Revenue forecasting',
+      'Student retention signals',
+      'Direct messaging — staff & parents',
+      'Meeting scheduling',
+      'Enrolment trend tracking',
+      'Priority support',
+    ],
+    cta: 'Start with Centre',
+    ctaHref: 'https://app.tuitionspace.co/signup?plan=centre',
+    highlight: true,
+  },
 ];
 
 const Pricing = () => {
   return (
-    <section id="pricing" className="relative py-20 md:py-28 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <div className="max-w-[1250px] mx-auto px-5">
+    <section id="pricing" className="relative py-20 md:py-28" style={{ backgroundColor: '#ffffff' }}>
+      <div className="max-w-[1000px] mx-auto px-5">
+
         {/* Header */}
-        <div className="max-w-[600px] mb-12 md:mb-16">
+        <div className="max-w-[520px] mb-12 md:mb-16">
+          <p className="text-[12px] font-semibold uppercase tracking-widest mb-4" style={{ color: '#FF5900' }}>
+            Pricing
+          </p>
           <h2
-            className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] mb-4"
-            style={{ color: 'var(--color-purple-800)' }}
+            className="text-[1.9rem] sm:text-[2.5rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.025em] mb-4"
+            style={{ color: '#15191E' }}
           >
-            Simple, transparent pricing.
+            Two plans. No hidden fees. No contracts.
           </h2>
-          <p
-            className="text-[15px] md:text-[17px] leading-[1.6]"
-            style={{ color: 'var(--internal-color-accent-foreground)' }}
-          >
-            One plan for your tuition centre. Everything included. No hidden fees, no contracts.
+          <p className="text-[15px] md:text-[16px] leading-[1.65]" style={{ color: '#60646C' }}>
+            Both plans include a free trial. No credit card required to start.
           </p>
         </div>
 
-        {/* Single Pricing Card */}
-        <div
-          className="rounded-xl border p-6 sm:p-8 md:p-10 lg:p-12"
-          style={{
-            backgroundColor: '#ffffff',
-            borderColor: '#e8e5ea',
-            boxShadow: '0 4px 24px rgba(82, 47, 128, 0.08)',
-          }}
-        >
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-16">
-            {/* Left: Price + CTA */}
-            <div className="flex-shrink-0">
-              <span
-                className="inline-flex items-center px-3 py-1 rounded-lg text-[12px] font-semibold mb-5"
-                style={{ backgroundColor: 'var(--color-purple-100)', color: 'var(--color-purple-600)' }}
-              >
-                All-in-one plan
-              </span>
+        {/* Plans */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 items-start">
+          {plans.map((plan) => (
+            <div
+              key={plan.name}
+              className="rounded-2xl border p-7 md:p-8"
+              style={{
+                backgroundColor: plan.highlight ? '#15191E' : '#ffffff',
+                borderColor: plan.highlight ? '#15191E' : '#E6E6EC',
+                boxShadow: plan.highlight ? '0 8px 40px rgba(0,0,0,0.18)' : '0 1px 6px rgba(0,0,0,0.04)',
+              }}
+            >
+              {/* Badge */}
+              {plan.badge && (
+                <div className="mb-4">
+                  <span
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold"
+                    style={{ backgroundColor: 'rgba(255,89,0,0.15)', color: '#FF5900' }}
+                  >
+                    {plan.badge}
+                  </span>
+                </div>
+              )}
+              {!plan.badge && <div className="mb-4 h-7" />}
 
-              <div className="mb-2">
+              {/* Plan name */}
+              <p
+                className="text-[13px] font-semibold uppercase tracking-widest mb-3"
+                style={{ color: plan.highlight ? 'rgba(255,255,255,0.4)' : '#8B8D98' }}
+              >
+                {plan.name}
+              </p>
+
+              {/* Price */}
+              <div className="flex items-end gap-1 mb-2">
                 <span
-                  className="text-[2.75rem] sm:text-[3.5rem] md:text-[4rem] font-bold tracking-[-0.03em] leading-none"
-                  style={{ color: 'var(--color-purple-800)' }}
+                  className="text-[3.25rem] font-bold leading-none tracking-[-0.03em]"
+                  style={{ color: plan.highlight ? '#ffffff' : '#15191E' }}
                 >
-                  £35
+                  {plan.price}
                 </span>
                 <span
-                  className="text-[17px] ml-1.5"
-                  style={{ color: 'var(--internal-color-caption-foreground)' }}
+                  className="text-[15px] mb-2"
+                  style={{ color: plan.highlight ? 'rgba(255,255,255,0.4)' : '#8B8D98' }}
                 >
-                  /month
+                  {plan.period}
                 </span>
               </div>
 
               <p
-                className="text-[14px] md:text-[15px] leading-[1.6] mb-6 max-w-[320px]"
-                style={{ color: 'var(--internal-color-accent-foreground)' }}
+                className="text-[13px] leading-[1.6] mb-7"
+                style={{ color: plan.highlight ? 'rgba(255,255,255,0.55)' : '#60646C' }}
               >
-                Everything your tuition centre needs to manage, track, and engage — all included.
+                {plan.tagline}
               </p>
 
+              {/* CTA */}
               <a
-                href="https://app.refyne.so/signup"
-                className="flip-btn inline-flex items-center justify-center px-8 py-3 text-[14px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
-                style={{ backgroundColor: 'var(--color-purple-600)', color: 'white' }}
+                href={plan.ctaHref}
+                className="block w-full text-center py-3 text-[14px] font-semibold rounded-xl transition-opacity duration-150 hover:opacity-90 active:scale-[0.98] mb-7"
+                style={{
+                  backgroundColor: plan.highlight ? '#FF5900' : '#15191E',
+                  color: '#ffffff',
+                }}
               >
-                <span className="flip-btn-inner">
-                  <span className="flip-btn-text">Get Started</span>
-                  <span className="flip-btn-text">Get Started</span>
-                </span>
+                {plan.cta}
               </a>
-            </div>
 
-            {/* Vertical Divider (desktop) / Horizontal Divider (mobile) */}
-            <div className="h-px lg:h-auto lg:w-px lg:self-stretch" style={{ backgroundColor: '#e8e5ea' }} />
+              {/* Divider */}
+              <div
+                className="h-px mb-6"
+                style={{ backgroundColor: plan.highlight ? 'rgba(255,255,255,0.1)' : '#E6E6EC' }}
+              />
 
-            {/* Right: Features Grid */}
-            <div className="flex-1">
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
-                {features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <span className="flex-shrink-0">
-                      <CheckIcon />
-                    </span>
+              {/* Features */}
+              <ul className="space-y-3">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3">
+                    <CheckIcon />
                     <span
-                      className="text-[14px] md:text-[15px] leading-[1.5]"
-                      style={{ color: 'var(--internal-color-accent-foreground)' }}
+                      className="text-[13px] leading-[1.5]"
+                      style={{ color: plan.highlight ? 'rgba(255,255,255,0.7)' : '#60646C' }}
                     >
-                      {feature}
+                      {f}
                     </span>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          ))}
         </div>
+
+        {/* Bottom note */}
+        <p className="mt-8 text-[13px] text-center" style={{ color: '#8B8D98' }}>
+          Both plans include all platform updates. Mobile apps (iOS &amp; Android) will be included at no extra cost when they launch.
+        </p>
       </div>
     </section>
   );

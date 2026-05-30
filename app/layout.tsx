@@ -1,82 +1,75 @@
 import type { Metadata } from "next";
-import { Host_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const hostGrotesk = Host_Grotesk({
-  variable: "--font-host-grotesk",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Refyne - Tuition Centre Management Software | Manage, Track & Engage",
-    template: "%s | Refyne",
+    default: "TuitionSpace — Tuition Centre Management Software",
+    template: "%s | TuitionSpace",
   },
   description:
-    "Tuition management software built for tuition centres, learning centres, and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations — all in one platform.",
+    "TuitionSpace is a full operations platform for tuition centres and independent tutors. Manage students, track attendance, collect payments, and communicate with parents — all in one place.",
   keywords: [
-    "tuition centre management",
+    "tuition centre management software",
     "tuition centre software",
-    "tuition management software",
-    "tuition centre app",
-    "tuition centre attendance",
-    "student management software",
+    "tuition management platform",
     "attendance tracking software",
-    "parent portal",
-    "tuition centre CRM",
-    "academy management software",
-    "refyne",
-    "tutoring software",
-    "supplementary education software",
+    "student management system",
+    "tutor management software",
+    "parent communication portal",
+    "tuition centre invoicing",
+    "tuitionspace",
+    "UK tuition centre",
+    "independent tutor software",
     "learning centre management",
-    "tuition centre UK",
   ],
-  authors: [{ name: "Refyne" }],
-  creator: "Refyne",
-  publisher: "Refyne",
-  metadataBase: new URL("https://refyne.so"),
+  authors: [{ name: "TuitionSpace" }],
+  creator: "TuitionSpace",
+  publisher: "TuitionSpace",
+  metadataBase: new URL("https://tuitionspace.co"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://refyne.so",
-    siteName: "Refyne",
-    title: "Refyne - Tuition Centre Management Software",
+    url: "https://tuitionspace.co",
+    siteName: "TuitionSpace",
+    title: "TuitionSpace — Tuition Centre Management Software",
     description:
-      "Tuition management software built for tuition centres and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations.",
+      "A full operations platform for tuition centres and independent tutors. Attendance, payments, parent communication, and analytics — all in one place.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Refyne - Tuition Centre Management Software",
+        alt: "TuitionSpace — Tuition Centre Management Software",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Refyne - Tuition Centre Management Software",
+    title: "TuitionSpace — Tuition Centre Management Software",
     description:
-      "Tuition management software built for tuition centres and academies. Manage students, track attendance, engage parents, and streamline your tuition centre operations.",
+      "A full operations platform for tuition centres and independent tutors. Attendance, payments, parent communication, and analytics — all in one place.",
     images: ["/og-image.png"],
   },
   icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png" },
-    ],
-    apple: [
-      { url: "/favicon.png" },
-    ],
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/favicon.png" }],
   },
   manifest: "/manifest.json",
   other: {
-    "theme-color": "#522F80",
+    "theme-color": "#15191E",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
-    "apple-mobile-web-app-title": "Refyne",
+    "apple-mobile-web-app-title": "TuitionSpace",
   },
 };
 
@@ -87,9 +80,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${hostGrotesk.variable} antialiased`}>
-        {children}
-      </body>
+      <body className={`${inter.variable} antialiased`}>{children}</body>
     </html>
   );
 }

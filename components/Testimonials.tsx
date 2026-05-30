@@ -5,49 +5,49 @@ import { motion } from 'motion/react';
 
 const testimonials = [
   {
-    text: '"Refyne replaced three different tools our tuition centre was using. Attendance, parent comms, and class management — all in one place."',
+    text: '"We replaced three different tools with TuitionSpace. Attendance, parent comms, and invoicing — all in one place. The admin overhead dropped significantly in the first week."',
     name: 'Sarah Johnson',
-    role: 'Head Teacher',
+    role: 'Head Teacher, Westfield Learning Centre',
   },
   {
-    text: '"The parent portal alone saved us hours each week. Parents stopped calling to ask about attendance — they just check the app."',
+    text: '"The parent portal alone changed everything. Parents stopped messaging to ask about attendance because they can just check it themselves."',
     name: 'Ahmed Hassan',
-    role: 'Centre Director',
+    role: 'Director, Bright Futures Academy',
   },
   {
-    text: '"Setting up was surprisingly quick. We had the whole team onboarded within a day and parents connected within the week."',
+    text: '"I was sceptical about switching from spreadsheets. Setup took less than a day and the team was onboarded within a week. Wish I\'d done it sooner."',
     name: 'Emily Chen',
-    role: 'Admin Manager',
+    role: 'Admin Manager, StudyPoint Tuition',
   },
   {
-    text: '"I can finally see real-time data on how our classes are performing. The dashboard is genuinely useful, not just pretty."',
+    text: '"The revenue forecasting is the feature I didn\'t know I needed. Seeing projected income based on current enrolments changed how I plan for the next term."',
     name: 'David Okonkwo',
-    role: 'Principal',
+    role: 'Principal, Excel Tuition Centre',
   },
   {
-    text: '"Our tuition centre used to track everything on paper registers. Refyne digitised our whole operation and we haven\'t looked back."',
+    text: '"We went from paper registers to everything digital in a fortnight. Teachers took to it immediately — marking attendance takes them 30 seconds now."',
     name: 'Rachel Thompson',
-    role: 'Founder',
+    role: 'Founder, The Learning Hub',
   },
   {
-    text: '"The attendance tracking is spot on. Teachers mark it in seconds and I get full reports without chasing anyone."',
+    text: '"The at-risk student signals are genuinely useful. We caught two students dropping off in attendance before they actually withdrew. Followed up and kept them both."',
     name: 'James Patterson',
-    role: 'Operations Lead',
+    role: 'Operations Manager, Academy Plus',
   },
   {
-    text: '"Parents love the updates they get. It built so much more trust between us and the families we serve."',
+    text: '"Parents trust us more because they have visibility. They can see every attendance record, every payment, everything. It removes friction on both sides."',
     name: 'Fatima Begum',
-    role: 'Centre Manager',
+    role: 'Centre Manager, SmartKids Tuition',
   },
   {
-    text: '"We went from managing 3 classes to 12 without adding any admin overhead. Refyne scales beautifully."',
+    text: '"We scaled from 3 classes to 11 without adding any admin headcount. TuitionSpace handles the operational work that would have required another person."',
     name: 'Thomas Wright',
-    role: 'Co-Founder',
+    role: 'Co-Founder, Knowledge First',
   },
   {
-    text: '"Finally a platform that understands tuition centres. It\'s not trying to be a school MIS — it\'s built for us."',
+    text: '"Finally a platform that understands what a tuition centre actually is. It\'s not a school and it\'s not a gym — and TuitionSpace is built accordingly."',
     name: 'Priya Patel',
-    role: 'Director',
+    role: 'Director, MathsGenius Tuition',
   },
 ];
 
@@ -56,50 +56,43 @@ const col2 = testimonials.slice(3, 6);
 const col3 = testimonials.slice(6, 9);
 
 const TestimonialsColumn = ({
-  testimonials,
+  items,
   className,
   duration = 15,
 }: {
-  testimonials: typeof col1;
+  items: typeof col1;
   className?: string;
   duration?: number;
 }) => (
-  <div className={`overflow-hidden ${className || ''}`}>
+  <div className={`overflow-hidden ${className ?? ''}`}>
     <motion.div
       animate={{ translateY: '-50%' }}
-      transition={{
-        duration,
-        repeat: Infinity,
-        ease: 'linear',
-        repeatType: 'loop',
-      }}
-      className="flex flex-col gap-5 pb-5"
+      transition={{ duration, repeat: Infinity, ease: 'linear', repeatType: 'loop' }}
+      className="flex flex-col gap-4 pb-4"
     >
-      {[...Array(2)].map((_, loopIndex) => (
-        <React.Fragment key={loopIndex}>
-          {testimonials.map((t, i) => (
+      {[...Array(2)].map((_, loop) => (
+        <React.Fragment key={loop}>
+          {items.map((t, i) => (
             <div
-              key={`${loopIndex}-${i}`}
-              className="rounded-xl border p-6 sm:p-8 max-w-xs w-full"
+              key={`${loop}-${i}`}
+              className="rounded-xl border p-5 max-w-xs w-full"
               style={{
                 backgroundColor: '#ffffff',
-                borderColor: '#e8e5ea',
-                boxShadow: '0 4px 16px rgba(82, 47, 128, 0.06)',
+                borderColor: '#E6E6EC',
+                boxShadow: '0 2px 12px rgba(0,0,0,0.04)',
               }}
             >
-              <p className="text-[14px] leading-[1.65]" style={{ color: '#3d393f' }}>
-                {t.text}
-              </p>
-              <div className="flex items-center gap-3 mt-5">
+              <p className="text-[13px] leading-[1.65]" style={{ color: '#60646C' }}>{t.text}</p>
+              <div className="flex items-center gap-3 mt-4">
                 <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center text-[12px] font-semibold flex-shrink-0"
-                  style={{ backgroundColor: '#e9e4f0', color: '#522F80' }}
+                  className="w-9 h-9 rounded-full flex items-center justify-center text-[11px] font-semibold flex-shrink-0"
+                  style={{ backgroundColor: '#F3F3F7', color: '#15191E' }}
                 >
                   {t.name.split(' ').map(n => n[0]).join('')}
                 </div>
                 <div>
-                  <p className="text-[13px] font-semibold leading-tight" style={{ color: '#1a161c' }}>{t.name}</p>
-                  <p className="text-[12px] leading-tight" style={{ color: '#9a969c' }}>{t.role}</p>
+                  <p className="text-[12px] font-semibold" style={{ color: '#15191E' }}>{t.name}</p>
+                  <p className="text-[11px]" style={{ color: '#8B8D98' }}>{t.role}</p>
                 </div>
               </div>
             </div>
@@ -112,29 +105,28 @@ const TestimonialsColumn = ({
 
 const Testimonials = () => {
   return (
-    <section className="relative py-16 md:py-10 overflow-hidden" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <div className="max-w-[1250px] mx-auto px-5">
-        {/* Header */}
-        <div className="max-w-[600px] mb-12 md:mb-16">
-          <h2 
-            className="text-[1.75rem] sm:text-[2.25rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.02em] mb-4"
-            style={{ color: 'var(--color-purple-800)' }}
-          >
-            Trusted by tuition centres.
-          </h2>
-          <p
-            className="text-[15px] md:text-[17px] leading-[1.6]"
-            style={{ color: 'var(--internal-color-accent-foreground)' }}
-          >
-            Hear from tuition centre owners and managers who switched to Refyne.
+    <section className="relative py-20 md:py-28 overflow-hidden" style={{ backgroundColor: '#F9F9FB' }}>
+      <div className="max-w-[1200px] mx-auto px-5">
+
+        <div className="max-w-[520px] mb-12 md:mb-16">
+          <p className="text-[12px] font-semibold uppercase tracking-widest mb-4" style={{ color: '#FF5900' }}>
+            From people running tuition centres
           </p>
+          <h2
+            className="text-[1.9rem] sm:text-[2.5rem] md:text-[2.75rem] font-bold leading-[1.1] tracking-[-0.025em]"
+            style={{ color: '#15191E' }}
+          >
+            What changes when the admin handles itself.
+          </h2>
         </div>
 
-        {/* Three scrolling columns */}
-        <div className="flex mt-10 justify-center gap-5 md:gap-10 lg:gap-14 max-h-[500px] md:max-h-[600px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
-          <TestimonialsColumn testimonials={col1} duration={18} className="hidden md:block" />
-          <TestimonialsColumn testimonials={col2} duration={14} />
-          <TestimonialsColumn testimonials={col3} duration={16} className="hidden lg:block" />
+        <div
+          className="flex justify-center gap-4 md:gap-8 max-h-[520px] md:max-h-[600px] overflow-hidden"
+          style={{ maskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)', WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)' }}
+        >
+          <TestimonialsColumn items={col1} duration={20} className="hidden md:block" />
+          <TestimonialsColumn items={col2} duration={16} />
+          <TestimonialsColumn items={col3} duration={18} className="hidden lg:block" />
         </div>
       </div>
     </section>

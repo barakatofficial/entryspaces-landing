@@ -2,139 +2,255 @@
 
 import { useState } from 'react';
 
-const Navbar = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const navLinks = [
+  { name: 'Features', href: '#features' },
+  { name: 'Pricing', href: '#pricing' },
+  { name: 'FAQ', href: '#faq' },
+];
 
-  const navLinks = [
-    { name: 'Features', href: '#features' },
-    { name: 'Customers', href: '#customers' },
-    { name: 'Pricing', href: '#pricing' },
-  ];
+const Navbar = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50" style={{ backgroundColor: 'var(--bg-primary)', borderBottom: '1px solid var(--border)' }}>
-      <div className="w-full px-5">
-        <div className="relative flex items-center justify-between h-16 md:h-18">
-          {/* Logo - Left */}
-          <a href="/" className="flex items-center gap-2 flex-shrink-0">
-            <img src="/refyne-final-v1-bg.png" alt="Refyne Logo" className="h-8 w-8 rounded-lg" />
-            <span className="text-2xl font-semibold" style={{ color: 'var(--color-purple-600)' }}>REFYNE</span>
-          </a>
-
-          {/* Navigation Links - Centered */}
-          <div className="hidden lg:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-[15px] font-medium transition-colors duration-200"
-                style={{ color: 'var(--text-primary)' }}
+    <header
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        background: 'transparent',
+      }}
+    >
+      {/* ── max-width container ── */}
+      <div
+        className="mx-auto px-2 md:px-2"
+        style={{
+          maxWidth: '1380px',
+        }}
+      >
+        {/* ── content (no card, floats on hero white) ── */}
+        <div
+          style={{
+            padding: '0 24px',
+          }}
+        >
+          {/* ── desktop row ── */}
+          <div
+            style={{
+              height: '64px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            {/* Logo */}
+            <a href="/" style={{ textDecoration: 'none', flexShrink: 0 }}>
+              <span
+                style={{
+                  fontSize: '18px',
+                  fontWeight: 700,
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1,
+                }}
               >
-                {link.name}
-              </a>
-            ))}
-          </div>
-
-          {/* Right Side CTAs - Desktop */}
-          <div className="hidden lg:flex items-center gap-4">
-            <a
-              href="https://app.refyne.so/login"
-              className="text-[15px] font-medium transition-colors duration-200"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Sign in
-            </a>
-            <a
-              href="https://app.refyne.so/signup"
-              className="flip-btn px-6 py-2 text-[14px] font-semibold rounded-lg transition-shadow duration-300 hover:shadow-lg active:scale-[0.97]"
-              style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
-            >
-              <span className="flip-btn-inner">
-                <span className="flip-btn-text">Get Started</span>
-                <span className="flip-btn-text">Get Started</span>
+                <span style={{ color: '#15191E' }}>Tuition</span>
+                <span style={{ color: '#FF5900' }}>Space</span>
               </span>
             </a>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <div className="lg:hidden">
+            {/* Nav links — centred (hidden on mobile) */}
+            <nav
+              className="hidden lg:flex"
+              style={{ alignItems: 'center', gap: '32px' }}
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  style={{
+                    fontSize: '14px',
+                    fontWeight: 500,
+                    color: '#60646C',
+                    textDecoration: 'none',
+                    transition: 'color 120ms',
+                  }}
+                  onMouseEnter={(e) =>
+                    ((e.currentTarget as HTMLElement).style.color = '#15191E')
+                  }
+                  onMouseLeave={(e) =>
+                    ((e.currentTarget as HTMLElement).style.color = '#60646C')
+                  }
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+
+            {/* Right CTAs (hidden on mobile) */}
+            <div
+              className="hidden lg:flex"
+              style={{ alignItems: 'center', gap: '20px' }}
+            >
+              <a
+                href="https://app.tuitionspace.co/login"
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 500,
+                  color: '#60646C',
+                  textDecoration: 'none',
+                  transition: 'color 120ms',
+                }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLElement).style.color = '#15191E')
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.color = '#60646C')
+                }
+              >
+                Sign in
+              </a>
+              <a
+                href="https://app.tuitionspace.co/signup"
+                style={{
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  color: '#FFFFFF',
+                  backgroundColor: '#ec6c36',
+                  padding: '9px 20px',
+                  borderRadius: '8px',
+                  textDecoration: 'none',
+                  transition: 'opacity 120ms',
+                }}
+                onMouseEnter={(e) =>
+                  ((e.currentTarget as HTMLElement).style.opacity = '0.88')
+                }
+                onMouseLeave={(e) =>
+                  ((e.currentTarget as HTMLElement).style.opacity = '1')
+                }
+              >
+                Start free trial
+              </a>
+            </div>
+
+            {/* Mobile hamburger */}
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 transition-colors duration-200"
-              style={{ color: 'var(--text-primary)' }}
+              className="lg:hidden"
+              onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: '6px',
+                cursor: 'pointer',
+                color: '#15191E',
+                display: 'flex',
+                alignItems: 'center',
+              }}
             >
               <svg
-                className="h-6 w-6"
-                fill="none"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
+                fill="none"
                 stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
               >
-                {mobileMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
+                {mobileOpen ? (
+                  <>
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </>
                 ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
+                  <>
+                    <line x1="4" y1="7" x2="20" y2="7" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="17" x2="20" y2="17" />
+                  </>
                 )}
               </svg>
             </button>
           </div>
-        </div>
-      </div>
 
-      {/* Mobile Menu */}
-      <div
-        className={`lg:hidden transition-all duration-300 ease-in-out overflow-hidden ${
-          mobileMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-        }`}
-        style={{ backgroundColor: 'var(--bg-primary)', borderTop: '1px solid var(--border)' }}
-      >
-        <div className="px-6 py-6 space-y-1">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="block px-4 py-3 text-base font-medium transition-colors duration-200"
-              style={{ color: 'var(--text-primary)' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-
-          <div className="pt-4 space-y-3">
-            <a
-              href="https://app.refyne.so/login"
-              className="block w-full px-4 py-3 text-center text-[15px] font-medium rounded-lg transition-all duration-200"
-              style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-primary)', border: '1px solid var(--border)' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Sign in
-            </a>
-            <a
-              href="https://app.refyne.so/signup"
-              className="flip-btn block w-full px-4 py-3 text-center text-[15px] font-medium rounded-lg transition-shadow duration-200"
-              style={{ backgroundColor: 'var(--button-primary)', color: 'var(--bg-primary)' }}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="flip-btn-inner">
-                <span className="flip-btn-text">Get Started</span>
-                <span className="flip-btn-text">Get Started</span>
-              </span>
-            </a>
+          {/* ── mobile menu ── */}
+          <div
+            style={{
+              overflow: 'hidden',
+              maxHeight: mobileOpen ? '320px' : '0px',
+              opacity: mobileOpen ? 1 : 0,
+              transition: 'max-height 300ms ease, opacity 250ms ease',
+              borderTop: mobileOpen ? '1px solid #E6E6EC' : '1px solid transparent',
+            }}
+          >
+            <div style={{ padding: '16px 0 20px' }}>
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  style={{
+                    display: 'block',
+                    padding: '10px 4px',
+                    fontSize: '15px',
+                    fontWeight: 500,
+                    color: '#60646C',
+                    textDecoration: 'none',
+                  }}
+                >
+                  {link.name}
+                </a>
+              ))}
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                  marginTop: '12px',
+                  paddingTop: '12px',
+                  borderTop: '1px solid #E6E6EC',
+                }}
+              >
+                <a
+                  href="https://app.tuitionspace.co/login"
+                  onClick={() => setMobileOpen(false)}
+                  style={{
+                    display: 'block',
+                    textAlign: 'center',
+                    padding: '11px',
+                    fontSize: '14px',
+                    fontWeight: 500,
+                    color: '#15191E',
+                    textDecoration: 'none',
+                    border: '1px solid #E6E6EC',
+                    borderRadius: '8px',
+                  }}
+                >
+                  Sign in
+                </a>
+                <a
+                  href="https://app.tuitionspace.co/signup"
+                  onClick={() => setMobileOpen(false)}
+                  style={{
+                    display: 'block',
+                    textAlign: 'center',
+                    padding: '11px',
+                    fontSize: '14px',
+                    fontWeight: 600,
+                    color: '#FFFFFF',
+                    backgroundColor: '#FF5900',
+                    textDecoration: 'none',
+                    borderRadius: '8px',
+                  }}
+                >
+                  Start free trial
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 };
 
