@@ -11,11 +11,11 @@ const Star = () => (
   </svg>
 );
 
-/* ── Feature strip (3 columns with left borders) ── */
+/* ── Feature strip (4 columns with left borders) ── */
 const featureCols = [
   {
     title: "Students",
-    desc: "Profiles, enrolment records, medical notes, and class history — all in one view.",
+    desc: "Full profiles, medical notes, enrolment records, and class history — all in one place.",
     icon: (
       <svg
         width="22"
@@ -33,8 +33,28 @@ const featureCols = [
     ),
   },
   {
+    title: "Teachers",
+    desc: "Invite your team, assign classes, and see who taught what — without chasing anyone.",
+    icon: (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+        <polyline points="16 11 18 13 22 9" />
+      </svg>
+    ),
+  },
+  {
     title: "Attendance",
-    desc: "Teachers mark attendance in seconds. You see the update before the class ends.",
+    desc: "Teachers mark registers in seconds. You see the update live before the class ends.",
     icon: (
       <svg
         width="22"
@@ -51,7 +71,7 @@ const featureCols = [
   },
   {
     title: "Payments",
-    desc: "Every invoice, every payment, every outstanding balance. Parents see their own status.",
+    desc: "Subscriptions, one-off invoices, and offline payments. Every balance tracked in one place.",
     icon: (
       <svg
         width="22"
@@ -81,7 +101,7 @@ const FeatureStrip = () => (
         style={{
           flex: 1,
           borderLeft: i === 0 ? "none" : "1px solid #e8e8e8",
-          padding: "56px 42px",
+          padding: "48px 28px",
           backgroundColor: "#ffffff",
         }}
       >
@@ -124,7 +144,7 @@ const tickerItems = [
   "EduFirst Centre",
   "Achievers Academy",
   "Star Tutors",
-  "Prime Learning",
+  "First Learning",
   "Focus Tuition",
 ];
 
@@ -308,18 +328,19 @@ const Hero = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease, delay: 0.1 }}
-                className="text-[28px] md:text-[44px]"
+                className="text-[36px] md:text-[58px]"
                 style={{
-                  fontWeight: 700,
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.03em",
+                  fontWeight: 600,
+                  lineHeight: 1.08,
+                  letterSpacing: "-0.035em",
                   textAlign: "center",
+                  color: "#0D0D0D",
                   margin: "0 0 16px",
                 }}
               >
-                <span style={{ color: "#0D0D0D" }}>Tuition admin,</span>
+                Your entire tuition centre.
                 <br />
-                <span style={{ color: "rgba(13,13,13,0.35)" }}>handled.</span>
+                Managed in one place.
               </motion.h1>
 
               {/* Subheadline */}
@@ -327,18 +348,19 @@ const Hero = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease, delay: 0.2 }}
-                className="text-[15px] md:text-[17px]"
+                className="text-[13px] md:text-[15px]"
                 style={{
                   fontWeight: 400,
-                  lineHeight: 1.6,
+                  lineHeight: 1.65,
                   color: "rgba(0,0,0,0.5)",
                   textAlign: "center",
-                  maxWidth: "440px",
+                  maxWidth: "640px",
                   margin: "0 auto 32px",
                 }}
               >
-                Manage students, classes, teachers, and payments in one place.
-                Built for tuition centres.
+                TuitionSpace handles your students, teachers, attendance, and
+                payments in one place. Spend less time on admin and more time
+                growing.
               </motion.p>
 
               {/* CTAs + microcopy */}

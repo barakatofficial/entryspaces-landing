@@ -1,14 +1,12 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/landing/Hero';
-import PainPoints from '@/components/PainPoints';
-import Consequences from '@/components/Consequences';
-import CTA from '@/components/CTA';
+import ProblemSection from '@/components/landing/ProblemSection';
 import FeaturesSection from '@/components/landing/FeaturesSection';
-import Testimonials from '@/components/Testimonials';
-import Pricing from '@/components/Pricing';
-import MobileApps from '@/components/MobileApps';
-import FAQ from '@/components/FAQ';
-import CTABottom from '@/components/CTABottom';
+import TestimonialsSection from '@/components/landing/TestimonialsSection';
+import PricingSection from '@/components/landing/PricingSection';
+import FAQSection from '@/components/landing/FAQSection';
+import BlogSection from '@/components/landing/BlogSection';
+import CTARevealSection from '@/components/landing/CTARevealSection';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
 
@@ -46,21 +44,25 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ScrollToTop />
-      <Navbar />
-      <main>
-        <Hero />
-        <FeaturesSection />
-        <PainPoints />
-        <Consequences />
-        <CTA />
-        <Testimonials />
-        <Pricing />
-        <MobileApps />
-        <FAQ />
-        <CTABottom />
-      </main>
-      <Footer />
+      {/* Content sits above the sticky footer */}
+      <div style={{ position: "relative", zIndex: 1, background: "#f7f5f2" }}>
+        <ScrollToTop />
+        <Navbar />
+        <main>
+          <Hero />
+          <ProblemSection />
+          <FeaturesSection />
+          <TestimonialsSection />
+          <PricingSection />
+          <FAQSection />
+          <BlogSection />
+          <CTARevealSection />
+        </main>
+      </div>
+      {/* Footer sticks to the bottom and is revealed as content scrolls away */}
+      <div style={{ position: "sticky", bottom: 0, zIndex: 0 }}>
+        <Footer />
+      </div>
     </>
   );
 }

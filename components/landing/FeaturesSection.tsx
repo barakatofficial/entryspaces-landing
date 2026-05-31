@@ -95,11 +95,27 @@ const Bullet = ({ text }: { text: string }) => (
         justifyContent: "center",
       }}
     >
-      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        width="9"
+        height="9"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M20 6L9 17l-5-5" />
       </svg>
     </div>
-    <span style={{ fontSize: "14px", lineHeight: 1.55, color: "rgba(0,0,0,0.6)", fontWeight: 400 }}>
+    <span
+      style={{
+        fontSize: "14px",
+        lineHeight: 1.55,
+        color: "rgba(0,0,0,0.6)",
+        fontWeight: 400,
+      }}
+    >
       {text}
     </span>
   </div>
@@ -111,7 +127,7 @@ const features = [
     eyebrow: "Students",
     headingDark: "Every student,",
     headingMuted: "fully in view.",
-    body: "Profiles, medical notes, class history, and enrolment records — consolidated in one place so nothing falls through the gaps.",
+    body: "Profiles, medical notes, class history, and enrolment records. Everything consolidated in one place so nothing falls through the gaps.",
     link: "See how it works",
     bullets: [
       "Add custom fields: medical notes, guardian contacts, learning needs",
@@ -125,7 +141,7 @@ const features = [
     eyebrow: "Attendance",
     headingDark: "Mark registers",
     headingMuted: "in seconds.",
-    body: "Teachers mark attendance on any device. You see the update before the class ends — no chasing, no paper forms.",
+    body: "Teachers mark attendance on any device. You see the update before the class ends. No chasing, no paper forms.",
     link: "See how it works",
     bullets: [
       "Digital registers accessible from phone or tablet",
@@ -139,15 +155,57 @@ const features = [
     eyebrow: "Payments",
     headingDark: "Every invoice,",
     headingMuted: "every payment.",
-    body: "Invoices generated automatically. Parents see their own balance. You see who has paid and who has not — without a single spreadsheet.",
+    body: "Set up monthly subscriptions, send one-off invoices, or log a cash payment manually. Parents see their balance in real time. You see exactly who owes what.",
     link: "See how it works",
     bullets: [
-      "Auto-generated invoices at the start of each billing cycle",
-      "Parent portal shows live balance and payment history",
-      "Outstanding balances surfaced at a glance, not buried in a spreadsheet",
+      "Monthly subscriptions with automatic pro-rata billing for mid-month joiners",
+      "One-off invoices parents can view and pay directly from their portal",
+      "Record offline payments — cash, bank transfer, or anything else — in seconds",
     ],
     image: "/dashboard.png",
     imageAlt: "Payments and invoicing dashboard",
+  },
+  {
+    eyebrow: "Teachers",
+    headingDark: "Your whole team,",
+    headingMuted: "in one view.",
+    body: "Invite teachers, assign them to classes, and see exactly who taught what and when. No more piecing together registers or chasing status updates after the fact.",
+    link: "See how it works",
+    bullets: [
+      "Each teacher gets their own login to mark registers for assigned classes",
+      "You see every class taught, by whom, and who attended. All in real time.",
+      "Track each teacher's performance, classes taught, and attendance patterns",
+    ],
+    image: "/dashboard.png",
+    imageAlt: "Teacher management dashboard",
+  },
+  {
+    eyebrow: "Parents",
+    headingDark: "Parents in the loop,",
+    headingMuted: "without the calls.",
+    body: "Give parents a portal where they can see their child's attendance, outstanding balance, and messages from you. Fewer calls, fewer WhatsApp messages, fewer interruptions.",
+    link: "See how it works",
+    bullets: [
+      "Parents log in and see live attendance, balance, and payment history",
+      "Send messages directly through the platform. No WhatsApp needed.",
+      "Absence alerts sent to parents automatically when a student misses class",
+    ],
+    image: "/dashboard.png",
+    imageAlt: "Parent portal",
+  },
+  {
+    eyebrow: "Analytics",
+    headingDark: "Data that shows you",
+    headingMuted: "what's really happening.",
+    body: "See which classes are performing, which students are at risk of dropping out, and where your revenue is coming from. No manual reports, no guesswork.",
+    link: "See how it works",
+    bullets: [
+      "Revenue trends, outstanding balances, and payment summaries at a glance",
+      "Spot attendance patterns early before a student disengages",
+      "Teacher performance data across every class and session",
+    ],
+    image: "/dashboard.png",
+    imageAlt: "Analytics and reporting dashboard",
   },
 ];
 
@@ -193,14 +251,16 @@ const FeatureRow = ({
         style={{
           margin: "0 0 18px",
           fontSize: "32px",
-          fontWeight: 700,
+          fontWeight: 600,
           lineHeight: 1.1,
           letterSpacing: "-0.03em",
         }}
       >
         <span style={{ color: "#0d0d0d" }}>{feature.headingDark}</span>
         <br />
-        <span style={{ color: "rgba(13,13,13,0.3)" }}>{feature.headingMuted}</span>
+        <span style={{ color: "rgba(13,13,13,0.3)" }}>
+          {feature.headingMuted}
+        </span>
       </h3>
 
       {/* Body */}
@@ -234,7 +294,14 @@ const FeatureRow = ({
       </a>
 
       {/* Bullets */}
-      <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "96px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "12px",
+          marginTop: "96px",
+        }}
+      >
         {feature.bullets.map((b) => (
           <Bullet key={b} text={b} />
         ))}
@@ -243,7 +310,13 @@ const FeatureRow = ({
   );
 
   const imagePanel = (
-    <div style={{ width: "50%", borderLeft: isEven ? "1px solid #e8e8e8" : "none", borderRight: isEven ? "none" : "1px solid #e8e8e8" }}>
+    <div
+      style={{
+        width: "50%",
+        borderLeft: isEven ? "1px solid #e8e8e8" : "none",
+        borderRight: isEven ? "none" : "1px solid #e8e8e8",
+      }}
+    >
       <ImagePanel src={feature.image} alt={feature.imageAlt} />
     </div>
   );
@@ -295,11 +368,11 @@ const FeaturesSection = () => {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, ease }}
             style={{
-              padding: "72px 48px",
+              padding: "40px 48px",
               borderBottom: "1px solid #e8e8e8",
               display: "flex",
               flexDirection: "column",
-              gap: "64px",
+              gap: "140px",
             }}
           >
             {/* Pill */}
@@ -314,7 +387,13 @@ const FeaturesSection = () => {
                   backgroundColor: "#fbf9f7",
                 }}
               >
-                <span style={{ fontSize: "12px", fontWeight: 500, color: "rgba(0,0,0,0.45)" }}>
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: 500,
+                    color: "rgba(0,0,0,0.45)",
+                  }}
+                >
                   Features
                 </span>
               </div>
@@ -324,7 +403,7 @@ const FeaturesSection = () => {
             <div
               style={{
                 display: "flex",
-                alignItems: "flex-start",
+                alignItems: "flex-end",
                 justifyContent: "space-between",
                 gap: "40px",
               }}
@@ -332,31 +411,32 @@ const FeaturesSection = () => {
               <h2
                 style={{
                   margin: 0,
-                  fontSize: "40px",
+                  fontSize: "52px",
                   fontWeight: 700,
                   lineHeight: 1.1,
                   letterSpacing: "-0.03em",
-                  color: "#0d0d0d",
-                  maxWidth: "480px",
+                  maxWidth: "620px",
                 }}
               >
-                Everything you need to run your tuition centre.
+                <span style={{ color: "#0d0d0d" }}>Built for how tuition</span>
+                <br />
+                <span style={{ color: "rgba(13,13,13,0.3)" }}>centres actually work.</span>
               </h2>
 
               <p
                 style={{
                   margin: 0,
-                  fontSize: "15px",
+                  fontSize: "18px",
                   lineHeight: 1.65,
                   color: "rgba(0,0,0,0.5)",
                   fontWeight: 400,
-                  maxWidth: "320px",
+                  maxWidth: "480px",
                   textAlign: "right",
                   flexShrink: 0,
                   paddingTop: "6px",
                 }}
               >
-                Built for how tuition centres actually work — not adapted from a generic CRM. Every feature earns its place.
+                Students, teachers, attendance, payments, and parent communication. All managed together, without spreadsheets or WhatsApp chains.
               </p>
             </div>
           </motion.div>
