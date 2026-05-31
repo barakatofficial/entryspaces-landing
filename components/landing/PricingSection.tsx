@@ -12,7 +12,7 @@ const Check = () => (
     height="14"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#ec6c36"
+    stroke="#ff5900"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -41,7 +41,7 @@ const X = () => (
 
 /* ── Star ── */
 const Star = () => (
-  <svg width="12" height="12" viewBox="0 0 24 24" fill="#ec6c36">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="#ff5900">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
   </svg>
 );
@@ -571,7 +571,7 @@ const PricingSection = () => {
                     style={{
                       fontSize: "10px",
                       fontWeight: 600,
-                      color: "#ec6c36",
+                      color: "#ff5900",
                       backgroundColor: "rgba(254,94,55,0.07)",
                       border: "1px solid rgba(254,94,55,0.15)",
                       borderRadius: "999px",
@@ -990,7 +990,7 @@ const PricingSection = () => {
                       width: "10px",
                       height: "10px",
                       borderRadius: "50%",
-                      backgroundColor: "#ec6c36",
+                      backgroundColor: "#ff5900",
                       border: "2px solid #ffffff",
                     }}
                   />

@@ -6,7 +6,7 @@ const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
 /* ── Star ── */
 const Star = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="#ec6c36">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="#ff5900">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
   </svg>
 );
@@ -181,7 +181,7 @@ const TestimonialsSection = () => {
                 }}
               >
                 <span style={{ color: "#0d0d0d" }}>Tuition</span>
-                <span style={{ color: "#ec6c36" }}>Space</span>
+                <span style={{ color: "#ff5900" }}>Space</span>
               </span>
 
               {/* Social proof */}
@@ -216,7 +216,7 @@ const TestimonialsSection = () => {
                     color: "#0d0d0d",
                   }}
                 >
-                  Rated <span style={{ color: "#ec6c36" }}>4.9/5</span> by 500+
+                  Rated <span style={{ color: "#ff5900" }}>4.9/5</span> by 500+
                   centres
                 </span>
               </div>

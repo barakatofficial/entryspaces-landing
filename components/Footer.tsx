@@ -100,7 +100,7 @@ const Footer = () => {
                   color: '#ffffff',
                 }}
               >
-                Tuition<span style={{ color: '#ec6c36' }}>Space</span>
+                Tuition<span style={{ color: '#ff5900' }}>Space</span>
               </span>
             </a>
 

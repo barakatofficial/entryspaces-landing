@@ -6,7 +6,7 @@ const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
 /* ── Star ── */
 const Star = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ec6c36">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ff5900">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
   </svg>
 );
@@ -379,7 +379,7 @@ const Hero = () => {
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "#ec6c36",
+                      background: "#ff5900",
                       color: "#FFFFFF",
                       padding: "11px 22px",
                       borderRadius: "8px",
@@ -394,7 +394,7 @@ const Hero = () => {
                     }
                     onMouseLeave={(e) =>
                       ((e.currentTarget as HTMLElement).style.background =
-                        "#ec6c36")
+                        "#ff5900")
                     }
                   >
                     Start 14-Day Trial

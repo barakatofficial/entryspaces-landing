@@ -42,7 +42,7 @@ const CTARevealSection = () => {
                   color: "#0d0d0d",
                 }}
               >
-                Tuition<span style={{ color: "#ec6c36" }}>Space</span>
+                Tuition<span style={{ color: "#ff5900" }}>Space</span>
               </span>
             </div>
 

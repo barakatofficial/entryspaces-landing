@@ -258,7 +258,7 @@ const FAQSection = () => {
                         width: "10px",
                         height: "10px",
                         borderRadius: "50%",
-                        backgroundColor: "#ec6c36",
+                        backgroundColor: "#ff5900",
                         border: "2px solid #fafafa",
                       }}
                     />

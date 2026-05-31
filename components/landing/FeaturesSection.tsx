@@ -87,7 +87,7 @@ const Bullet = ({ text }: { text: string }) => (
         width: "18px",
         height: "18px",
         borderRadius: "50%",
-        backgroundColor: "#ec6c36",
+        backgroundColor: "#ff5900",
         flexShrink: 0,
         marginTop: "2px",
         display: "flex",
@@ -239,7 +239,7 @@ const FeatureRow = ({
           fontWeight: 600,
           letterSpacing: "0.1em",
           textTransform: "uppercase",
-          color: "#ec6c36",
+          color: "#ff5900",
           marginBottom: "20px",
         }}
       >

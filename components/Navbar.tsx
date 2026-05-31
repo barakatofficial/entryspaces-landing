@@ -116,7 +116,7 @@ const Navbar = () => {
                   fontSize: '13px',
                   fontWeight: 600,
                   color: '#FFFFFF',
-                  backgroundColor: '#ec6c36',
+                  backgroundColor: '#ff5900',
                   padding: '9px 20px',
                   borderRadius: '8px',
                   textDecoration: 'none',
