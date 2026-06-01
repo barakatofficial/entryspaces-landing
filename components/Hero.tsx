@@ -114,7 +114,7 @@ const Hero = () => {
             </div>
           </div>
           <img
-            src="/dashboard.png"
+            src="/dashbaord-v1.png"
             alt="TuitionSpace Dashboard"
             className="w-full h-auto block"
           />

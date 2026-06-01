@@ -1,5 +1,7 @@
 'use client';
 
+import { useIsMobile } from "@/hooks/useIsMobile";
+
 const socialLinks = [
   {
     name: 'Instagram',
@@ -68,71 +70,44 @@ const navColumns = [
 ];
 
 const Footer = () => {
+  const isMobile = useIsMobile();
+
   return (
     <footer style={{ backgroundColor: '#000000', width: '100%' }}>
-      <div style={{ maxWidth: '1380px', margin: '0 auto', padding: '72px 48px 0' }}>
+      <div style={{ maxWidth: '1380px', margin: '0 auto', padding: isMobile ? '48px 20px 0' : '72px 48px 0' }}>
 
-        {/* ── Top section ── */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '80px',
-            paddingBottom: '64px',
-          }}
-        >
+        {/* Top section */}
+        <div style={{
+          display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
+          gap: isMobile ? '40px' : '80px',
+          paddingBottom: isMobile ? '40px' : '64px',
+        }}>
           {/* Left panel */}
-          <div
-            style={{
-              width: '360px',
-              flexShrink: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '32px',
-            }}
-          >
-            {/* Logo */}
+          <div style={{
+            width: isMobile ? '100%' : '360px',
+            flexShrink: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '24px',
+          }}>
             <a href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <span
-                style={{
-                  fontSize: '17px',
-                  fontWeight: 700,
-                  letterSpacing: '-0.03em',
-                  color: '#ffffff',
-                }}
-              >
+              <span style={{ fontSize: '17px', fontWeight: 700, letterSpacing: '-0.03em', color: '#ffffff' }}>
                 Tuition<span style={{ color: '#ff5900' }}>Space</span>
               </span>
             </a>
 
-            {/* Description + Heading */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: '13px',
-                  lineHeight: 1.65,
-                  color: 'rgba(255,255,255,0.5)',
-                  fontWeight: 400,
-                }}
-              >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.65, color: 'rgba(255,255,255,0.5)', fontWeight: 400 }}>
                 Manage students, track attendance, collect payments, and communicate with parents — all in one place.
               </p>
-              <h2
-                style={{
-                  margin: 0,
-                  fontSize: '38px',
-                  fontWeight: 700,
-                  lineHeight: 1.08,
-                  letterSpacing: '-0.03em',
-                }}
-              >
+              <h2 style={{ margin: 0, fontSize: isMobile ? '28px' : '38px', fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em' }}>
                 <span style={{ color: '#ffffff' }}>Run your centre</span>
                 <br />
                 <span style={{ color: 'rgba(255,255,255,0.3)' }}>the right way.</span>
               </h2>
             </div>
 
-            {/* Social icons */}
             <div style={{ display: 'flex', gap: '8px' }}>
               {socialLinks.map((social) => (
                 <a
@@ -142,16 +117,9 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   aria-label={social.name}
                   style={{
-                    width: '36px',
-                    height: '36px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1px solid rgba(255,255,255,0.15)',
-                    borderRadius: '8px',
-                    color: '#ffffff',
-                    textDecoration: 'none',
-                    transition: 'border-color 0.15s ease, opacity 0.15s ease',
+                    width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#ffffff',
+                    textDecoration: 'none', transition: 'border-color 0.15s ease, opacity 0.15s ease',
                   }}
                   onMouseEnter={(e) => {
                     (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.4)';
@@ -168,41 +136,28 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Right: nav columns */}
-          <div style={{ flex: 1, display: 'flex', gap: '40px' }}>
+          {/* Nav columns */}
+          <div style={{
+            flex: 1,
+            display: 'grid',
+            gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)',
+            gap: isMobile ? '32px 24px' : '40px',
+          }}>
             {navColumns.map((col) => (
-              <div key={col.title} style={{ flex: 1 }}>
-                <h4
-                  style={{
-                    margin: '0 0 20px',
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: '#ffffff',
-                  }}
-                >
+              <div key={col.title}>
+                <h4 style={{ margin: '0 0 16px', fontSize: '11px', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#ffffff' }}>
                   {col.title}
                 </h4>
-                <nav style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <nav style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {col.links.map((link) => (
                     <a
                       key={link.text}
                       href={link.href}
                       target={'external' in link && link.external ? '_blank' : undefined}
                       rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}
-                      style={{
-                        fontSize: '13px',
-                        color: 'rgba(255,255,255,0.5)',
-                        textDecoration: 'none',
-                        transition: 'color 0.15s ease',
-                      }}
-                      onMouseEnter={(e) =>
-                        ((e.currentTarget as HTMLElement).style.color = '#ffffff')
-                      }
-                      onMouseLeave={(e) =>
-                        ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)')
-                      }
+                      style={{ fontSize: '13px', color: 'rgba(255,255,255,0.5)', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = '#ffffff')}
+                      onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.5)')}
                     >
                       {link.text}
                     </a>
@@ -213,40 +168,27 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* ── Bottom bar ── */}
-        <div
-          style={{
-            borderTop: '1px solid rgba(255,255,255,0.1)',
-            padding: '20px 0 28px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '16px',
-          }}
-        >
+        {/* Bottom bar */}
+        <div style={{
+          borderTop: '1px solid rgba(255,255,255,0.1)',
+          padding: '20px 0 28px',
+          display: 'flex',
+          flexDirection: isMobile ? 'column' : 'row',
+          alignItems: isMobile ? 'flex-start' : 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+        }}>
           <p style={{ margin: 0, fontSize: '12px', color: 'rgba(255,255,255,0.35)' }}>
             © 2025 TuitionSpace. All rights reserved.
           </p>
           <nav style={{ display: 'flex', gap: '20px' }}>
-            {[
-              { text: 'Privacy', href: '/privacy' },
-              { text: 'Terms', href: '/terms' },
-            ].map((link) => (
+            {[{ text: 'Privacy', href: '/privacy' }, { text: 'Terms', href: '/terms' }].map((link) => (
               <a
                 key={link.text}
                 href={link.href}
-                style={{
-                  fontSize: '12px',
-                  color: 'rgba(255,255,255,0.35)',
-                  textDecoration: 'none',
-                  transition: 'color 0.15s ease',
-                }}
-                onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLElement).style.color = '#ffffff')
-                }
-                onMouseLeave={(e) =>
-                  ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.35)')
-                }
+                style={{ fontSize: '12px', color: 'rgba(255,255,255,0.35)', textDecoration: 'none', transition: 'color 0.15s ease' }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = '#ffffff')}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(255,255,255,0.35)')}
               >
                 {link.text}
               </a>

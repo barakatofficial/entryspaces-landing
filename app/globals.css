@@ -132,3 +132,26 @@ body {
   margin: 0 auto;
   padding: 0 20px;
 }
+
+/* Navbar responsive */
+.navbar-desktop {
+  display: flex;
+}
+.navbar-burger {
+  display: none;
+}
+.navbar-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .navbar-desktop {
+    display: none !important;
+  }
+  .navbar-burger {
+    display: flex;
+  }
+  .navbar-mobile-menu {
+    display: block;
+  }
+}
