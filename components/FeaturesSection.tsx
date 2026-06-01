@@ -29,78 +29,6 @@ const Bullet = ({ text }: { text: string }) => (
   </div>
 );
 
-const parentAttendance = [
-  { date: "Mon 26 May", status: "present" },
-  { date: "Mon 19 May", status: "present" },
-  { date: "Mon 12 May", status: "absent" },
-  { date: "Mon 5 May", status: "present" },
-  { date: "Mon 28 Apr", status: "present" },
-];
-
-const ParentPortalMock = ({ isMobile }: { isMobile: boolean }) => (
-  <div style={{
-    background: "#ffffff", border: "1px solid #e8e8e8",
-    borderRadius: "12px", overflow: "hidden",
-    width: "100%", maxWidth: isMobile ? "100%" : "380px",
-    boxShadow: "0 24px 64px rgba(0,0,0,0.22)",
-  }}>
-    {/* Header */}
-    <div style={{ background: "#0d0d0d", padding: "14px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-      <img src="/TuitionSpaceOrangeFull-TransparentBG.png" alt="TuitionSpace" style={{ height: "16px", width: "auto" }} />
-      <span style={{ fontSize: "10px", color: "rgba(255,255,255,0.4)", fontWeight: 500, letterSpacing: "0.05em" }}>Parent Portal</span>
-    </div>
-
-    <div style={{ padding: "18px" }}>
-      {/* Student chip */}
-      <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px", padding: "12px 14px", background: "#f7f5f2", borderRadius: "8px" }}>
-        <div style={{ width: "34px", height: "34px", borderRadius: "50%", backgroundColor: "#E8D5FF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 600, color: "#15191E", flexShrink: 0 }}>AH</div>
-        <div>
-          <div style={{ fontSize: "13px", fontWeight: 600, color: "#0d0d0d" }}>Ahmed Hassan</div>
-          <div style={{ fontSize: "11px", color: "rgba(0,0,0,0.45)", marginTop: "1px" }}>GCSE Maths · Tuesday 5:00 pm</div>
-        </div>
-      </div>
-
-      {/* Stats row */}
-      <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
-        <div style={{ flex: 1, padding: "12px 14px", background: "#f7f5f2", borderRadius: "8px" }}>
-          <div style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "rgba(0,0,0,0.4)", marginBottom: "5px" }}>Balance due</div>
-          <div style={{ fontSize: "20px", fontWeight: 700, color: "#0d0d0d", letterSpacing: "-0.02em", lineHeight: 1 }}>£120</div>
-          <div style={{ fontSize: "10px", color: "rgba(0,0,0,0.4)", marginTop: "3px" }}>Due 1 Jun 2025</div>
-        </div>
-        <div style={{ flex: 1, padding: "12px 14px", background: "#f7f5f2", borderRadius: "8px" }}>
-          <div style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "rgba(0,0,0,0.4)", marginBottom: "5px" }}>Attendance</div>
-          <div style={{ fontSize: "20px", fontWeight: 700, color: "#0d0d0d", letterSpacing: "-0.02em", lineHeight: 1 }}>87%</div>
-          <div style={{ fontSize: "10px", color: "rgba(0,0,0,0.4)", marginTop: "3px" }}>Last 8 sessions</div>
-        </div>
-      </div>
-
-      {/* Attendance log */}
-      <div style={{ marginBottom: "14px" }}>
-        <div style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: "rgba(0,0,0,0.4)", marginBottom: "8px" }}>Recent sessions</div>
-        {parentAttendance.map((a, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 0", borderTop: i > 0 ? "1px solid #f0f0f0" : "none" }}>
-            <span style={{ fontSize: "12px", color: "rgba(0,0,0,0.55)" }}>{a.date}</span>
-            <span style={{
-              display: "inline-flex", alignItems: "center", gap: "4px",
-              fontSize: "10px", fontWeight: 600, padding: "3px 9px", borderRadius: "999px",
-              background: a.status === "present" ? "#e6f7ef" : "#fff0f0",
-              color: a.status === "present" ? "#1a7a4a" : "#c0392b",
-            }}>
-              {a.status === "present" ? "✓ Present" : "✗ Absent"}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      {/* Message */}
-      <div style={{ padding: "11px 13px", background: "#fff8f5", border: "1px solid #ffe0d0", borderRadius: "8px" }}>
-        <div style={{ fontSize: "9px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#ff5900", marginBottom: "5px" }}>Message from centre</div>
-        <div style={{ fontSize: "12px", color: "rgba(0,0,0,0.6)", lineHeight: 1.5 }}>Ahmed is making great progress. We'd like to discuss moving him to the advanced group next term.</div>
-      </div>
-    </div>
-  </div>
-);
-
 const features = [
   {
     eyebrow: "Students",
@@ -169,9 +97,8 @@ const features = [
       "Send messages directly through the platform. No WhatsApp needed.",
       "Absence alerts sent to parents automatically when a student misses class",
     ],
-    image: "/parents-v1.png",
+    image: "/parent-portal.png",
     imageAlt: "Parent portal",
-    mockPortal: true,
   },
   {
     eyebrow: "Classes",
@@ -239,13 +166,7 @@ const FeatureRow = ({ feature, index, isMobile }: { feature: (typeof features)[0
       borderRight: !isMobile && !isEven ? "1px solid #e8e8e8" : "none",
       borderTop: isMobile ? "1px solid #e8e8e8" : "none",
     }}>
-      {feature.mockPortal ? (
-        <div style={{ position: "relative", overflow: "hidden", width: "100%", height: "100%", minHeight: isMobile ? "auto" : "480px", background: "#f7f5f2", display: "flex", alignItems: "center", justifyContent: "center", padding: isMobile ? "32px 20px" : "40px 32px" }}>
-          <ParentPortalMock isMobile={isMobile} />
-        </div>
-      ) : (
-        <ImagePanel src={feature.image} alt={feature.imageAlt} isMobile={isMobile} />
-      )}
+      <ImagePanel src={feature.image} alt={feature.imageAlt} isMobile={isMobile} />
     </div>
   );
 
@@ -262,7 +183,6 @@ const FeatureRow = ({ feature, index, isMobile }: { feature: (typeof features)[0
         minHeight: isMobile ? "auto" : "480px",
       }}
     >
-      {/* On mobile always: content top, image bottom. On desktop: alternate. */}
       {isMobile ? (
         <>{contentPanel}{imagePanel}</>
       ) : isEven ? (

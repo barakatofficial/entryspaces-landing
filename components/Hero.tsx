@@ -1,126 +1,542 @@
-'use client';
+"use client";
 
-const Hero = () => {
-  return (
-    <section
-      className="relative overflow-hidden"
-      style={{ backgroundColor: '#15191E' }}
-    >
-      {/* Subtle radial glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 89, 0, 0.08) 0%, transparent 70%)',
-        }}
-      />
+import { motion } from "motion/react";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
-      {/* Content */}
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-5 pt-36 sm:pt-40 md:pt-44 pb-12 md:pb-14">
+const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
-        {/* Eyebrow */}
-        <div className="text-left md:text-center mb-6 animate-fadeInUp" style={{ animationDelay: '0ms' }}>
-          <span
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-[12px] font-medium"
-            style={{
-              backgroundColor: 'rgba(255,255,255,0.06)',
-              color: 'rgba(255,255,255,0.5)',
-              border: '1px solid rgba(255,255,255,0.1)',
-            }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5900] inline-block" />
-            For tuition centres and independent tutors
-          </span>
-        </div>
+const GRAIN_URL = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
 
-        {/* Headline */}
-        <h1
-          className="text-left md:text-center text-[2.5rem] sm:text-[3rem] md:text-[3.75rem] lg:text-[4.25rem] font-bold leading-[1.08] tracking-[-0.03em] max-w-[720px] md:mx-auto animate-fadeInUp"
-          style={{ color: '#ffffff', animationDelay: '80ms' }}
-        >
-          Run your tuition centre without the admin overhead.
-        </h1>
+const Star = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ff5900">
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+  </svg>
+);
 
-        {/* Subheadline */}
-        <p
-          className="mt-6 max-w-[460px] md:max-w-[540px] text-left md:text-center text-[15px] sm:text-[16px] md:text-[17px] leading-[1.65] md:mx-auto animate-fadeInUp"
-          style={{ color: 'rgba(255,255,255,0.5)', animationDelay: '160ms' }}
-        >
-          Teachers mark their own attendance. Parents see their own payment status. You see everything in real time. TuitionSpace moves the operational work from your inbox to the platform.
-        </p>
-
-        {/* CTAs */}
-        <div
-          className="flex flex-wrap items-center justify-start md:justify-center gap-3 mt-10 animate-fadeInUp"
-          style={{ animationDelay: '240ms' }}
-        >
-          <a
-            href="https://app.tuitionspace.co/signup"
-            className="inline-flex items-center justify-center px-7 py-3 text-[14px] font-semibold rounded-lg transition-opacity duration-150 hover:opacity-90 active:scale-[0.98]"
-            style={{ backgroundColor: '#FF5900', color: '#ffffff' }}
-          >
-            Start free trial
-          </a>
-          <a
-            href="https://calendly.com/barak-kuchai/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center px-7 py-3 text-[14px] font-semibold rounded-lg transition-opacity duration-150 hover:opacity-80 active:scale-[0.98]"
-            style={{
-              backgroundColor: 'rgba(255,255,255,0.07)',
-              color: 'rgba(255,255,255,0.75)',
-              border: '1px solid rgba(255,255,255,0.12)',
-            }}
-          >
-            Book a demo
-          </a>
-        </div>
-
-        {/* Trust line */}
-        <p
-          className="mt-5 text-left md:text-center text-[13px] animate-fadeInUp"
-          style={{ color: 'rgba(255,255,255,0.28)', animationDelay: '280ms' }}
-        >
-          No credit card required. Cancel any time.
-        </p>
-      </div>
-
-      {/* Dashboard screenshot */}
-      <div
-        className="relative z-10 w-full max-w-[1300px] mx-auto px-4 sm:px-5 pb-0 animate-fadeInUp"
-        style={{ animationDelay: '360ms' }}
+const featureCols = [
+  {
+    title: "Students",
+    desc: "Full profiles, medical notes, enrolment records, and class history — all in one place.",
+    icon: (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
       >
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 00-3-3.87" />
+        <path d="M16 3.13a4 4 0 010 7.75" />
+      </svg>
+    ),
+  },
+  {
+    title: "Teachers",
+    desc: "Invite your team, assign classes, and see who taught what — without chasing anyone.",
+    icon: (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
+        <polyline points="16 11 18 13 22 9" />
+      </svg>
+    ),
+  },
+  {
+    title: "Attendance",
+    desc: "Teachers mark registers in seconds. You see the update live before the class ends.",
+    icon: (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <path d="M9 11l3 3L22 4" />
+        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+      </svg>
+    ),
+  },
+  {
+    title: "Payments",
+    desc: "Subscriptions, one-off invoices, and offline payments. Every balance tracked in one place.",
+    icon: (
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      >
+        <rect x="1" y="4" width="22" height="16" rx="2" />
+        <line x1="1" y1="10" x2="23" y2="10" />
+      </svg>
+    ),
+  },
+];
+
+const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
+  <div style={{ borderTop: "1px solid #e8e8e8" }}>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr 1fr" : "1fr 1fr 1fr 1fr",
+      }}
+    >
+      {featureCols.map((col, i) => (
         <div
-          className="relative rounded-t-xl overflow-hidden"
+          key={col.title}
           style={{
-            backgroundColor: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.08)',
-            borderBottom: 'none',
-            boxShadow: '0 -4px 60px rgba(0,0,0,0.4)',
+            borderLeft: isMobile
+              ? i % 2 === 0
+                ? "none"
+                : "1px solid #e8e8e8"
+              : i === 0
+                ? "none"
+                : "1px solid #e8e8e8",
+            borderTop: isMobile && i >= 2 ? "1px solid #e8e8e8" : "none",
+            padding: isMobile ? "28px 20px" : "48px 28px",
+            backgroundColor: "#ffffff",
           }}
         >
-          {/* Browser bar */}
-          <div
-            className="flex items-center gap-1.5 px-4 py-3"
-            style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}
-          >
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.15)' }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }} />
-            <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />
-            <div
-              className="ml-3 flex-1 max-w-[240px] h-5 rounded-md text-[11px] flex items-center px-3"
-              style={{ backgroundColor: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.2)' }}
-            >
-              app.tuitionspace.co
-            </div>
+          <div style={{ color: "#0d0d0d", marginBottom: isMobile ? 20 : 36 }}>
+            {col.icon}
           </div>
-          <img
-            src="/dashbaord-v1.png"
-            alt="TuitionSpace Dashboard"
-            className="w-full h-auto block"
-          />
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <h3
+              style={{
+                margin: 0,
+                fontSize: isMobile ? 16 : 20,
+                fontWeight: 600,
+                color: "#0d0d0d",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              {col.title}
+            </h3>
+            <p
+              style={{
+                margin: 0,
+                fontSize: isMobile ? 13 : 15,
+                lineHeight: 1.6,
+                color: "rgba(0,0,0,0.5)",
+              }}
+            >
+              {col.desc}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const tickerItems = [
+  "Brightside Tuition",
+  "Apex Academy",
+  "Scholar's Hub",
+  "EduFirst Centre",
+  "Achievers Academy",
+  "Star Tutors",
+  "First Learning",
+  "Focus Tuition",
+];
+
+const TickerBar = ({ isMobile }: { isMobile: boolean }) => {
+  const doubled = [...tickerItems, ...tickerItems];
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        borderTop: "1px solid #e8e8e8",
+        backgroundColor: "#ffffff",
+        overflow: "hidden",
+      }}
+    >
+      {!isMobile && (
+        <div
+          style={{
+            flexShrink: 0,
+            padding: "32px",
+            width: "200px",
+            borderRight: "1px solid #e8e8e8",
+            display: "flex",
+            alignItems: "center",
+          }}
+        >
+          <span
+            style={{ fontSize: 13, color: "rgba(0,0,0,0.45)", fontWeight: 400 }}
+          >
+            Trusted by centres across the UK.
+          </span>
+        </div>
+      )}
+      <div
+        style={{
+          flex: 1,
+          overflow: "hidden",
+          display: "flex",
+          alignItems: "center",
+          padding: isMobile ? "20px 0" : "32px 0",
+          maskImage:
+            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            gap: 40,
+            alignItems: "center",
+            animation: "ticker-scroll 24s linear infinite",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {doubled.map((name, i) => (
+            <span
+              key={i}
+              style={{
+                fontSize: 12,
+                fontWeight: 500,
+                color: "rgba(0,0,0,0.35)",
+                letterSpacing: "0.01em",
+                textTransform: "uppercase",
+                flexShrink: 0,
+              }}
+            >
+              {name}
+            </span>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
+  );
+};
+
+const Hero = () => {
+  const isMobile = useIsMobile();
+
+  const avatars = [
+    { bg: "#E8D5FF", initials: "SK" },
+    { bg: "#D5E8FF", initials: "MA" },
+    { bg: "#D5FFE8", initials: "PM" },
+    { bg: "#FFE8D5", initials: "DO" },
+  ];
+
+  return (
+    <>
+      <style>{`
+        @keyframes ticker-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+      `}</style>
+
+      <section style={{ background: "#f7f5f2", paddingTop: "60px" }}>
+        <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
+          <div
+            style={{
+              background: "#FFFFFF",
+              paddingTop: isMobile ? "64px" : "140px",
+              overflow: "hidden",
+              border: "1px solid #e8e8e8",
+              borderTop: "none",
+            }}
+          >
+            {/* Centered text content */}
+            <div className="px-5 md:px-0" style={{ textAlign: "center" }}>
+              {/* Social proof pill */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease, delay: 0 }}
+                style={{
+                  marginBottom: "24px",
+                  display: "flex",
+                  justifyContent: "center",
+                }}
+              >
+                <div
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    background: "#FFFFFF",
+                    border: "1px solid #e8e8e8",
+                    borderRadius: "999px",
+                    padding: "5px 12px 5px 7px",
+                    boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center" }}>
+                    {avatars.map((av, i) => (
+                      <div
+                        key={i}
+                        style={{
+                          width: 24,
+                          height: 24,
+                          borderRadius: "50%",
+                          backgroundColor: av.bg,
+                          border: "2px solid #FFFFFF",
+                          marginLeft: i === 0 ? 0 : -6,
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          fontSize: "7px",
+                          fontWeight: 600,
+                          color: "#15191E",
+                          position: "relative",
+                          zIndex: avatars.length - i,
+                          flexShrink: 0,
+                        }}
+                      >
+                        {av.initials}
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ display: "flex", gap: 1 }}>
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star key={i} />
+                    ))}
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "12px",
+                      fontWeight: 500,
+                      color: "#15191E",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    4.9/5&nbsp;&nbsp;·&nbsp;&nbsp;Over 500+ Reviews
+                  </span>
+                </div>
+              </motion.div>
+
+              {/* Headline */}
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease, delay: 0.1 }}
+                style={{
+                  fontWeight: 600,
+                  lineHeight: 1.08,
+                  letterSpacing: "-0.035em",
+                  textAlign: "center",
+                  color: "#0D0D0D",
+                  margin: "0 0 16px",
+                  fontSize: isMobile ? "32px" : "58px",
+                }}
+              >
+                Your entire tuition centre.
+                <br />
+                Managed in one space.
+              </motion.h1>
+
+              {/* Subheadline */}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease, delay: 0.2 }}
+                style={{
+                  fontWeight: 400,
+                  lineHeight: 1.65,
+                  color: "rgba(0,0,0,0.5)",
+                  textAlign: "center",
+                  maxWidth: "640px",
+                  margin: "0 auto 32px",
+                  fontSize: isMobile ? "14px" : "15px",
+                }}
+              >
+                TuitionSpace handles your students, teachers, attendance, and
+                payments in one place. Spend less time on admin and more time
+                growing.
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease, delay: 0.3 }}
+              >
+                <div
+                  className="flex flex-col sm:flex-row justify-center"
+                  style={{ gap: "10px", marginBottom: "14px" }}
+                >
+                  <a
+                    href="https://app.tuitionspace.co/signup"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      background: "#ff5900",
+                      color: "#FFFFFF",
+                      padding: "12px 22px",
+                      borderRadius: "8px",
+                      fontSize: "14px",
+                      fontWeight: 500,
+                      textDecoration: "none",
+                      transition: "background 0.15s ease",
+                    }}
+                    onMouseEnter={(e) =>
+                      ((e.currentTarget as HTMLElement).style.background =
+                        "#e64f00")
+                    }
+                    onMouseLeave={(e) =>
+                      ((e.currentTarget as HTMLElement).style.background =
+                        "#ff5900")
+                    }
+                  >
+                    Start 14-Day Trial
+                  </a>
+                  <a
+                    href="https://calendly.com/barak-kuchai/30min"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      background: "#fafafa",
+                      color: "#0D0D0D",
+                      padding: "12px 22px",
+                      borderRadius: "8px",
+                      fontSize: "14px",
+                      fontWeight: 500,
+                      textDecoration: "none",
+                      border: "1px solid #e8e8e8",
+                      transition: "background 0.15s ease",
+                    }}
+                    onMouseEnter={(e) =>
+                      ((e.currentTarget as HTMLElement).style.background =
+                        "#f0f0ee")
+                    }
+                    onMouseLeave={(e) =>
+                      ((e.currentTarget as HTMLElement).style.background =
+                        "#fafafa")
+                    }
+                  >
+                    Book a Demo
+                  </a>
+                </div>
+                <p
+                  style={{
+                    fontSize: "12px",
+                    color: "rgba(0,0,0,0.35)",
+                    textAlign: "center",
+                    fontWeight: 400,
+                    margin: 0,
+                  }}
+                >
+                  No credit card required
+                </p>
+              </motion.div>
+            </div>
+
+            {/* App mockup */}
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease, delay: 0.42 }}
+              style={{ marginTop: isMobile ? "32px" : "48px" }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  height: isMobile ? "220px" : "800px",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: isMobile ? "flex-start" : "center",
+                  paddingTop: isMobile ? "20px" : "0",
+                  overflow: "hidden",
+                }}
+              >
+                {/* Blurred background */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: "-20px",
+                    backgroundImage: "url(/bg-v1.jpeg)",
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    filter: "blur(18px)",
+                    transform: "scale(1.08)",
+                  }}
+                />
+                {/* Grain overlay */}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    backgroundImage: GRAIN_URL,
+                    backgroundRepeat: "repeat",
+                    backgroundSize: "200px 200px",
+                    opacity: 0.09,
+                    pointerEvents: "none",
+                    zIndex: 1,
+                  }}
+                />
+                {/* Dashboard screenshot */}
+                <div
+                  style={{
+                    position: "relative",
+                    zIndex: 2,
+                    width: "100%",
+                    maxWidth: "1180px",
+                    padding: "0 16px",
+                  }}
+                >
+                  <img
+                    src="/dashbaord-v1.png"
+                    alt="TuitionSpace Dashboard"
+                    style={{
+                      width: "100%",
+                      height: "auto",
+                      display: "block",
+                      borderRadius: 0,
+                      boxShadow: "0 8px 60px rgba(0,0,0,0.22)",
+                    }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Feature strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease, delay: 0.55 }}
+            >
+              <FeatureStrip isMobile={isMobile} />
+            </motion.div>
+
+            {/* Ticker bar */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, ease, delay: 0.65 }}
+            >
+              <TickerBar isMobile={isMobile} />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 

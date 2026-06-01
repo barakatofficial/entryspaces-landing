@@ -6,8 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/api/", "/_next/", "/static/"],
       },
     ],
-    sitemap: "https://refyne.so/sitemap.xml",
+    sitemap: "https://tuitionspace.co/sitemap.xml",
+    host: "https://tuitionspace.co",
   };
 }

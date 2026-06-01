@@ -5,13 +5,20 @@ import Footer from '@/components/Footer';
 import { posts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog — Guides for Tuition Centre Owners',
-  description: 'Practical guides on running a smarter, more efficient tuition centre. Attendance, payments, pricing, hiring teachers, and retaining parents.',
+  title: 'Tuition Centre Management Blog',
+  description: 'Practical guides on running a tuition centre in the UK — attendance, pricing, parent retention, and scaling. Written by people who have done it, not copywriters.',
   alternates: { canonical: '/blog' },
   openGraph: {
-    title: 'Blog | TuitionSpace',
-    description: 'Practical guides on running a smarter, more efficient tuition centre.',
+    type: 'website',
+    title: 'Tuition Centre Management Blog | TuitionSpace',
+    description: 'Practical guides on running a tuition centre in the UK — attendance, pricing, parent retention, and scaling. Written by people who have done it, not copywriters.',
     url: 'https://tuitionspace.co/blog',
+    siteName: 'TuitionSpace',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tuition Centre Management Blog | TuitionSpace',
+    description: 'Practical guides on running a tuition centre in the UK — attendance, pricing, parent retention, and scaling.',
   },
 };
 

@@ -1,16 +1,16 @@
 {
-  "name": "Refyne - Education Management, Refined",
-  "short_name": "Refyne",
-  "description": "The modern education management platform for learning centers, tuition centers, and academies.",
+  "name": "TuitionSpace — Tuition Centre Management",
+  "short_name": "TuitionSpace",
+  "description": "Manage students, attendance, payments, teachers, and parent communication from one platform. Built for UK tuition centres.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFFFFF",
-  "theme_color": "#522F80",
+  "background_color": "#f7f5f2",
+  "theme_color": "#ff5900",
   "icons": [
     {
-      "src": "/favicon.png",
+      "src": "/favicon.ico",
       "sizes": "any",
-      "type": "image/png"
+      "type": "image/x-icon"
     }
   ]
 }

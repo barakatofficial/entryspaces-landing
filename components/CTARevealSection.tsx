@@ -54,7 +54,7 @@ const CTARevealSection = () => {
                   display: "inline-flex", alignItems: "center", justifyContent: "center",
                   padding: "14px 28px", backgroundColor: "#ff5900", color: "#ffffff",
                   fontSize: "13px", fontWeight: 500, textDecoration: "none", transition: "opacity 0.15s ease",
-                  width: isMobile ? "100%" : "auto",
+                  borderRadius: "8px", width: isMobile ? "100%" : "auto",
                 }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.8")}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
@@ -70,7 +70,7 @@ const CTARevealSection = () => {
                   padding: "14px 28px", backgroundColor: "#fbf9f7", color: "#0d0d0d",
                   fontSize: "13px", fontWeight: 500, textDecoration: "none",
                   border: "1px solid #e8e8e8", transition: "background-color 0.15s ease",
-                  width: isMobile ? "100%" : "auto",
+                  borderRadius: "8px", width: isMobile ? "100%" : "auto",
                 }}
                 onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = "#f0ede9")}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.backgroundColor = "#fbf9f7")}

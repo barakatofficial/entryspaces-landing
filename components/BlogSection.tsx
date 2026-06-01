@@ -9,7 +9,7 @@ const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
 const GRAIN_URL = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
 
-const images = ["/dashbaord-v1.png", "/parents-v1.png", "/teachers-v1.png"];
+const images = ["/dashbaord-v1.png", "/parent-portal.png", "/teachers-v1.png"];
 const imageAlts = ["TuitionSpace dashboard overview", "Parent portal view", "Teacher management view"];
 
 const articles = posts.slice(0, 3).map((post, i) => ({

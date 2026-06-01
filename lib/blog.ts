@@ -30,8 +30,16 @@ export const posts: BlogPost[] = [
     author: { name: 'Barakat Kuchai', role: 'Co-founder, TuitionSpace', initials: 'BK', bg: '#E8D5FF' },
     seo: {
       title: 'How Much Time Should Running a Tuition Centre Take? | TuitionSpace',
-      description: 'Most UK tuition centres spend 15+ hours a week on admin for 30 students. Here is a realistic breakdown of where the time goes and what a well-run centre should look like.',
-      keywords: ['tuition centre management', 'tuition centre admin time', 'running a tuition centre', 'tuition centre operations UK', 'how long does it take to run a tuition centre'],
+      description: 'Most UK tuition centres spend 15+ hours per week on admin. Here is where the time actually goes — and what a lean, well-run centre should look like.',
+      keywords: [
+        'tuition centre admin time',
+        'how long does it take to run a tuition centre',
+        'running a tuition centre UK',
+        'tuition centre operations',
+        'tuition centre management time',
+        'reduce admin tuition centre',
+        'tuition centre efficiency',
+      ],
     },
     content: [
       { type: 'p', text: 'Running a tuition centre should not consume your whole day. But for most owners we speak to, it does — and it has done for so long that it has started to feel normal. This is worth questioning.' },
@@ -76,9 +84,17 @@ export const posts: BlogPost[] = [
     category: 'Retention',
     author: { name: 'Barakat Kuchai', role: 'Co-founder, TuitionSpace', initials: 'BK', bg: '#E8D5FF' },
     seo: {
-      title: 'Why Parents Leave Tuition Centres | TuitionSpace',
-      description: 'Most tuition centre owners assume parents leave because of results or price. The real driver is communication gaps. Here is what parents actually want and how to keep them.',
-      keywords: ['why parents leave tuition centres', 'parent retention tuition centre', 'tuition centre churn', 'parent communication tuition', 'how to retain tuition students UK'],
+      title: 'Why Parents Leave Tuition Centres — And How to Stop It | TuitionSpace',
+      description: 'Most owners assume parents leave over results or cost. They rarely do. The real driver is quieter, more fixable — and it starts with how you communicate.',
+      keywords: [
+        'why parents leave tuition centres',
+        'parent retention tuition centre',
+        'how to retain tuition students UK',
+        'tuition centre churn',
+        'parent communication tuition centre',
+        'improve parent retention tuition',
+        'tuition centre parent portal',
+      ],
     },
     content: [
       { type: 'p', text: 'When a parent withdraws their child, the default assumption is that they were unhappy with progress, found somewhere cheaper, or that circumstances changed. Sometimes that is true. But if you track the timing of withdrawals — particularly the ones that come without warning — a different pattern tends to emerge.' },
@@ -118,8 +134,17 @@ export const posts: BlogPost[] = [
     author: { name: 'Barakat Kuchai', role: 'Co-founder, TuitionSpace', initials: 'BK', bg: '#E8D5FF' },
     seo: {
       title: 'Paper Registers vs Digital Attendance for Tuition Centres | TuitionSpace',
-      description: 'An honest comparison of paper vs digital attendance for tuition centres. What paper registers actually cost you in time, accuracy, and compliance once you scale.',
-      keywords: ['digital attendance tuition centre', 'paper registers vs digital', 'tuition centre attendance tracking', 'tuition register software UK', 'GDPR tuition centre registers'],
+      description: 'What paper attendance registers actually cost you in time, accuracy, and compliance once you scale beyond a handful of classes. An honest comparison.',
+      keywords: [
+        'digital attendance tuition centre',
+        'paper registers vs digital attendance',
+        'tuition centre attendance tracking',
+        'tuition register software UK',
+        'GDPR tuition centre registers',
+        'digital registers tuition',
+        'tuition attendance management',
+        'replace paper registers tuition',
+      ],
     },
     content: [
       { type: 'p', text: 'Most tuition centres start with paper registers. It is familiar, requires no setup, and works perfectly well when you have five students and you are the only teacher. The problem is that most centres never change this system as they grow — they just add more paper, more classes, and more teachers, and hope the coordination holds.' },
@@ -157,9 +182,18 @@ export const posts: BlogPost[] = [
     category: 'Business',
     author: { name: 'Barakat Kuchai', role: 'Co-founder, TuitionSpace', initials: 'BK', bg: '#E8D5FF' },
     seo: {
-      title: 'How to Set Tuition Fees UK 2025 | TuitionSpace',
-      description: 'A realistic guide to pricing your tuition services in the UK in 2025. What the market looks like, how to calculate your actual hourly rate, and when to raise prices.',
-      keywords: ['tuition fees UK 2025', 'how much to charge for tutoring UK', 'tuition centre pricing', 'private tutor rates UK', 'how to set tutoring prices'],
+      title: 'How to Set Tuition Fees in the UK in 2025 | TuitionSpace',
+      description: 'Most tutors price based on competitors, not real costs. Here is how to calculate a rate that reflects your work, what the UK market looks like, and when to raise prices.',
+      keywords: [
+        'tuition fees UK 2025',
+        'how much to charge for tutoring UK',
+        'tuition centre pricing UK',
+        'private tutor rates UK 2025',
+        'how to set tutoring prices',
+        'tutor hourly rate UK',
+        'group tuition pricing UK',
+        'raise tuition prices UK',
+      ],
     },
     content: [
       { type: 'p', text: 'The most common pricing mistake in private tuition is not charging too much. It is pricing based on an incomplete picture of what it actually costs to deliver the session — and ending up with an effective hourly rate that does not reflect the work involved.' },
@@ -207,9 +241,18 @@ export const posts: BlogPost[] = [
     category: 'Growth',
     author: { name: 'Barakat Kuchai', role: 'Co-founder, TuitionSpace', initials: 'BK', bg: '#E8D5FF' },
     seo: {
-      title: 'Scaling Your Tuition Centre: Hiring Your First Teacher | TuitionSpace',
-      description: 'The operational problems that arise when you hire your first tuition teacher — and how to avoid them. Registers, payments, parent communication, and more.',
-      keywords: ['hiring tuition teachers UK', 'scaling tuition centre', 'tuition centre growth', 'multi-teacher tuition centre', 'how to grow a tuition business UK'],
+      title: 'Hiring Your First Tuition Teacher: What Goes Wrong | TuitionSpace',
+      description: 'The operational problems nobody warns you about when you hire your first tuition teacher — registers, parent communication, payment clarity — and how to get ahead of them.',
+      keywords: [
+        'hiring tuition teachers UK',
+        'scaling tuition centre UK',
+        'multi-teacher tuition centre',
+        'how to grow a tuition business UK',
+        'tuition centre first hire',
+        'tuition centre expansion',
+        'managing tuition teachers',
+        'tuition centre operations scaling',
+      ],
     },
     content: [
       { type: 'p', text: 'Most tutors hire their first teacher because they are full. They have a waiting list, they cannot physically teach more hours, and someone they trust is available. The hire solves the immediate problem — capacity. But it quietly creates three new ones that take most owners by surprise.' },

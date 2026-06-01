@@ -14,20 +14,22 @@ export const metadata: Metadata = {
     template: "%s | TuitionSpace",
   },
   description:
-    "TuitionSpace is a full operations platform for tuition centres and independent tutors. Manage students, track attendance, collect payments, and communicate with parents — all in one place.",
+    "Manage students, attendance, payments, teachers, and parent communication from one platform. TuitionSpace is built for UK tuition centres. 14-day free trial, no card needed.",
   keywords: [
     "tuition centre management software",
-    "tuition centre software",
-    "tuition management platform",
-    "attendance tracking software",
-    "student management system",
+    "tuition centre software UK",
+    "tuition centre admin software",
+    "tuition management system",
+    "student management software tuition",
+    "tuition centre attendance tracking",
+    "tuition invoicing software",
+    "parent portal tuition centre",
+    "tuition centre platform UK",
+    "tuition register software",
     "tutor management software",
-    "parent communication portal",
-    "tuition centre invoicing",
-    "tuitionspace",
-    "UK tuition centre",
-    "independent tutor software",
-    "learning centre management",
+    "learning centre management software",
+    "tuition centre CRM",
+    "TuitionSpace",
   ],
   authors: [{ name: "TuitionSpace" }],
   creator: "TuitionSpace",
@@ -41,9 +43,9 @@ export const metadata: Metadata = {
     locale: "en_GB",
     url: "https://tuitionspace.co",
     siteName: "TuitionSpace",
-    title: "TuitionSpace — Tuition Centre Management Software",
+    title: "TuitionSpace — Your Entire Tuition Centre, Managed in One Place",
     description:
-      "A full operations platform for tuition centres and independent tutors. Attendance, payments, parent communication, and analytics — all in one place.",
+      "Students, attendance, payments, teachers, and parents — all in one platform built for UK tuition centres. Replace spreadsheets and WhatsApp with something that actually works.",
     images: [
       {
         url: "/og-image.png",
@@ -55,14 +57,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TuitionSpace — Tuition Centre Management Software",
+    title: "TuitionSpace — Your Entire Tuition Centre, Managed in One Place",
     description:
-      "A full operations platform for tuition centres and independent tutors. Attendance, payments, parent communication, and analytics — all in one place.",
+      "Students, attendance, payments, teachers, and parents — all in one platform built for UK tuition centres. Replace spreadsheets and WhatsApp with something that actually works.",
     images: ["/og-image.png"],
   },
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
-    apple: [{ url: "/favicon.png" }],
+    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
+    apple: [{ url: "/favicon.ico" }],
   },
   manifest: "/manifest.json",
   other: {
@@ -79,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body className={`${inter.variable} antialiased`}>{children}</body>
     </html>
   );
