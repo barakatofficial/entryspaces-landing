@@ -150,7 +150,7 @@ const FeatureRow = ({ feature, index, isMobile }: { feature: (typeof features)[0
       <p style={{ margin: "0 0 16px", fontSize: isMobile ? "14px" : "15px", lineHeight: 1.65, color: "rgba(0,0,0,0.5)", fontWeight: 400, maxWidth: isMobile ? "100%" : "400px" }}>
         {feature.body}
       </p>
-      <a href="#" style={{ fontSize: "13px", fontWeight: 500, color: "#0d0d0d", textDecoration: "underline", textUnderlineOffset: "3px", marginBottom: isMobile ? "24px" : "32px", display: "inline-block" }}>
+      <a href="https://calendly.com/barak-kuchai/30min" target="_blank" rel="noopener noreferrer" style={{ fontSize: "13px", fontWeight: 500, color: "#0d0d0d", textDecoration: "underline", textUnderlineOffset: "3px", marginBottom: isMobile ? "24px" : "32px", display: "inline-block" }}>
         {feature.link}
       </a>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: isMobile ? "8px" : "96px" }}>
