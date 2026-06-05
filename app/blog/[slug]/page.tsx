@@ -172,7 +172,7 @@ export default async function BlogPostPage({ params }: Props) {
                   Run your centre without the admin.
                 </div>
                 <p style={{ margin: '0 0 16px', fontSize: '13px', lineHeight: 1.6, color: 'rgba(255,255,255,0.55)' }}>
-                  Students, attendance, payments — all in one place. Free for 14 days.
+                  Students, attendance, payments — all in one place. Free for 7 days.
                 </p>
                 <a href="https://app.tuitionspace.co/signup" style={{ display: 'block', textAlign: 'center', padding: '11px 16px', backgroundColor: '#ff5900', color: '#ffffff', fontSize: '13px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
                   Start free trial
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
                     Run your centre without the admin.
                   </div>
                   <p style={{ margin: '0 0 20px', fontSize: '12px', lineHeight: 1.6, color: 'rgba(255,255,255,0.55)' }}>
-                    Students, attendance, payments, and parents — all in one place. Free for 14 days.
+                    Students, attendance, payments, and parents — all in one place. Free for 7 days.
                   </p>
                   <a href="https://app.tuitionspace.co/signup" style={{ display: 'block', textAlign: 'center', padding: '10px 16px', backgroundColor: '#ff5900', color: '#ffffff', fontSize: '12px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
                     Start free trial
@@ -236,7 +236,7 @@ export default async function BlogPostPage({ params }: Props) {
                   See the difference for yourself.
                 </h2>
                 <p style={{ margin: '0 0 28px', fontSize: '15px', lineHeight: 1.65, color: 'rgba(0,0,0,0.5)' }}>
-                  14 days free. No credit card. Set up in under an hour.
+                  7 days free. No credit card. Set up in under an hour.
                 </p>
                 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <a href="https://app.tuitionspace.co/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 28px', backgroundColor: '#ff5900', color: '#ffffff', fontSize: '14px', fontWeight: 500, textDecoration: 'none', borderRadius: '8px' }}>

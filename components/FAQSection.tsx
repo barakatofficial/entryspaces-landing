@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     question: "What's included in the free trial?",
-    answer: "Every new account gets 14 days of full access — no credit card required. You can try every feature on your plan, invite teachers, and add real student data. If you decide TuitionSpace isn't right for you, just cancel and you won't be charged a penny.",
+    answer: "Every new account gets 7 days of full access — no credit card required. You can try every feature on your plan, invite teachers, and add real student data. If you decide TuitionSpace isn't right for you, just cancel and you won't be charged a penny.",
   },
   {
     question: "How do teachers get access?",

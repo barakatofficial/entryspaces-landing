@@ -139,7 +139,7 @@ export default function BlogPage() {
           <div style={{ background: '#ffffff', border: '1px solid #e8e8e8', borderTop: 'none', padding: 'clamp(28px, 4vw, 48px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
             <div>
               <p style={{ margin: '0 0 4px', fontSize: '16px', fontWeight: 600, color: '#0d0d0d' }}>Ready to see it in action?</p>
-              <p style={{ margin: 0, fontSize: '14px', color: 'rgba(0,0,0,0.5)' }}>Try TuitionSpace free for 14 days. No credit card required.</p>
+              <p style={{ margin: 0, fontSize: '14px', color: 'rgba(0,0,0,0.5)' }}>Try TuitionSpace free for 7 days. No credit card required.</p>
             </div>
             <a href="https://app.tuitionspace.co/signup" style={{ display: 'inline-flex', alignItems: 'center', padding: '12px 24px', backgroundColor: '#ff5900', color: '#ffffff', fontSize: '13px', fontWeight: 500, textDecoration: 'none', borderRadius: '8px', whiteSpace: 'nowrap' }}>
               Start free trial

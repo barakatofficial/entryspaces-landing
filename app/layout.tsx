@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s | TuitionSpace",
   },
   description:
-    "Manage students, attendance, payments, teachers, and parent communication from one platform. TuitionSpace is built for UK tuition centres. 14-day free trial, no card needed.",
+    "Manage students, attendance, payments, teachers, and parent communication from one platform. TuitionSpace is built for UK tuition centres. 7-day free trial, no card needed.",
   keywords: [
     "tuition centre management software",
     "tuition centre software UK",

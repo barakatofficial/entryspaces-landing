@@ -59,7 +59,7 @@ const CTARevealSection = () => {
                 onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.8")}
                 onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
               >
-                Start 14-Day Trial
+                Start 7-Day Trial
               </a>
               <a
                 href="https://calendly.com/barak-kuchai/30min"

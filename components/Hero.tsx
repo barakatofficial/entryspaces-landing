@@ -402,7 +402,7 @@ const Hero = () => {
                         "#ff5900")
                     }
                   >
-                    Start 14-Day Trial
+                    Start 7-Day Trial
                   </a>
                   <a
                     href="https://calendly.com/barak-kuchai/30min"
