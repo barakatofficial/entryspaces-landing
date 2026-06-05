@@ -323,7 +323,7 @@ const Hero = () => {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    4.9/5&nbsp;&nbsp;·&nbsp;&nbsp;Over 500+ Reviews
+                    4.9/5&nbsp;&nbsp;·&nbsp;&nbsp;Early adopter reviews
                   </span>
                 </div>
               </motion.div>

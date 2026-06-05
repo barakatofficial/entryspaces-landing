@@ -92,9 +92,7 @@ const Footer = () => {
             gap: '24px',
           }}>
             <a href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <span style={{ fontSize: '17px', fontWeight: 700, letterSpacing: '-0.03em', color: '#ffffff' }}>
-                Tuition<span style={{ color: '#ff5900' }}>Space</span>
-              </span>
+              <img src="/TuitionSpaceOrangeFull-TransparentBG.png" alt="TuitionSpace" style={{ height: '28px', width: 'auto', display: 'block' }} />
             </a>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

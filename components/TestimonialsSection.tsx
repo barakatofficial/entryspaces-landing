@@ -120,10 +120,10 @@ const stats = [
     desc: "Admin that used to eat your mornings gets handled automatically.",
   },
   {
-    metric: "500+",
-    unit: "Centres",
-    title: "Across the UK.",
-    desc: "From solo tutors to multi-site centres. All on one platform.",
+    metric: "< 1",
+    unit: "Day",
+    title: "To get fully set up.",
+    desc: "Most centres are up and running the same day they sign up.",
   },
   {
     metric: "4.9",
@@ -203,8 +203,8 @@ const TestimonialsSection = () => {
                     color: "#0d0d0d",
                   }}
                 >
-                  Rated <span style={{ color: "#ff5900" }}>4.9/5</span> by 500+
-                  centres
+                  Rated <span style={{ color: "#ff5900" }}>4.9/5</span> by early
+                  adopters
                 </span>
               </div>
             </motion.div>
