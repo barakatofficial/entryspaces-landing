@@ -198,7 +198,7 @@ const FeaturesSection = () => {
   const isMobile = useIsMobile();
 
   return (
-    <section style={{ background: "#f7f5f2", paddingTop: "32px" }}>
+    <section id="features" style={{ background: "#f7f5f2", paddingTop: "32px" }}>
       <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
         <div style={{ background: "#ffffff", border: "1px solid #e8e8e8", overflow: "hidden" }}>
 

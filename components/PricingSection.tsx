@@ -184,7 +184,7 @@ const PricingSection = () => {
   );
 
   return (
-    <section style={{ background: "#f7f5f2", paddingTop: "32px" }}>
+    <section id="pricing" style={{ background: "#f7f5f2", paddingTop: "32px" }}>
       <style>{`@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } } @keyframes scroll-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }`}</style>
       <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
         <div style={{ background: "#ffffff", border: "1px solid #e8e8e8", overflow: "hidden" }}>

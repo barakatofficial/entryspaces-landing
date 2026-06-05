@@ -113,7 +113,7 @@ const FAQSection = () => {
   );
 
   return (
-    <section style={{ background: "#f7f5f2", paddingTop: "32px" }}>
+    <section id="faq" style={{ background: "#f7f5f2", paddingTop: "32px" }}>
       <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
         <motion.div
           initial={{ opacity: 0, y: 16 }}

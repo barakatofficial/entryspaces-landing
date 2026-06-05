@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const navLinks = [
   { name: 'Features', href: '#features' },
@@ -21,6 +21,14 @@ const Navbar = () => {
     return () => window.removeEventListener('resize', check);
   }, []);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    const el = document.getElementById(href.slice(1));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setMobileOpen(false);
+  };
+
   return (
     <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, backgroundColor: '#ffffff', borderBottom: '1px solid #e8e8e8' }}>
       <div style={{ width: '100%', padding: '0 20px', boxSizing: 'border-box' }}>
@@ -40,6 +48,7 @@ const Navbar = () => {
                 <a
                   key={link.name}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   style={{ fontSize: '14px', fontWeight: 500, color: '#0d0d0d', textDecoration: 'none', transition: 'color 120ms', whiteSpace: 'nowrap' }}
                   onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.5)')}
                   onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = '#0d0d0d')}
@@ -116,7 +125,7 @@ const Navbar = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   style={{ display: 'block', padding: '10px 4px', fontSize: '14px', fontWeight: 500, color: 'rgba(0,0,0,0.5)', textDecoration: 'none' }}
                 >
                   {link.name}
