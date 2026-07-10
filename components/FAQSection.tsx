@@ -8,53 +8,53 @@ const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
 const faqs = [
   {
-    question: "Will this actually save me time, or is that just marketing?",
-    answer: "Most centres tell us they save 2 to 4 hours per day within the first week. The biggest wins come from attendance (no more chasing teachers for registers) and payments, where subscriptions, invoicing, and the parent portal eliminate most of the back-and-forth. The time savings are real and they compound quickly.",
+    question: "Do I need an existing CV to use Entryspaces?",
+    answer: "No. It is designed for people starting with little or nothing on paper. The guided flow helps you turn real experience into something stronger without needing a finished CV first.",
   },
   {
-    question: "What's the difference between Solo and Centre?",
-    answer: "Solo is for independent tutors managing up to 15 students on their own. You get everything, no teacher accounts needed. Centre is for centres with a team: every teacher gets their own login, marks their own registers, and you see it all live without asking anyone. Both plans include the full feature set: subscriptions, invoices, offline payments, parent portal, analytics, and messaging.",
+    question: "What if my experience feels too small or informal?",
+    answer: "That is exactly the use case. Entryspaces is meant to surface experience that traditional CV tools ignore, like family business help, caring, odd jobs, club roles, or small responsibilities that still show reliability, initiative, and real-world skills.",
   },
   {
-    question: "What's included in the free trial?",
-    answer: "Every new account gets 7 days of full access — no credit card required. You can try every feature on your plan, invite teachers, and add real student data. If you decide TuitionSpace isn't right for you, just cancel and you won't be charged a penny.",
+    question: "Does it invent experience or make things up for me?",
+    answer: "No. That is a hard rule in the product. Entryspaces suggests framing, wording, and structure, but the facts are always meant to come from the user and be confirmed by them.",
   },
   {
-    question: "How do teachers get access?",
-    answer: "On the Centre plan, you invite teachers directly from your dashboard. They receive an email, set a password, and from that point they can log in and mark registers for their assigned classes. No extra setup, no technical knowledge needed.",
+    question: "How is this different from a normal AI resume builder?",
+    answer: "Most resume tools stop at generating a document. Entryspaces also focuses on who to contact, how to reach them, and what to do for different job types after the CV is ready.",
   },
   {
-    question: "What happens when I hit 15 students on Solo?",
-    answer: "You'll receive a notification before you hit the cap. Upgrading to Centre removes the student limit entirely. Your existing data, registers, and payment history carry over without any manual work.",
+    question: "Who is this best for?",
+    answer: "It is especially strong for UK job-seekers in entry-level, practical, blue-collar, and early-career white-collar roles, plus career changers and people returning to work.",
   },
   {
-    question: "Is my data secure?",
-    answer: "Yes. All data is encrypted in transit and at rest. We follow GDPR requirements and industry-standard security practices. Your student and payment data is never shared with third parties.",
+    question: "What is included in Free vs Pro?",
+    answer: "Free is for building your profile and exploring the workflow. Pro unlocks the strongest AI-generated CVs and cover letters, interview prep, PDF export, and unlimited role work.",
   },
   {
-    question: "Is it worth paying annually instead of monthly?",
-    answer: "Annual billing saves you 20% compared to month-to-month. That's roughly two months free. You can switch between billing cycles at any time from your account settings, so you're never locked in.",
+    question: "Can this guarantee I will get hired?",
+    answer: "No. It should make your materials stronger and your outreach smarter, but no honest tool can promise a job. The aim is better positioning, better access, and fewer applications disappearing into silence.",
   },
 ];
 
 const FAQItem = ({ question, answer, isOpen, onToggle, isFirst }: {
   question: string; answer: string; isOpen: boolean; onToggle: () => void; isFirst: boolean;
 }) => (
-  <div style={{ borderTop: isFirst ? "none" : "1px solid #e8e8e8" }}>
+  <div style={{ borderTop: isFirst ? "none" : "1px solid var(--border)" }}>
     <button
       onClick={onToggle}
       style={{
         width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between",
-        gap: "24px", padding: "28px 32px", backgroundColor: isOpen ? "#fafafa" : "#ffffff",
+        gap: "24px", padding: "28px 32px", backgroundColor: isOpen ? "var(--bg-elevated)" : "var(--bg-card)",
         border: "none", cursor: "pointer", textAlign: "left", transition: "background-color 0.2s ease",
       }}
     >
-      <span style={{ fontSize: "14px", fontWeight: 500, color: "#0d0d0d", lineHeight: 1.45 }}>
+      <span style={{ fontSize: "14px", fontWeight: 500, color: "var(--text-heading)", lineHeight: 1.45 }}>
         {question}
       </span>
       <div style={{ width: "20px", height: "20px", flexShrink: 0, position: "relative", transform: isOpen ? "rotate(45deg)" : "none", transition: "transform 0.25s ease" }}>
-        <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: "1.5px", backgroundColor: "#0d0d0d", transform: "translateY(-50%)" }} />
-        <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: "1.5px", backgroundColor: "#0d0d0d", transform: "translateX(-50%)" }} />
+        <div style={{ position: "absolute", top: "50%", left: 0, right: 0, height: "1.5px", backgroundColor: "var(--text-heading)", transform: "translateY(-50%)" }} />
+        <div style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: "1.5px", backgroundColor: "var(--text-heading)", transform: "translateX(-50%)" }} />
       </div>
     </button>
     <AnimatePresence initial={false}>
@@ -65,10 +65,10 @@ const FAQItem = ({ question, answer, isOpen, onToggle, isFirst }: {
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.28, ease }}
-          style={{ overflow: "hidden", backgroundColor: "#ffffff" }}
+          style={{ overflow: "hidden", backgroundColor: "var(--bg-card)" }}
         >
-          <div style={{ borderTop: "1px solid #e8e8e8", padding: "24px 32px 36px" }}>
-            <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.7, color: "rgba(0,0,0,0.5)", fontWeight: 400 }}>
+          <div style={{ borderTop: "1px solid var(--border)", padding: "24px 32px 36px" }}>
+            <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.7, color: "var(--text-body)", fontWeight: 400 }}>
               {answer}
             </p>
           </div>
@@ -85,35 +85,33 @@ const FAQSection = () => {
 
   const supportCard = (
     <div style={{ padding: isMobile ? "24px 20px" : "0 32px 48px", marginTop: isMobile ? 0 : "auto" }}>
-      <div style={{ backgroundColor: "#fafafa", border: "1px solid #e8e8e8", borderRadius: "12px", overflow: "hidden" }}>
+      <div style={{ backgroundColor: "var(--bg-elevated)", border: "1px solid var(--border)", borderRadius: "12px", overflow: "hidden" }}>
         <div style={{ padding: "24px", display: "flex", gap: "16px", alignItems: "flex-start" }}>
           <div style={{ position: "relative", flexShrink: 0 }}>
             <div style={{ width: "40px", height: "40px", borderRadius: "50%", backgroundColor: "#E8D5FF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 600, color: "#15191E" }}>
               BK
             </div>
-            <div style={{ position: "absolute", bottom: "1px", right: "1px", width: "10px", height: "10px", borderRadius: "50%", backgroundColor: "#ff5900", border: "2px solid #fafafa" }} />
+            <div style={{ position: "absolute", bottom: "1px", right: "1px", width: "10px", height: "10px", borderRadius: "50%", backgroundColor: "#5e6ad2", border: "2px solid #fafafa" }} />
           </div>
           <div>
-            <div style={{ fontSize: "13px", fontWeight: 600, color: "#0d0d0d", marginBottom: "4px" }}>Need help?</div>
-            <div style={{ fontSize: "12px", color: "rgba(0,0,0,0.45)", lineHeight: 1.55 }}>Talk to our team and we'll help you choose the right plan.</div>
+            <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--text-heading)", marginBottom: "4px" }}>Need help?</div>
+            <div style={{ fontSize: "12px", color: "var(--text-body)", lineHeight: 1.55 }}>Use the contact page and we can shape the next content pass around your audience.</div>
           </div>
         </div>
         <a
-          href="https://calendly.com/barak-kuchai/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", padding: "14px 20px", backgroundColor: "#0d0d0d", color: "#ffffff", fontSize: "13px", fontWeight: 500, textDecoration: "none", borderTop: "1px solid #e8e8e8", transition: "opacity 0.15s ease" }}
+          href="/contact"
+          style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "100%", padding: "14px 20px", backgroundColor: "#010102", color: "#ffffff", fontSize: "13px", fontWeight: 500, textDecoration: "none", borderTop: "1px solid var(--border)", transition: "opacity 0.15s ease" }}
           onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = "0.8")}
           onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = "1")}
         >
-          Chat with Support
+          Contact us
         </a>
       </div>
     </div>
   );
 
   return (
-    <section id="faq" style={{ background: "#f7f5f2", paddingTop: "32px" }}>
+    <section id="faq" style={{ background: "var(--bg-primary)", paddingTop: "32px" }}>
       <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -121,7 +119,7 @@ const FAQSection = () => {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, ease }}
           style={{
-            background: "#ffffff", border: "1px solid #e8e8e8", overflow: "hidden",
+            background: "var(--bg-card)", border: "1px solid var(--border)", overflow: "hidden",
             display: "flex", flexDirection: isMobile ? "column" : "row",
           }}
         >
@@ -129,15 +127,15 @@ const FAQSection = () => {
           <div style={{
             width: isMobile ? "100%" : "45%",
             flexShrink: 0,
-            borderRight: isMobile ? "none" : "1px solid #e8e8e8",
-            borderBottom: isMobile ? "1px solid #e8e8e8" : "none",
+            borderRight: isMobile ? "none" : "1px solid var(--border)",
+            borderBottom: isMobile ? "1px solid var(--border)" : "none",
             display: "flex", flexDirection: "column",
           }}>
             <div style={{ padding: isMobile ? "28px 20px 24px" : "56px 48px 40px" }}>
               <h2 style={{ margin: 0, fontSize: isMobile ? "30px" : "44px", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.03em" }}>
-                <span style={{ color: "#0d0d0d" }}>Questions</span>
+                <span style={{ color: "var(--text-heading)" }}>Questions</span>
                 <br />
-                <span style={{ color: "rgba(13,13,13,0.3)" }}>answered.</span>
+                <span style={{ color: "rgba(245,247,250,0.34)" }}>answered.</span>
               </h2>
             </div>
             {!isMobile && supportCard}

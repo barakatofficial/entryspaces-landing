@@ -7,7 +7,7 @@ const empty: Field = { name: '', email: '', topic: '', message: '' };
 
 const topics = [
   'General enquiry',
-  'Book a demo',
+  'Product question',
   'Pricing question',
   'Technical support',
   'Partnership',
@@ -17,9 +17,9 @@ const inputBase: React.CSSProperties = {
   width: '100%',
   padding: '11px 14px',
   fontSize: '14px',
-  color: '#0d0d0d',
-  backgroundColor: '#ffffff',
-  border: '1px solid #e8e8e8',
+  color: 'var(--text-heading)',
+  backgroundColor: 'var(--bg-elevated)',
+  border: '1px solid var(--border)',
   borderRadius: '8px',
   outline: 'none',
   transition: 'border-color 0.15s',
@@ -33,7 +33,7 @@ const label: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: '0.07em',
   textTransform: 'uppercase',
-  color: 'rgba(0,0,0,0.45)',
+  color: 'var(--text-muted)',
   marginBottom: '8px',
 };
 
@@ -59,29 +59,29 @@ export default function ContactForm() {
       setSubmitted(true);
       setFields(empty);
     } catch {
-      alert('Something went wrong. Please email us directly at hello@tuitionspace.co');
+      alert('Something went wrong. Please try again in a moment.');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const borderFor = (name: string) => ({ ...inputBase, borderColor: focused === name ? '#0d0d0d' : '#e8e8e8' });
+  const borderFor = (name: string) => ({ ...inputBase, borderColor: focused === name ? '#5e6ad2' : 'var(--border)' });
 
   if (submitted) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', height: '100%', padding: 'clamp(36px, 5vw, 64px)' }}>
-        <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#ff5900', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
+        <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#5e6ad2', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
-        <h2 style={{ margin: '0 0 12px', fontSize: '24px', fontWeight: 700, letterSpacing: '-0.025em', color: '#0d0d0d' }}>Message sent.</h2>
-        <p style={{ margin: '0 0 28px', fontSize: '15px', lineHeight: 1.65, color: 'rgba(0,0,0,0.5)' }}>
+        <h2 style={{ margin: '0 0 12px', fontSize: '24px', fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--text-heading)' }}>Message sent.</h2>
+        <p style={{ margin: '0 0 28px', fontSize: '15px', lineHeight: 1.65, color: 'var(--text-body)' }}>
           Thanks for reaching out. We usually reply within a few hours during business days.
         </p>
         <button
           onClick={() => setSubmitted(false)}
-          style={{ fontSize: '13px', fontWeight: 500, color: '#0d0d0d', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          style={{ fontSize: '13px', fontWeight: 500, color: 'var(--text-heading)', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px' }}
         >
           Send another message
         </button>
@@ -110,7 +110,7 @@ export default function ContactForm() {
           <input
             required
             type="email"
-            placeholder="jane@yourcentre.co.uk"
+            placeholder="jane@example.com"
             value={fields.email}
             onChange={set('email')}
             onFocus={() => setFocused('email')}
@@ -127,7 +127,7 @@ export default function ContactForm() {
           onChange={set('topic')}
           onFocus={() => setFocused('topic')}
           onBlur={() => setFocused(null)}
-          style={{ ...borderFor('topic'), appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center', paddingRight: '36px', cursor: 'pointer', color: fields.topic ? '#0d0d0d' : 'rgba(0,0,0,0.4)' }}
+          style={{ ...borderFor('topic'), appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23a7afc8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center', paddingRight: '36px', cursor: 'pointer', color: fields.topic ? 'var(--text-heading)' : 'var(--text-muted)' }}
         >
           <option value="" disabled>Select a topic</option>
           {topics.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -154,7 +154,7 @@ export default function ContactForm() {
           disabled={submitting}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
-            padding: '13px 28px', backgroundColor: submitting ? 'rgba(255,89,0,0.6)' : '#ff5900',
+            padding: '13px 28px', backgroundColor: submitting ? 'rgba(94,106,210,0.6)' : '#5e6ad2',
             color: '#ffffff', fontSize: '14px', fontWeight: 600,
             border: 'none', borderRadius: '8px', cursor: submitting ? 'not-allowed' : 'pointer',
             transition: 'opacity 0.15s', fontFamily: 'inherit',
@@ -167,7 +167,7 @@ export default function ContactForm() {
             </svg>
           )}
         </button>
-        <p style={{ margin: '12px 0 0', fontSize: '12px', color: 'rgba(0,0,0,0.4)' }}>
+        <p style={{ margin: '12px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
           We usually reply within a few hours on business days.
         </p>
       </div>

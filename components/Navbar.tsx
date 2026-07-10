@@ -4,9 +4,9 @@ import React, { useState, useEffect } from 'react';
 
 const navLinks = [
   { name: 'Features', href: '#features' },
+  { name: 'Who It Helps', href: '#who-its-for' },
   { name: 'Pricing', href: '#pricing' },
   { name: 'FAQ', href: '#faq' },
-  { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -30,7 +30,7 @@ const Navbar = () => {
   };
 
   return (
-    <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, backgroundColor: '#ffffff', borderBottom: '1px solid #e8e8e8' }}>
+    <header style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, backgroundColor: 'rgba(1,1,2,0.86)', backdropFilter: 'blur(18px)', borderBottom: '1px solid var(--border)' }}>
       <div style={{ width: '100%', padding: '0 20px', boxSizing: 'border-box' }}>
 
         {/* ── Nav row ── */}
@@ -38,7 +38,7 @@ const Navbar = () => {
 
           {/* Logo */}
           <a href="/" style={{ textDecoration: 'none', flexShrink: 0, display: 'flex', alignItems: 'center' }}>
-            <img src="/TuitionSpaceOrangeFull-TransparentBG.png" alt="TuitionSpace" style={{ height: '26px', width: 'auto', display: 'block' }} />
+            <span style={{ fontSize: '18px', fontWeight: 700, letterSpacing: '-0.03em', color: 'var(--text-heading)' }}>ENTRYSPACES</span>
           </a>
 
           {/* Left-aligned nav — desktop only */}
@@ -49,9 +49,9 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  style={{ fontSize: '14px', fontWeight: 500, color: '#0d0d0d', textDecoration: 'none', transition: 'color 120ms', whiteSpace: 'nowrap' }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.5)')}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = '#0d0d0d')}
+                  style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-body)', textDecoration: 'none', transition: 'color 120ms', whiteSpace: 'nowrap' }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-heading)')}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-body)')}
                 >
                   {link.name}
                 </a>
@@ -63,30 +63,19 @@ const Navbar = () => {
           {!isMobile && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexShrink: 0 }}>
               <a
-                href="https://app.tuitionspace.co/login"
-                style={{ fontSize: '14px', fontWeight: 500, color: '#0d0d0d', textDecoration: 'none', transition: 'color 120ms', whiteSpace: 'nowrap' }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.5)')}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = '#0d0d0d')}
+                href="/contact"
+                style={{ fontSize: '14px', fontWeight: 500, color: 'var(--text-body)', textDecoration: 'none', transition: 'color 120ms', whiteSpace: 'nowrap' }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-heading)')}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-body)')}
               >
-                Sign in
+                Contact
               </a>
               <a
-                href="https://calendly.com/barak-kuchai/30min"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ fontSize: '14px', fontWeight: 500, color: '#0d0d0d', textDecoration: 'none', transition: 'color 120ms', whiteSpace: 'nowrap' }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.5)')}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'rgba(0,0,0,0.5)')}
+                href="/contact"
+                className="shine-btn"
+                style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', backgroundColor: '#5e6ad2', padding: '8px 18px', borderRadius: '6px', textDecoration: 'none', whiteSpace: 'nowrap' }}
               >
-                Book a Demo
-              </a>
-              <a
-                href="https://app.tuitionspace.co/signup"
-                style={{ fontSize: '13px', fontWeight: 600, color: '#ffffff', backgroundColor: '#ff5900', padding: '8px 18px', borderRadius: '6px', textDecoration: 'none', transition: 'opacity 120ms', whiteSpace: 'nowrap' }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.opacity = '0.85')}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.opacity = '1')}
-              >
-                Start free trial
+                Get started free
               </a>
             </div>
           )}
@@ -96,7 +85,7 @@ const Navbar = () => {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
-              style={{ background: 'none', border: 'none', padding: '6px', cursor: 'pointer', color: '#0d0d0d', display: 'flex', alignItems: 'center' }}
+              style={{ background: 'none', border: 'none', padding: '6px', cursor: 'pointer', color: 'var(--text-heading)', display: 'flex', alignItems: 'center' }}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">
                 {mobileOpen ? (
@@ -119,27 +108,24 @@ const Navbar = () => {
 
         {/* ── Mobile dropdown ── */}
         {isMobile && (
-          <div style={{ overflow: 'hidden', maxHeight: mobileOpen ? '360px' : '0px', opacity: mobileOpen ? 1 : 0, transition: 'max-height 300ms ease, opacity 250ms ease', borderTop: mobileOpen ? '1px solid #e8e8e8' : '1px solid transparent' }}>
+          <div style={{ overflow: 'hidden', maxHeight: mobileOpen ? '360px' : '0px', opacity: mobileOpen ? 1 : 0, transition: 'max-height 300ms ease, opacity 250ms ease', borderTop: mobileOpen ? '1px solid var(--border)' : '1px solid transparent' }}>
             <div style={{ padding: '16px 0 20px' }}>
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  style={{ display: 'block', padding: '10px 4px', fontSize: '14px', fontWeight: 500, color: 'rgba(0,0,0,0.5)', textDecoration: 'none' }}
+                  style={{ display: 'block', padding: '10px 4px', fontSize: '14px', fontWeight: 500, color: 'var(--text-body)', textDecoration: 'none' }}
                 >
                   {link.name}
                 </a>
               ))}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #e8e8e8' }}>
-                <a href="https://app.tuitionspace.co/login" onClick={() => setMobileOpen(false)} style={{ display: 'block', textAlign: 'center', padding: '10px', fontSize: '13px', fontWeight: 500, color: '#0d0d0d', textDecoration: 'none', border: '1px solid #e8e8e8', borderRadius: '6px' }}>
-                  Sign in
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--border)' }}>
+                <a href="/contact" onClick={() => setMobileOpen(false)} className="shine-btn-secondary" style={{ display: 'block', textAlign: 'center', padding: '10px', fontSize: '13px', fontWeight: 500, color: 'var(--text-heading)', textDecoration: 'none', border: '1px solid var(--border)', borderRadius: '6px', backgroundColor: 'var(--bg-elevated)' }}>
+                  Contact
                 </a>
-                <a href="https://calendly.com/barak-kuchai/30min" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} style={{ display: 'block', textAlign: 'center', padding: '10px', fontSize: '13px', fontWeight: 500, color: '#0d0d0d', textDecoration: 'none', border: '1px solid #e8e8e8', borderRadius: '6px' }}>
-                  Book a Demo
-                </a>
-                <a href="https://app.tuitionspace.co/signup" onClick={() => setMobileOpen(false)} style={{ display: 'block', textAlign: 'center', padding: '10px', fontSize: '13px', fontWeight: 600, color: '#ffffff', backgroundColor: '#ff5900', textDecoration: 'none', borderRadius: '6px' }}>
-                  Start free trial
+                <a href="/contact" onClick={() => setMobileOpen(false)} className="shine-btn" style={{ display: 'block', textAlign: 'center', padding: '10px', fontSize: '13px', fontWeight: 600, color: '#ffffff', backgroundColor: '#5e6ad2', textDecoration: 'none', borderRadius: '6px' }}>
+                  Get started free
                 </a>
               </div>
             </div>

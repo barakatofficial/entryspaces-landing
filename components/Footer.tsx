@@ -39,32 +39,34 @@ const navColumns = [
     title: 'Product',
     links: [
       { text: 'Features', href: '#features' },
+      { text: 'Who It Helps', href: '#who-its-for' },
       { text: 'Pricing', href: '#pricing' },
       { text: 'FAQ', href: '#faq' },
     ],
   },
   {
-    title: 'Platform',
+    title: 'Built For',
     links: [
-      { text: 'Students', href: '#' },
-      { text: 'Attendance', href: '#' },
-      { text: 'Payments', href: '#' },
-      { text: 'Parents', href: '#' },
+      { text: 'First jobs', href: '#who-its-for' },
+      { text: 'Career change', href: '#who-its-for' },
+      { text: 'Return to work', href: '#who-its-for' },
+      { text: 'Frontline and office roles', href: '#who-its-for' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { text: 'Blog', href: '#' },
       { text: 'Contact', href: '/contact' },
-      { text: 'Book a Demo', href: 'https://calendly.com/barak-kuchai/30min', external: true },
+      { text: 'Get started free', href: '/contact' },
+      { text: 'Truthfulness promise', href: '#features' },
     ],
   },
   {
-    title: 'Legal',
+    title: 'Product',
     links: [
-      { text: 'Privacy Policy', href: '/privacy' },
-      { text: 'Terms of Service', href: '/terms' },
+      { text: 'AI CV writing', href: '#features' },
+      { text: 'Readiness score', href: '#features' },
+      { text: 'Direct outreach', href: '#features' },
     ],
   },
 ];
@@ -92,17 +94,17 @@ const Footer = () => {
             gap: '24px',
           }}>
             <a href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-              <img src="/TuitionSpaceOrangeFull-TransparentBG.png" alt="TuitionSpace" style={{ height: '28px', width: 'auto', display: 'block' }} />
+              <span style={{ fontSize: '22px', fontWeight: 700, letterSpacing: '-0.03em', color: '#ffffff' }}>ENTRYSPACES</span>
             </a>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.65, color: 'rgba(255,255,255,0.5)', fontWeight: 400 }}>
-                Manage students, track attendance, collect payments, and communicate with parents — all in one place.
+                Build a stronger, truthful CV from real experience, then reach the people who actually hire.
               </p>
               <h2 style={{ margin: 0, fontSize: isMobile ? '28px' : '38px', fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em' }}>
-                <span style={{ color: '#ffffff' }}>Run your centre</span>
+                <span style={{ color: '#ffffff' }}>Get hired</span>
                 <br />
-                <span style={{ color: 'rgba(255,255,255,0.3)' }}>the right way.</span>
+                <span style={{ color: 'rgba(255,255,255,0.3)' }}>more directly.</span>
               </h2>
             </div>
 
@@ -177,10 +179,10 @@ const Footer = () => {
           gap: '12px',
         }}>
           <p style={{ margin: 0, fontSize: '12px', color: 'rgba(255,255,255,0.35)' }}>
-            © 2025 TuitionSpace. All rights reserved.
+            © 2026 Entryspaces. All rights reserved.
           </p>
           <nav style={{ display: 'flex', gap: '20px' }}>
-            {[{ text: 'Privacy', href: '/privacy' }, { text: 'Terms', href: '/terms' }].map((link) => (
+            {[{ text: 'Contact', href: '/contact' }, { text: 'Features', href: '#features' }].map((link) => (
               <a
                 key={link.text}
                 href={link.href}

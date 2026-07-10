@@ -13,26 +13,23 @@ import Footer from '@/components/Footer';
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "TuitionSpace",
+  name: "Entryspaces",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "A full operations platform for tuition centres and independent tutors. Manage students, track attendance, collect payments, and communicate with parents.",
-  url: "https://tuitionspace.co",
+    "An AI get-hired workspace that builds a standout, truthful CV from real experience and helps job-seekers reach the people who hire directly.",
   offers: [
     {
       "@type": "Offer",
-      name: "Solo",
-      price: "15.00",
+      name: "Free",
+      price: "0.00",
       priceCurrency: "GBP",
-      priceValidUntil: "2026-12-31",
     },
     {
       "@type": "Offer",
-      name: "Centre",
-      price: "49.00",
+      name: "Pro",
+      price: "12.00",
       priceCurrency: "GBP",
-      priceValidUntil: "2026-12-31",
     },
   ],
 };
@@ -45,7 +42,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* Content sits above the sticky footer */}
-      <div style={{ position: "relative", zIndex: 1, background: "#f7f5f2" }}>
+      <div style={{ position: "relative", zIndex: 1, background: "var(--bg-primary)" }}>
         <ScrollToTop />
         <Navbar />
         <main>

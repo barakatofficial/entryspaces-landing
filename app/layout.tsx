@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -10,56 +12,51 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "TuitionSpace — Tuition Centre Management Software",
-    template: "%s | TuitionSpace",
+    default: "Entryspaces — Get Hired Without A Perfect CV",
+    template: "%s | Entryspaces",
   },
   description:
-    "Manage students, attendance, payments, teachers, and parent communication from one platform. TuitionSpace is built for UK tuition centres. 7-day free trial, no card needed.",
+    "Entryspaces turns real experience, even informal experience, into a strong, honest CV and helps UK job-seekers reach the people who actually hire.",
   keywords: [
-    "tuition centre management software",
-    "tuition centre software UK",
-    "tuition centre admin software",
-    "tuition management system",
-    "student management software tuition",
-    "tuition centre attendance tracking",
-    "tuition invoicing software",
-    "parent portal tuition centre",
-    "tuition centre platform UK",
-    "tuition register software",
-    "tutor management software",
-    "learning centre management software",
-    "tuition centre CRM",
-    "TuitionSpace",
+    "entry level cv builder UK",
+    "cv help no experience UK",
+    "ai cv builder UK",
+    "job search outreach tool",
+    "career changer cv help",
+    "retail hospitality care job search",
+    "truthful cv builder",
+    "ATS friendly CV UK",
+    "how to get hired without experience",
+    "Entryspaces",
   ],
-  authors: [{ name: "TuitionSpace" }],
-  creator: "TuitionSpace",
-  publisher: "TuitionSpace",
-  metadataBase: new URL("https://tuitionspace.co"),
+  authors: [{ name: "Entryspaces" }],
+  creator: "Entryspaces",
+  publisher: "Entryspaces",
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_GB",
-    url: "https://tuitionspace.co",
-    siteName: "TuitionSpace",
-    title: "TuitionSpace — Your Entire Tuition Centre, Managed in One Place",
+    siteName: "Entryspaces",
+    title: "Entryspaces — A Standout CV And A Direct Line To The People Who Hire",
     description:
-      "Students, attendance, payments, teachers, and parents — all in one platform built for UK tuition centres. Replace spreadsheets and WhatsApp with something that actually works.",
+      "Build a truthful, ATS-friendly CV from what you've actually done, then reach nearby employers, hiring managers, recruiters, and referrals directly.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "TuitionSpace — Tuition Centre Management Software",
+        alt: "Entryspaces",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TuitionSpace — Your Entire Tuition Centre, Managed in One Place",
+    title: "Entryspaces — Get Hired Without A Perfect CV",
     description:
-      "Students, attendance, payments, teachers, and parents — all in one platform built for UK tuition centres. Replace spreadsheets and WhatsApp with something that actually works.",
+      "Turn real experience into a strong CV, then reach the people who hire directly.",
     images: ["/og-image.png"],
   },
   icons: {
@@ -71,7 +68,7 @@ export const metadata: Metadata = {
     "theme-color": "#15191E",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
-    "apple-mobile-web-app-title": "TuitionSpace",
+    "apple-mobile-web-app-title": "Entryspaces",
   },
 };
 

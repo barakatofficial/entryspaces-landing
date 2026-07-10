@@ -1,11 +1,11 @@
 {
-  "name": "TuitionSpace — Tuition Centre Management",
-  "short_name": "TuitionSpace",
-  "description": "Manage students, attendance, payments, teachers, and parent communication from one platform. Built for UK tuition centres.",
+  "name": "Entryspaces — Get Hired Without A Perfect CV",
+  "short_name": "Entryspaces",
+  "description": "Build a truthful CV from real experience and reach the people who hire directly.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f5f2",
-  "theme_color": "#ff5900",
+  "theme_color": "#5e6ad2",
   "icons": [
     {
       "src": "/favicon.ico",

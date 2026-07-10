@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/_next/", "/static/"],
       },
     ],
-    sitemap: "https://tuitionspace.co/sitemap.xml",
-    host: "https://tuitionspace.co",
+    sitemap: "http://localhost:3000/sitemap.xml",
+    host: "http://localhost:3000",
   };
 }

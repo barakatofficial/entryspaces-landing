@@ -8,15 +8,15 @@ const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 const GRAIN_URL = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
 
 const Star = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="#ff5900">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="#5e6ad2">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
   </svg>
 );
 
 const featureCols = [
   {
-    title: "Students",
-    desc: "Full profiles, medical notes, enrolment records, and class history — all in one place.",
+    title: "CV Writing",
+    desc: "We turn real experience, even informal experience, into strong, ATS-friendly CV content.",
     icon: (
       <svg
         width="22"
@@ -34,8 +34,8 @@ const featureCols = [
     ),
   },
   {
-    title: "Teachers",
-    desc: "Invite your team, assign classes, and see who taught what — without chasing anyone.",
+    title: "Readiness Score",
+    desc: "See how strong your application is now, what it could reach, and what to improve next.",
     icon: (
       <svg
         width="22"
@@ -54,8 +54,8 @@ const featureCols = [
     ),
   },
   {
-    title: "Attendance",
-    desc: "Teachers mark registers in seconds. You see the update live before the class ends.",
+    title: "Direct Outreach",
+    desc: "Find nearby employers, live roles, hiring managers, recruiters, and referral paths in one workspace.",
     icon: (
       <svg
         width="22"
@@ -71,8 +71,8 @@ const featureCols = [
     ),
   },
   {
-    title: "Payments",
-    desc: "Subscriptions, one-off invoices, and offline payments. Every balance tracked in one place.",
+    title: "Interview Prep",
+    desc: "Get a sharper pitch, likely questions, and employer-specific prep before you walk in or apply.",
     icon: (
       <svg
         width="22"
@@ -90,7 +90,7 @@ const featureCols = [
 ];
 
 const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
-  <div style={{ borderTop: "1px solid #e8e8e8" }}>
+  <div style={{ borderTop: "1px solid var(--border)" }}>
     <div
       style={{
         display: "grid",
@@ -104,16 +104,16 @@ const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
             borderLeft: isMobile
               ? i % 2 === 0
                 ? "none"
-                : "1px solid #e8e8e8"
+                : "1px solid var(--border)"
               : i === 0
                 ? "none"
-                : "1px solid #e8e8e8",
-            borderTop: isMobile && i >= 2 ? "1px solid #e8e8e8" : "none",
+                : "1px solid var(--border)",
+            borderTop: isMobile && i >= 2 ? "1px solid var(--border)" : "none",
             padding: isMobile ? "28px 20px" : "48px 28px",
-            backgroundColor: "#ffffff",
+            backgroundColor: "var(--bg-card)",
           }}
         >
-          <div style={{ color: "#0d0d0d", marginBottom: isMobile ? 20 : 36 }}>
+          <div style={{ color: "var(--text-heading)", marginBottom: isMobile ? 20 : 36 }}>
             {col.icon}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
@@ -122,7 +122,7 @@ const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
                 margin: 0,
                 fontSize: isMobile ? 16 : 20,
                 fontWeight: 600,
-                color: "#0d0d0d",
+                color: "var(--text-heading)",
                 letterSpacing: "-0.02em",
               }}
             >
@@ -133,7 +133,7 @@ const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
                 margin: 0,
                 fontSize: isMobile ? 13 : 15,
                 lineHeight: 1.6,
-                color: "rgba(0,0,0,0.5)",
+                color: "var(--text-body)",
               }}
             >
               {col.desc}
@@ -146,14 +146,14 @@ const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
 );
 
 const tickerItems = [
-  "Brightside Tuition",
-  "Apex Academy",
-  "Scholar's Hub",
-  "EduFirst Centre",
-  "Achievers Academy",
-  "Star Tutors",
-  "First Learning",
-  "Focus Tuition",
+  "Retail",
+  "Hospitality",
+  "Care",
+  "Warehouse",
+  "Office Roles",
+  "Career Change",
+  "First Job",
+  "Return To Work",
 ];
 
 const TickerBar = ({ isMobile }: { isMobile: boolean }) => {
@@ -163,8 +163,8 @@ const TickerBar = ({ isMobile }: { isMobile: boolean }) => {
       style={{
         display: "flex",
         flexDirection: "row",
-        borderTop: "1px solid #e8e8e8",
-        backgroundColor: "#ffffff",
+        borderTop: "1px solid var(--border)",
+        backgroundColor: "var(--bg-card)",
         overflow: "hidden",
       }}
     >
@@ -174,15 +174,15 @@ const TickerBar = ({ isMobile }: { isMobile: boolean }) => {
             flexShrink: 0,
             padding: "32px",
             width: "200px",
-            borderRight: "1px solid #e8e8e8",
+            borderRight: "1px solid var(--border)",
             display: "flex",
             alignItems: "center",
           }}
         >
           <span
-            style={{ fontSize: 13, color: "rgba(0,0,0,0.45)", fontWeight: 400 }}
+            style={{ fontSize: 13, color: "var(--text-body)", fontWeight: 400 }}
           >
-            Trusted by centres across the UK.
+            Built for UK job-seekers.
           </span>
         </div>
       )}
@@ -214,7 +214,7 @@ const TickerBar = ({ isMobile }: { isMobile: boolean }) => {
               style={{
                 fontSize: 12,
                 fontWeight: 500,
-                color: "rgba(0,0,0,0.35)",
+                color: "var(--text-muted)",
                 letterSpacing: "0.01em",
                 textTransform: "uppercase",
                 flexShrink: 0,
@@ -233,10 +233,10 @@ const Hero = () => {
   const isMobile = useIsMobile();
 
   const avatars = [
-    { bg: "#E8D5FF", initials: "SK" },
-    { bg: "#D5E8FF", initials: "MA" },
-    { bg: "#D5FFE8", initials: "PM" },
-    { bg: "#FFE8D5", initials: "DO" },
+    { bg: "#E8D5FF", initials: "FJ" },
+    { bg: "#D5E8FF", initials: "CC" },
+    { bg: "#D5FFE8", initials: "RW" },
+    { bg: "#FFE8D5", initials: "LR" },
   ];
 
   return (
@@ -248,14 +248,14 @@ const Hero = () => {
         }
       `}</style>
 
-      <section style={{ background: "#f7f5f2", paddingTop: "60px" }}>
+      <section style={{ background: "var(--bg-primary)", paddingTop: "60px" }}>
         <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
           <div
             style={{
-              background: "#FFFFFF",
+          background: "var(--bg-card)",
               paddingTop: isMobile ? "64px" : "140px",
               overflow: "hidden",
-              border: "1px solid #e8e8e8",
+              border: "1px solid var(--border)",
               borderTop: "none",
             }}
           >
@@ -277,11 +277,11 @@ const Hero = () => {
                     display: "inline-flex",
                     alignItems: "center",
                     gap: "8px",
-                    background: "#FFFFFF",
-                    border: "1px solid #e8e8e8",
+                    background: "var(--bg-chip)",
+                    border: "1px solid var(--border)",
                     borderRadius: "999px",
                     padding: "5px 12px 5px 7px",
-                    boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
+                    boxShadow: "0 10px 30px rgba(0,0,0,0.24)",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center" }}>
@@ -293,14 +293,14 @@ const Hero = () => {
                           height: 24,
                           borderRadius: "50%",
                           backgroundColor: av.bg,
-                          border: "2px solid #FFFFFF",
+                          border: "2px solid var(--bg-chip)",
                           marginLeft: i === 0 ? 0 : -6,
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
                           fontSize: "7px",
                           fontWeight: 600,
-                          color: "#15191E",
+                          color: "#010102",
                           position: "relative",
                           zIndex: avatars.length - i,
                           flexShrink: 0,
@@ -319,11 +319,11 @@ const Hero = () => {
                     style={{
                       fontSize: "12px",
                       fontWeight: 500,
-                      color: "#15191E",
+                      color: "var(--text-heading)",
                       whiteSpace: "nowrap",
                     }}
                   >
-                    4.9/5&nbsp;&nbsp;·&nbsp;&nbsp;Early adopter reviews
+                    UK-first&nbsp;&nbsp;·&nbsp;&nbsp;Truthful by design
                   </span>
                 </div>
               </motion.div>
@@ -338,14 +338,14 @@ const Hero = () => {
                   lineHeight: 1.08,
                   letterSpacing: "-0.035em",
                   textAlign: "center",
-                  color: "#0D0D0D",
+                  color: "var(--text-heading)",
                   margin: "0 0 16px",
                   fontSize: isMobile ? "32px" : "58px",
                 }}
               >
-                Your entire tuition centre.
+                You've done more than
                 <br />
-                Managed in one space.
+                you think. Let's get you hired.
               </motion.h1>
 
               {/* Subheadline */}
@@ -356,16 +356,16 @@ const Hero = () => {
                 style={{
                   fontWeight: 400,
                   lineHeight: 1.65,
-                  color: "rgba(0,0,0,0.5)",
+                  color: "var(--text-body)",
                   textAlign: "center",
                   maxWidth: "640px",
                   margin: "0 auto 32px",
                   fontSize: isMobile ? "14px" : "15px",
                 }}
               >
-                TuitionSpace handles your students, teachers, attendance, and
-                payments in one place. Spend less time on admin and more time
-                growing.
+                Entryspaces builds a standout CV from what you've actually done,
+                even if it feels small or informal, then helps you reach the
+                people who hire directly.
               </motion.p>
 
               {/* CTAs */}
@@ -379,71 +379,53 @@ const Hero = () => {
                   style={{ gap: "10px", marginBottom: "14px" }}
                 >
                   <a
-                    href="https://app.tuitionspace.co/signup"
+                    href="/contact"
+                    className="shine-btn"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "#ff5900",
+                      background: "#5e6ad2",
                       color: "#FFFFFF",
                       padding: "12px 22px",
                       borderRadius: "8px",
                       fontSize: "14px",
                       fontWeight: 500,
                       textDecoration: "none",
-                      transition: "background 0.15s ease",
                     }}
-                    onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLElement).style.background =
-                        "#e64f00")
-                    }
-                    onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLElement).style.background =
-                        "#ff5900")
-                    }
                   >
-                    Start 7-Day Trial
+                    Build my profile free
                   </a>
                   <a
-                    href="https://calendly.com/barak-kuchai/30min"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#features"
+                    className="shine-btn-secondary"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      background: "#fafafa",
-                      color: "#0D0D0D",
+                      background: "var(--bg-elevated)",
+                      color: "var(--text-heading)",
                       padding: "12px 22px",
                       borderRadius: "8px",
                       fontSize: "14px",
                       fontWeight: 500,
                       textDecoration: "none",
-                      border: "1px solid #e8e8e8",
-                      transition: "background 0.15s ease",
+                      border: "1px solid var(--border)",
                     }}
-                    onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLElement).style.background =
-                        "#f0f0ee")
-                    }
-                    onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLElement).style.background =
-                        "#fafafa")
-                    }
                   >
-                    Book a Demo
+                    See how it works
                   </a>
                 </div>
                 <p
                   style={{
                     fontSize: "12px",
-                    color: "rgba(0,0,0,0.35)",
+                    color: "var(--text-muted)",
                     textAlign: "center",
                     fontWeight: 400,
                     margin: 0,
                   }}
                 >
-                  No credit card required
+                  No fake experience. No guesswork.
                 </p>
               </motion.div>
             </div>
@@ -503,7 +485,7 @@ const Hero = () => {
                 >
                   <img
                     src="/dashbaord-v1.png"
-                    alt="TuitionSpace Dashboard"
+                    alt="Entryspaces workspace preview"
                     style={{
                       width: "100%",
                       height: "auto",

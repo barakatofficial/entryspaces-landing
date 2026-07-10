@@ -20,7 +20,7 @@ const ImagePanel = ({ src, alt, isMobile }: { src: string; alt: string; isMobile
 
 const Bullet = ({ text }: { text: string }) => (
   <div style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
-    <div style={{ width: "18px", height: "18px", borderRadius: "50%", backgroundColor: "#ff5900", flexShrink: 0, marginTop: "2px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ width: "18px", height: "18px", borderRadius: "50%", backgroundColor: "#5e6ad2", flexShrink: 0, marginTop: "2px", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 6L9 17l-5-5" />
       </svg>
@@ -31,102 +31,102 @@ const Bullet = ({ text }: { text: string }) => (
 
 const features = [
   {
-    eyebrow: "Students",
-    headingDark: "Every student,",
-    headingMuted: "fully in view.",
-    body: "Profiles, medical notes, class history, and enrolment records. Everything consolidated in one place so nothing falls through the gaps.",
-    link: "See how it works",
+    eyebrow: "Profile",
+    headingDark: "Build once.",
+    headingMuted: "Reuse everywhere.",
+    body: "Your career profile becomes the source of truth for every CV, cover letter, outreach message, and interview prep pack you create.",
+    link: "Get started free",
     bullets: [
-      "Add custom fields: medical notes, guardian contacts, learning needs",
-      "One-click view of class history, attendance rate, and outstanding balance",
-      "Enrolment and withdrawal handled without spreadsheets",
+      "Structured sections for experience, education, skills, credentials, projects, and achievements",
+      "A short guided flow for people starting without a CV",
+      "One profile reused across every role you target",
     ],
     image: "/students-v1.png",
-    imageAlt: "Student management dashboard",
+    imageAlt: "Entryspaces profile workspace",
   },
   {
-    eyebrow: "Attendance",
-    headingDark: "Mark registers",
-    headingMuted: "in seconds.",
-    body: "Teachers mark attendance on any device. You see the update before the class ends. No chasing, no paper forms.",
-    link: "See how it works",
+    eyebrow: "AI Writing",
+    headingDark: "We write the CV.",
+    headingMuted: "You confirm what's true.",
+    body: "Entryspaces pulls out real evidence from small or informal experience and turns it into stronger, ATS-friendly bullet points without inventing anything.",
+    link: "Get started free",
     bullets: [
-      "Digital registers accessible from phone or tablet",
-      "Real-time dashboard updates as teachers mark in class",
-      "Automatic absence alerts sent to parents",
+      "Prompt chips that surface hidden experience like family business help, caring, clubs, and odd jobs",
+      "Role-typical bullet suggestions and skill framing",
+      "Metric prompts that ask you to confirm the real number instead of making one up",
     ],
     image: "/attendance-v1.png",
-    imageAlt: "Attendance tracking interface",
+    imageAlt: "Entryspaces CV generation view",
   },
   {
-    eyebrow: "Payments",
-    headingDark: "Every invoice,",
-    headingMuted: "every payment.",
-    body: "Set up monthly subscriptions, send one-off invoices, or log a cash payment manually. Parents see their balance in real time. You see exactly who owes what.",
-    link: "See how it works",
+    eyebrow: "Readiness",
+    headingDark: "See where you stand.",
+    headingMuted: "Then raise it.",
+    body: "Every role gets a readiness diagnostic so you can see how strong your application is now and what to improve next if you want to stand out more.",
+    link: "Get started free",
     bullets: [
-      "Monthly subscriptions with automatic pro-rata billing for mid-month joiners",
-      "One-off invoices parents can view and pay directly from their portal",
-      "Record offline payments — cash, bank transfer, or anything else — in seconds",
+      "Current score and potential score side by side",
+      "Clear action items linked back to your profile",
+      "Cost-guarded generation so the strongest materials are created once, not endlessly rerun",
     ],
     image: "/payments-v1.png",
-    imageAlt: "Payments and invoicing dashboard",
+    imageAlt: "Entryspaces readiness score",
   },
   {
-    eyebrow: "Teachers",
-    headingDark: "Your whole team,",
-    headingMuted: "in one view.",
-    body: "Invite teachers, assign them to classes, and see exactly who taught what and when. No more piecing together registers or chasing status updates after the fact.",
-    link: "See how it works",
+    eyebrow: "Outreach",
+    headingDark: "Most tools stop at a CV.",
+    headingMuted: "This is where Entryspaces starts.",
+    body: "The outreach engine adapts to the kind of job you want so you can walk in, call, message, get referred, or apply with more intent.",
+    link: "Get started free",
     bullets: [
-      "Each teacher gets their own login to mark registers for assigned classes",
-      "You see every class taught, by whom, and who attended. All in real time.",
-      "Track each teacher's performance, classes taught, and attendance patterns",
+      "Nearby employers for local and frontline roles",
+      "Hiring manager and recruiter discovery for office and corporate roles",
+      "Live job listings, referrals, and editable outreach drafts in one place",
     ],
     image: "/teachers-v1.png",
-    imageAlt: "Teacher management dashboard",
+    imageAlt: "Entryspaces outreach tools",
   },
   {
-    eyebrow: "Parents",
-    headingDark: "Parents in the loop,",
-    headingMuted: "without the calls.",
-    body: "Give parents a portal where they can see their child's attendance, outstanding balance, and messages from you. Fewer calls, fewer WhatsApp messages, fewer interruptions.",
-    link: "See how it works",
+    eyebrow: "Truthfulness",
+    headingDark: "Honest by design.",
+    headingMuted: "Not honest by accident.",
+    body: "Every part of the product is built around framing real facts better, not fabricating them. That is the promise and the constraint.",
+    link: "Get started free",
     bullets: [
-      "Parents log in and see live attendance, balance, and payment history",
-      "Send messages directly through the platform. No WhatsApp needed.",
-      "Absence alerts sent to parents automatically when a student misses class",
+      "No invented employers, job titles, achievements, or metrics",
+      "Suggest, then confirm: the user signs off on facts before materials are generated",
+      "A stronger CV without the uneasy feeling that it is not really yours",
     ],
     image: "/parent-portal.png",
-    imageAlt: "Parent portal",
+    imageAlt: "Entryspaces truthfulness workflow",
   },
   {
-    eyebrow: "Classes",
-    headingDark: "Every class,",
-    headingMuted: "under control.",
-    body: "Create classes, set schedules, assign teachers, and manage enrolments — all from one screen. See exactly who is in each class and how it's performing at a glance.",
-    link: "See how it works",
+    eyebrow: "Interview Prep",
+    headingDark: "Do the application.",
+    headingMuted: "Then be ready for the call.",
+    body: "Entryspaces also helps with the part after sending the CV: sharper pitches, likely questions, and employer-specific preparation.",
+    link: "Get started free",
     bullets: [
-      "Set days, times, subjects, and capacity limits for each class",
-      "Assign teachers and enrol students in seconds — no back-and-forth needed",
-      "See attendance history, revenue, and performance per class in one view",
+      "Tailored pitch for the role you're targeting",
+      "Likely interview questions with answer angles grounded in your own profile",
+      "Employer research that helps you sound prepared instead of generic",
     ],
     image: "/class-detail-v1.png",
-    imageAlt: "Class management and scheduling",
+    imageAlt: "Entryspaces interview prep",
   },
   {
-    eyebrow: "Analytics",
-    headingDark: "Data that shows you",
-    headingMuted: "what's really happening.",
-    body: "See which classes are performing, which students are at risk of dropping out, and where your revenue is coming from. No manual reports, no guesswork.",
-    link: "See how it works",
+    eyebrow: "Who It's For",
+    headingDark: "Built for people",
+    headingMuted: "who do not fit the perfect-template mould.",
+    body: "Entryspaces is especially strong for first jobs, career changes, return-to-work journeys, and practical roles where direct outreach matters.",
+    link: "Get started free",
     bullets: [
-      "Revenue trends, outstanding balances, and payment summaries at a glance",
-      "Spot attendance patterns early before a student disengages",
-      "Teacher performance data across every class and session",
+      "Retail, hospitality, care, warehouse, trades, salons, and office support roles",
+      "People with little, patchy, or informal experience",
+      "Anyone who needs help getting in front of real decision-makers instead of applying into silence",
     ],
     image: "/dashbaord-v1.png",
-    imageAlt: "Analytics and reporting dashboard",
+    imageAlt: "Entryspaces job search workflow",
   },
 ];
 
@@ -139,18 +139,18 @@ const FeatureRow = ({ feature, index, isMobile }: { feature: (typeof features)[0
       padding: isMobile ? "36px 20px" : "72px 64px",
       display: "flex", flexDirection: "column", justifyContent: "center",
     }}>
-      <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#ff5900", marginBottom: "16px" }}>
+      <div style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5e6ad2", marginBottom: "16px" }}>
         {feature.eyebrow}
       </div>
       <h3 style={{ margin: "0 0 14px", fontSize: isMobile ? "24px" : "32px", fontWeight: 600, lineHeight: 1.1, letterSpacing: "-0.03em" }}>
-        <span style={{ color: "#0d0d0d" }}>{feature.headingDark}</span>
+        <span style={{ color: "var(--text-heading)" }}>{feature.headingDark}</span>
         <br />
-        <span style={{ color: "rgba(13,13,13,0.3)" }}>{feature.headingMuted}</span>
+        <span style={{ color: "rgba(245,247,250,0.34)" }}>{feature.headingMuted}</span>
       </h3>
-      <p style={{ margin: "0 0 16px", fontSize: isMobile ? "14px" : "15px", lineHeight: 1.65, color: "rgba(0,0,0,0.5)", fontWeight: 400, maxWidth: isMobile ? "100%" : "400px" }}>
+      <p style={{ margin: "0 0 16px", fontSize: isMobile ? "14px" : "15px", lineHeight: 1.65, color: "var(--text-body)", fontWeight: 400, maxWidth: isMobile ? "100%" : "400px" }}>
         {feature.body}
       </p>
-      <a href="https://calendly.com/barak-kuchai/30min" target="_blank" rel="noopener noreferrer" style={{ fontSize: "13px", fontWeight: 500, color: "#0d0d0d", textDecoration: "underline", textUnderlineOffset: "3px", marginBottom: isMobile ? "24px" : "32px", display: "inline-block" }}>
+      <a href="/contact" style={{ fontSize: "13px", fontWeight: 500, color: "var(--text-heading)", textDecoration: "underline", textUnderlineOffset: "3px", marginBottom: isMobile ? "24px" : "32px", display: "inline-block" }}>
         {feature.link}
       </a>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: isMobile ? "8px" : "96px" }}>
@@ -162,9 +162,9 @@ const FeatureRow = ({ feature, index, isMobile }: { feature: (typeof features)[0
   const imagePanel = (
     <div style={{
       width: isMobile ? "100%" : "50%",
-      borderLeft: !isMobile && isEven ? "1px solid #e8e8e8" : "none",
-      borderRight: !isMobile && !isEven ? "1px solid #e8e8e8" : "none",
-      borderTop: isMobile ? "1px solid #e8e8e8" : "none",
+      borderLeft: !isMobile && isEven ? "1px solid var(--border)" : "none",
+      borderRight: !isMobile && !isEven ? "1px solid var(--border)" : "none",
+      borderTop: isMobile ? "1px solid var(--border)" : "none",
     }}>
       <ImagePanel src={feature.image} alt={feature.imageAlt} isMobile={isMobile} />
     </div>
@@ -179,7 +179,7 @@ const FeatureRow = ({ feature, index, isMobile }: { feature: (typeof features)[0
       style={{
         display: "flex",
         flexDirection: isMobile ? "column" : "row",
-        borderTop: index === 0 ? "none" : "1px solid #e8e8e8",
+        borderTop: index === 0 ? "none" : "1px solid var(--border)",
         minHeight: isMobile ? "auto" : "480px",
       }}
     >
@@ -198,9 +198,9 @@ const FeaturesSection = () => {
   const isMobile = useIsMobile();
 
   return (
-    <section id="features" style={{ background: "#f7f5f2", paddingTop: "32px" }}>
+    <section id="features" style={{ background: "var(--bg-primary)", paddingTop: "32px" }}>
       <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
-        <div style={{ background: "#ffffff", border: "1px solid #e8e8e8", overflow: "hidden" }}>
+        <div style={{ background: "var(--bg-card)", border: "1px solid var(--border)", overflow: "hidden" }}>
 
           {/* Section header */}
           <motion.div
@@ -210,14 +210,14 @@ const FeaturesSection = () => {
             transition={{ duration: 0.5, ease }}
             style={{
               padding: isMobile ? "28px 20px" : "40px 48px",
-              borderBottom: "1px solid #e8e8e8",
+              borderBottom: "1px solid var(--border)",
               display: "flex", flexDirection: "column",
               gap: isMobile ? "28px" : "140px",
             }}
           >
             <div>
-              <div style={{ display: "inline-flex", alignItems: "center", border: "1px solid #e8e8e8", borderRadius: "999px", padding: "5px 14px", backgroundColor: "#fbf9f7" }}>
-                <span style={{ fontSize: "12px", fontWeight: 500, color: "rgba(0,0,0,0.45)" }}>Features</span>
+              <div style={{ display: "inline-flex", alignItems: "center", border: "1px solid var(--border)", borderRadius: "999px", padding: "5px 14px", backgroundColor: "var(--bg-chip)" }}>
+                <span style={{ fontSize: "12px", fontWeight: 500, color: "var(--text-muted)" }}>Features</span>
               </div>
             </div>
 
@@ -229,17 +229,17 @@ const FeaturesSection = () => {
               gap: isMobile ? "16px" : "40px",
             }}>
               <h2 style={{ margin: 0, fontSize: isMobile ? "30px" : "52px", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.03em", maxWidth: "620px" }}>
-                <span style={{ color: "#0d0d0d" }}>Built for how tuition</span>
+                <span style={{ color: "var(--text-heading)" }}>Built for how people</span>
                 <br />
-                <span style={{ color: "rgba(13,13,13,0.3)" }}>centres actually work.</span>
+                <span style={{ color: "rgba(245,247,250,0.34)" }}>people actually get hired.</span>
               </h2>
               <p style={{
                 margin: 0, fontSize: isMobile ? "14px" : "18px", lineHeight: 1.65,
-                color: "rgba(0,0,0,0.5)", fontWeight: 400,
+                color: "var(--text-body)", fontWeight: 400,
                 maxWidth: isMobile ? "100%" : "480px",
                 textAlign: isMobile ? "left" : "right", flexShrink: 0,
               }}>
-                Students, teachers, attendance, payments, and parent communication. All managed together, without spreadsheets or WhatsApp chains.
+                One workspace for profile building, CV generation, readiness scoring, outreach, and interview prep, with truthfulness built into the flow.
               </p>
             </div>
           </motion.div>

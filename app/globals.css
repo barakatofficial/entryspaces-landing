@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  /* Ayro-aligned Color System */
-  --ts-dark: #0d0d0d;
-  --ts-dark-2: #292929;
-  --ts-body: #0d0d0d99;
-  --ts-muted: #0d0d0d66;
-  --ts-bg: #fafafa;
-  --ts-surface: #f7f5f2;
-  --ts-surface-2: #f8f8f8;
-  --ts-border: #e8e8e8;
-  --ts-border-md: #d0d0d0;
-  --ts-orange: #ff5900;
-  --ts-orange-alt: #fe5e37;
-  --ts-orange-tint: #fe5e3712;
+  --ts-dark: #010102;
+  --ts-dark-2: #0f1011;
+  --ts-body: rgba(245, 247, 250, 0.78);
+  --ts-muted: rgba(245, 247, 250, 0.52);
+  --ts-bg: #010102;
+  --ts-surface: #0f1011;
+  --ts-surface-2: #141516;
+  --ts-inset: #18191a;
+  --ts-border: rgba(255, 255, 255, 0.08);
+  --ts-border-md: rgba(255, 255, 255, 0.12);
+  --ts-orange: #5e6ad2;
+  --ts-orange-alt: #7680db;
+  --ts-orange-tint: rgba(94, 106, 210, 0.16);
   --ts-green: #3db15e;
   --ts-green-tint: #3db15e12;
-  --ts-white: #ffffff;
+  --ts-white: #f5f7fa;
   --ts-black-10: #0000001a;
 
   /* Application Mappings */
   --bg-primary: var(--ts-bg);
-  --bg-card: var(--ts-white);
+  --bg-card: var(--ts-surface);
   --bg-surface: var(--ts-surface);
-  --text-heading: var(--ts-dark);
+  --bg-elevated: var(--ts-surface-2);
+  --bg-chip: var(--ts-inset);
+  --text-heading: var(--ts-white);
   --text-body: var(--ts-body);
   --text-muted: var(--ts-muted);
   --border: var(--ts-border);
   --border-md: var(--ts-border-md);
   --btn-primary: var(--ts-orange);
-  --btn-secondary: var(--ts-dark);
+  --btn-secondary: var(--ts-surface-2);
 }
 
 @theme inline {
@@ -45,11 +47,93 @@
 }
 
 body {
-  background-color: #f8f8f8;
+  background-color: var(--bg-primary);
   color: var(--text-body);
   font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.shine-btn,
+.shine-btn-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    color 180ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform, box-shadow;
+}
+
+.shine-btn::before,
+.shine-btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0.9;
+}
+
+.shine-btn::after,
+.shine-btn-secondary::after {
+  content: "";
+  position: absolute;
+  top: -35%;
+  left: -75%;
+  width: 52%;
+  height: 170%;
+  pointer-events: none;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 48%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  transition: left 420ms cubic-bezier(0.2, 0, 0, 1), opacity 220ms ease;
+}
+
+.shine-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 30px rgba(94, 106, 210, 0.22);
+}
+
+.shine-btn-secondary {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.shine-btn:hover,
+.shine-btn-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.shine-btn:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 18px 36px rgba(94, 106, 210, 0.28);
+}
+
+.shine-btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: var(--bg-elevated);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 28px rgba(0, 0, 0, 0.22);
+}
+
+.shine-btn:hover::after,
+.shine-btn-secondary:hover::after {
+  left: 135%;
+  opacity: 1;
+}
+
+.shine-btn:active,
+.shine-btn-secondary:active {
+  transform: scale(0.96);
 }
 
 /* Animations */

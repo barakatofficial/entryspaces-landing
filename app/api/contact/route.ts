@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     }
 
     await resend.emails.send({
-      from: 'TuitionSpace Contact <noreply@tuitionspace.co>',
+      from: process.env.CONTACT_FROM_EMAIL || 'Entryspaces Contact <noreply@entryspaces.co>',
       to: process.env.CONTACT_TO_EMAIL!,
       replyTo: email,
       subject: `[Contact] ${topic || 'General enquiry'} — ${name}`,
@@ -21,13 +21,13 @@ export async function POST(req: Request) {
           <h2 style="margin:0 0 24px;font-size:20px;font-weight:700;">New contact form submission</h2>
           <table style="width:100%;border-collapse:collapse;margin-bottom:24px;">
             <tr><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:13px;color:rgba(0,0,0,0.45);width:100px;">Name</td><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:14px;">${name}</td></tr>
-            <tr><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:13px;color:rgba(0,0,0,0.45);">Email</td><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:14px;"><a href="mailto:${email}" style="color:#ff5900;">${email}</a></td></tr>
+            <tr><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:13px;color:rgba(0,0,0,0.45);">Email</td><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:14px;"><a href="mailto:${email}" style="color:#5e6ad2;">${email}</a></td></tr>
             <tr><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:13px;color:rgba(0,0,0,0.45);">Topic</td><td style="padding:10px 0;border-bottom:1px solid #e8e8e8;font-size:14px;">${topic || '—'}</td></tr>
           </table>
           <div style="background:#f7f5f2;border-radius:8px;padding:20px 24px;">
             <p style="margin:0;font-size:14px;line-height:1.7;white-space:pre-wrap;">${message}</p>
           </div>
-          <p style="margin:24px 0 0;font-size:12px;color:rgba(0,0,0,0.35);">Sent via tuitionspace.co/contact — reply directly to this email to respond to ${name}.</p>
+          <p style="margin:24px 0 0;font-size:12px;color:rgba(0,0,0,0.35);">Sent via the Entryspaces contact form — reply directly to this email to respond to ${name}.</p>
         </div>
       `,
     });
