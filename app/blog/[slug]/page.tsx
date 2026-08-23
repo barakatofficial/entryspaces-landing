@@ -4,8 +4,9 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { getPost, getRelatedPosts, posts, type Block } from '@/lib/blog';
+import { APP_SIGN_UP_URL } from '@/lib/links';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://entryspaces.com';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -32,11 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.dateISO,
       authors: [post.author.name],
       tags: post.seo.keywords,
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.seo.title,
       description: post.seo.description,
+      images: ['/opengraph-image'],
     },
   };
 }
@@ -57,7 +60,7 @@ function renderBlock(block: Block, i: number) {
       );
     case 'p':
       return (
-        <p key={i} style={{ margin: '0 0 20px', fontSize: '16px', lineHeight: 1.75, color: 'rgba(0,0,0,0.65)', fontWeight: 400 }}>
+        <p key={i} style={{ margin: '0 0 20px', fontSize: '16px', lineHeight: 1.75, color: 'var(--text-body)', fontWeight: 400 }}>
           {block.text}
         </p>
       );
@@ -65,7 +68,7 @@ function renderBlock(block: Block, i: number) {
       return (
         <ul key={i} style={{ margin: '0 0 24px', paddingLeft: '0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {block.items.map((item, j) => (
-            <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '16px', lineHeight: 1.65, color: 'rgba(0,0,0,0.65)' }}>
+            <li key={j} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', fontSize: '16px', lineHeight: 1.65, color: 'var(--text-body)' }}>
               <div style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: '#5e6ad2', flexShrink: 0, marginTop: '10px' }} />
               {item}
             </li>
@@ -171,13 +174,13 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="blog-mobile-cta" style={{ display: 'none', borderBottom: '1px solid var(--border)' }}>
               <div style={{ padding: '24px 20px', backgroundColor: 'var(--text-heading)' }}>
                 <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--bg-card)', lineHeight: 1.3, letterSpacing: '-0.02em', marginBottom: '8px' }}>
-                  A stronger CV is only half the job.
+                  Your Profile should power more than one CV.
                 </div>
                 <p style={{ margin: '0 0 16px', fontSize: '13px', lineHeight: 1.6, color: 'rgba(255,255,255,0.55)' }}>
-                  Entryspaces helps with the materials and the route into real conversations.
+                  Connect your evidence, Plan and applications in one workspace.
                 </p>
-                <a href="/contact" style={{ display: 'block', textAlign: 'center', padding: '11px 16px', backgroundColor: '#5e6ad2', color: 'var(--bg-card)', fontSize: '13px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
-                  Get started free
+                <a href={APP_SIGN_UP_URL} className="shine-btn" style={{ display: 'block', textAlign: 'center', padding: '11px 16px', backgroundColor: '#5e6ad2', color: '#ffffff', fontSize: '13px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
+                  Build my profile
                 </a>
               </div>
             </div>
@@ -187,7 +190,7 @@ export default async function BlogPostPage({ params }: Props) {
 
               {/* Body */}
               <article style={{ flex: 1, padding: 'clamp(28px, 4vw, 56px) clamp(20px, 4vw, 48px)', maxWidth: '720px', minWidth: 0, boxSizing: 'border-box' }}>
-                <p style={{ margin: '0 0 20px', fontSize: 'clamp(15px, 2vw, 18px)', lineHeight: 1.7, color: 'rgba(0,0,0,0.6)', fontWeight: 400, letterSpacing: '-0.01em' }}>
+                <p style={{ margin: '0 0 20px', fontSize: 'clamp(15px, 2vw, 18px)', lineHeight: 1.7, color: 'var(--text-body)', fontWeight: 400, letterSpacing: 0 }}>
                   {post.description}
                 </p>
                 <div style={{ height: '1px', background: 'var(--border)', margin: '28px 0' }} />
@@ -199,13 +202,13 @@ export default async function BlogPostPage({ params }: Props) {
                 {/* CTA card */}
                 <div style={{ backgroundColor: 'var(--text-heading)', borderRadius: '12px', padding: '28px 24px', marginBottom: '32px' }}>
                   <div style={{ fontSize: '15px', fontWeight: 700, color: 'var(--bg-card)', lineHeight: 1.3, letterSpacing: '-0.02em', marginBottom: '10px' }}>
-                    Better framing. Better outreach.
+                    Build once. Reuse everywhere.
                   </div>
                   <p style={{ margin: '0 0 20px', fontSize: '12px', lineHeight: 1.6, color: 'rgba(255,255,255,0.55)' }}>
-                    Built for people who need help turning real experience into something employers actually notice.
+                    Use one confirmed Profile across roles, applications and interview preparation.
                   </p>
-                  <a href="/contact" style={{ display: 'block', textAlign: 'center', padding: '10px 16px', backgroundColor: '#5e6ad2', color: 'var(--bg-card)', fontSize: '12px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
-                    Get started free
+                  <a href={APP_SIGN_UP_URL} className="shine-btn" style={{ display: 'block', textAlign: 'center', padding: '10px 16px', backgroundColor: '#5e6ad2', color: '#ffffff', fontSize: '12px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
+                    Build my profile
                   </a>
                 </div>
 
@@ -238,11 +241,11 @@ export default async function BlogPostPage({ params }: Props) {
                   Build from what is true.
                 </h2>
                 <p style={{ margin: '0 0 28px', fontSize: '15px', lineHeight: 1.65, color: 'var(--text-body)' }}>
-                  Start with your real experience and shape it into something stronger.
+                  Build a truthful Profile, see where you stand and turn it into a practical next step.
                 </p>
                 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                  <a href="/contact" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 28px', backgroundColor: '#5e6ad2', color: 'var(--bg-card)', fontSize: '14px', fontWeight: 500, textDecoration: 'none', borderRadius: '8px' }}>
-                    Get started free
+                  <a href={APP_SIGN_UP_URL} className="shine-btn" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 28px', backgroundColor: '#5e6ad2', color: '#ffffff', fontSize: '14px', fontWeight: 600, textDecoration: 'none', borderRadius: '8px' }}>
+                    Build my profile
                   </a>
                   <a href="/contact" style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 28px', backgroundColor: 'var(--bg-card)', color: 'var(--text-heading)', fontSize: '14px', fontWeight: 500, textDecoration: 'none', borderRadius: '8px', border: '1px solid var(--border)' }}>
                     Contact us

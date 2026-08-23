@@ -5,13 +5,21 @@ import ContactForm from '@/components/ContactForm';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
-  description: 'Get in touch about Entryspaces. Questions about fit, product direction, or launch plans are welcome.',
+  description: 'Get in touch about Entryspaces, membership, product access or partnerships.',
   alternates: { canonical: '/contact' },
   openGraph: {
     type: 'website',
     title: 'Contact Entryspaces',
-    description: 'Get in touch about Entryspaces. Questions about fit, product direction, or launch plans are welcome.',
+    description: 'Get in touch about Entryspaces, membership, product access or partnerships.',
     siteName: 'Entryspaces',
+    url: '/contact',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Entryspaces career planning and job application workspace' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact Entryspaces',
+    description: 'Get in touch about Entryspaces, membership, product access or partnerships.',
+    images: ['/opengraph-image'],
   },
 };
 
@@ -24,7 +32,7 @@ const channels = [
       </svg>
     ),
     label: 'Contact form',
-    value: 'Tell us what role types and job-seekers you want Entryspaces to help first',
+    value: 'Ask about the product, membership, access or a potential partnership',
     href: '#contact-form',
   },
 ];
@@ -44,13 +52,13 @@ export default function ContactPage() {
                 <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-muted)' }}>Contact</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap' }}>
-                <h1 style={{ margin: 0, fontSize: 'clamp(28px, 5vw, 52px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: '-0.03em' }}>
+                <h1 style={{ margin: 0, fontSize: 'clamp(28px, 5vw, 52px)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 0 }}>
                   <span style={{ color: 'var(--text-heading)' }}>We would love</span>
                   <br />
-                  <span style={{ color: 'rgba(245,247,250,0.34)' }}>to hear from you.</span>
+                  <span style={{ color: 'var(--text-muted)' }}>to hear from you.</span>
                 </h1>
                 <p style={{ margin: 0, fontSize: 'clamp(14px, 2vw, 16px)', lineHeight: 1.65, color: 'var(--text-body)', maxWidth: '400px' }}>
-                  Questions about positioning, launch, or whether Entryspaces fits the users you care about most are all welcome.
+                  Questions about the product, membership, access or partnerships are welcome.
                 </p>
               </div>
             </div>
@@ -89,11 +97,11 @@ export default function ContactPage() {
 
                 {/* Demo CTA card */}
                 <div style={{ backgroundColor: 'var(--bg-elevated)', borderRadius: '12px', padding: '28px 24px', border: '1px solid var(--border)' }}>
-                  <div style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', lineHeight: 1.3, letterSpacing: '-0.02em', marginBottom: '10px' }}>
-                    Shape the next pass.
+                  <div style={{ fontSize: '15px', fontWeight: 700, color: '#ffffff', lineHeight: 1.3, letterSpacing: 0, marginBottom: '10px' }}>
+                    Need help getting started?
                   </div>
                   <p style={{ margin: '0 0 20px', fontSize: '13px', lineHeight: 1.6, color: 'var(--text-body)' }}>
-                    Tell us the job-seekers you want to prioritise and we can keep refining the landing page around them.
+                    Tell us what you are trying to do and where you are getting stuck. We will point you in the right direction.
                   </p>
                   <a
                     href="#contact-form"
@@ -107,7 +115,7 @@ export default function ContactPage() {
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', flexShrink: 0, marginTop: '5px' }} />
                   <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.6, color: 'var(--text-body)' }}>
-                    We read every message and use it to shape what Entryspaces becomes next.
+                    We read every message and will reply as clearly as we can.
                   </p>
                 </div>
               </div>

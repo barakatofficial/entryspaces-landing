@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://entryspaces.com";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -11,22 +11,23 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  applicationName: "Entryspaces",
   title: {
-    default: "Entryspaces — Get Hired Without A Perfect CV",
+    default: "Entryspaces | Career Planning & Job Application Workspace",
     template: "%s | Entryspaces",
   },
   description:
-    "Entryspaces turns real experience, even informal experience, into a strong, honest CV and helps UK job-seekers reach the people who actually hire.",
+    "Build one truthful career profile, follow a practical career plan, and create role-specific CVs, cover letters and job applications with Entryspaces.",
   keywords: [
-    "entry level cv builder UK",
-    "cv help no experience UK",
-    "ai cv builder UK",
-    "job search outreach tool",
-    "career changer cv help",
-    "retail hospitality care job search",
-    "truthful cv builder",
-    "ATS friendly CV UK",
-    "how to get hired without experience",
+    "career planning workspace UK",
+    "job application workspace",
+    "career profile builder",
+    "role specific career plan",
+    "truthful CV and cover letter",
+    "career report and protocol",
+    "application quality review",
+    "job application tracker UK",
+    "interview preparation",
     "Entryspaces",
   ],
   authors: [{ name: "Entryspaces" }],
@@ -40,12 +41,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_GB",
     siteName: "Entryspaces",
-    title: "Entryspaces — A Standout CV And A Direct Line To The People Who Hire",
+    title: "Entryspaces | Plan Your Career. Build Stronger Applications.",
     description:
-      "Build a truthful, ATS-friendly CV from what you've actually done, then reach nearby employers, hiring managers, recruiters, and referrals directly.",
+      "Turn your real experience into one career profile, a practical plan and role-specific applications.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Entryspaces",
@@ -54,18 +55,24 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Entryspaces — Get Hired Without A Perfect CV",
+    title: "Entryspaces | Career Planning & Job Application Workspace",
     description:
-      "Turn real experience into a strong CV, then reach the people who hire directly.",
-    images: ["/og-image.png"],
+      "Build one truthful career profile, follow a practical plan and create stronger role-specific applications.",
+    images: ["/opengraph-image"],
   },
   icons: {
-    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
-    apple: [{ url: "/favicon.ico" }],
+    icon: [
+      { url: "/favicons/favicon.ico", type: "image/x-icon" },
+      { url: "/favicons/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/favicons/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicons/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/favicons/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/favicons/apple-touch-icon.png" }],
   },
-  manifest: "/manifest.json",
+  manifest: "/favicons/site.webmanifest",
   other: {
-    "theme-color": "#15191E",
+    "theme-color": "#010102",
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "default",
     "apple-mobile-web-app-title": "Entryspaces",

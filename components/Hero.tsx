@@ -1,525 +1,82 @@
 "use client";
 
 import { motion } from "motion/react";
+import ProductPreview from "@/components/ProductPreview";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { APP_SIGN_UP_URL } from "@/lib/links";
 
 const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
 
-const GRAIN_URL = `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`;
-
-const Star = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="#5e6ad2">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-  </svg>
-);
-
 const featureCols = [
-  {
-    title: "CV Writing",
-    desc: "We turn real experience, even informal experience, into strong, ATS-friendly CV content.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 00-3-3.87" />
-        <path d="M16 3.13a4 4 0 010 7.75" />
-      </svg>
-    ),
-  },
-  {
-    title: "Readiness Score",
-    desc: "See how strong your application is now, what it could reach, and what to improve next.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
-        <polyline points="16 11 18 13 22 9" />
-      </svg>
-    ),
-  },
-  {
-    title: "Direct Outreach",
-    desc: "Find nearby employers, live roles, hiring managers, recruiters, and referral paths in one workspace.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <path d="M9 11l3 3L22 4" />
-        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
-      </svg>
-    ),
-  },
-  {
-    title: "Interview Prep",
-    desc: "Get a sharper pitch, likely questions, and employer-specific prep before you walk in or apply.",
-    icon: (
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <rect x="1" y="4" width="22" height="16" rx="2" />
-        <line x1="1" y1="10" x2="23" y2="10" />
-      </svg>
-    ),
-  },
+  { title: "One career profile", desc: "Keep your experience and evidence in one place." },
+  { title: "Your Report", desc: "Benchmarked against thousands of CVs and the research behind what actually works." },
+  { title: "Practical next steps", desc: "Know what to work on and why it matters." },
+  { title: "Connected applications", desc: "Keep each vacancy, document and follow-up together." },
 ];
 
-const FeatureStrip = ({ isMobile }: { isMobile: boolean }) => (
-  <div style={{ borderTop: "1px solid var(--border)" }}>
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: isMobile ? "1fr 1fr" : "1fr 1fr 1fr 1fr",
-      }}
-    >
-      {featureCols.map((col, i) => (
-        <div
-          key={col.title}
-          style={{
-            borderLeft: isMobile
-              ? i % 2 === 0
-                ? "none"
-                : "1px solid var(--border)"
-              : i === 0
-                ? "none"
-                : "1px solid var(--border)",
-            borderTop: isMobile && i >= 2 ? "1px solid var(--border)" : "none",
-            padding: isMobile ? "28px 20px" : "48px 28px",
-            backgroundColor: "var(--bg-card)",
-          }}
-        >
-          <div style={{ color: "var(--text-heading)", marginBottom: isMobile ? 20 : 36 }}>
-            {col.icon}
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <h3
-              style={{
-                margin: 0,
-                fontSize: isMobile ? 16 : 20,
-                fontWeight: 600,
-                color: "var(--text-heading)",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              {col.title}
-            </h3>
-            <p
-              style={{
-                margin: 0,
-                fontSize: isMobile ? 13 : 15,
-                lineHeight: 1.6,
-                color: "var(--text-body)",
-              }}
-            >
-              {col.desc}
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-);
-
-const tickerItems = [
-  "Retail",
-  "Hospitality",
-  "Care",
-  "Warehouse",
-  "Office Roles",
-  "Career Change",
-  "First Job",
-  "Return To Work",
-];
-
-const TickerBar = ({ isMobile }: { isMobile: boolean }) => {
-  const doubled = [...tickerItems, ...tickerItems];
+function FeatureStrip({ isMobile }: { isMobile: boolean }) {
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "row",
-        borderTop: "1px solid var(--border)",
-        backgroundColor: "var(--bg-card)",
-        overflow: "hidden",
-      }}
-    >
-      {!isMobile && (
-        <div
-          style={{
-            flexShrink: 0,
-            padding: "32px",
-            width: "200px",
-            borderRight: "1px solid var(--border)",
-            display: "flex",
-            alignItems: "center",
-          }}
-        >
-          <span
-            style={{ fontSize: 13, color: "var(--text-body)", fontWeight: 400 }}
+    <div style={{ borderTop: "1px solid var(--border)" }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)" }}>
+        {featureCols.map((col, index) => (
+          <div
+            key={col.title}
+            style={{
+              padding: isMobile ? "22px 18px" : "32px 28px",
+              borderLeft: isMobile ? (index % 2 ? "1px solid var(--border)" : "none") : index ? "1px solid var(--border)" : "none",
+              borderTop: isMobile && index >= 2 ? "1px solid var(--border)" : "none",
+              background: "var(--bg-card)",
+            }}
           >
-            Built for UK job-seekers.
-          </span>
-        </div>
-      )}
-      <div
-        style={{
-          flex: 1,
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          padding: isMobile ? "20px 0" : "32px 0",
-          maskImage:
-            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            gap: 40,
-            alignItems: "center",
-            animation: "ticker-scroll 24s linear infinite",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {doubled.map((name, i) => (
-            <span
-              key={i}
-              style={{
-                fontSize: 12,
-                fontWeight: 500,
-                color: "var(--text-muted)",
-                letterSpacing: "0.01em",
-                textTransform: "uppercase",
-                flexShrink: 0,
-              }}
-            >
-              {name}
-            </span>
-          ))}
-        </div>
+            <span style={{ display: "block", width: 7, height: 7, marginBottom: isMobile ? 16 : 24, borderRadius: "50%", background: index === 0 ? "#88d89c" : "var(--text-muted)" }} />
+            <h3 style={{ margin: "0 0 6px", fontSize: isMobile ? 14 : 17, fontWeight: 600, color: "var(--text-heading)", letterSpacing: 0 }}>{col.title}</h3>
+            <p style={{ margin: 0, fontSize: isMobile ? 12 : 13, lineHeight: 1.55, color: "var(--text-body)", textWrap: "pretty" }}>{col.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   );
-};
+}
 
-const Hero = () => {
+export default function Hero() {
   const isMobile = useIsMobile();
 
-  const avatars = [
-    { bg: "#E8D5FF", initials: "FJ" },
-    { bg: "#D5E8FF", initials: "CC" },
-    { bg: "#D5FFE8", initials: "RW" },
-    { bg: "#FFE8D5", initials: "LR" },
-  ];
-
   return (
-    <>
-      <style>{`
-        @keyframes ticker-scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-      `}</style>
-
-      <section style={{ background: "var(--bg-primary)", paddingTop: "60px" }}>
-        <div className="mx-auto px-2 md:px-2" style={{ maxWidth: "1380px" }}>
-          <div
-            style={{
-          background: "var(--bg-card)",
-              paddingTop: isMobile ? "64px" : "140px",
-              overflow: "hidden",
-              border: "1px solid var(--border)",
-              borderTop: "none",
-            }}
-          >
-            {/* Centered text content */}
-            <div className="px-5 md:px-0" style={{ textAlign: "center" }}>
-              {/* Social proof pill */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease, delay: 0 }}
-                style={{
-                  marginBottom: "24px",
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-              >
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    background: "var(--bg-chip)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "999px",
-                    padding: "5px 12px 5px 7px",
-                    boxShadow: "0 10px 30px rgba(0,0,0,0.24)",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center" }}>
-                    {avatars.map((av, i) => (
-                      <div
-                        key={i}
-                        style={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: "50%",
-                          backgroundColor: av.bg,
-                          border: "2px solid var(--bg-chip)",
-                          marginLeft: i === 0 ? 0 : -6,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontSize: "7px",
-                          fontWeight: 600,
-                          color: "#010102",
-                          position: "relative",
-                          zIndex: avatars.length - i,
-                          flexShrink: 0,
-                        }}
-                      >
-                        {av.initials}
-                      </div>
-                    ))}
-                  </div>
-                  <div style={{ display: "flex", gap: 1 }}>
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} />
-                    ))}
-                  </div>
-                  <span
-                    style={{
-                      fontSize: "12px",
-                      fontWeight: 500,
-                      color: "var(--text-heading)",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    UK-first&nbsp;&nbsp;·&nbsp;&nbsp;Truthful by design
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease, delay: 0.1 }}
-                style={{
-                  fontWeight: 600,
-                  lineHeight: 1.08,
-                  letterSpacing: "-0.035em",
-                  textAlign: "center",
-                  color: "var(--text-heading)",
-                  margin: "0 0 16px",
-                  fontSize: isMobile ? "32px" : "58px",
-                }}
-              >
-                You've done more than
-                <br />
-                you think. Let's get you hired.
-              </motion.h1>
-
-              {/* Subheadline */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease, delay: 0.2 }}
-                style={{
-                  fontWeight: 400,
-                  lineHeight: 1.65,
-                  color: "var(--text-body)",
-                  textAlign: "center",
-                  maxWidth: "640px",
-                  margin: "0 auto 32px",
-                  fontSize: isMobile ? "14px" : "15px",
-                }}
-              >
-                Entryspaces builds a standout CV from what you've actually done,
-                even if it feels small or informal, then helps you reach the
-                people who hire directly.
-              </motion.p>
-
-              {/* CTAs */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease, delay: 0.3 }}
-              >
-                <div
-                  className="flex flex-col sm:flex-row justify-center"
-                  style={{ gap: "10px", marginBottom: "14px" }}
-                >
-                  <a
-                    href="/contact"
-                    className="shine-btn"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "#5e6ad2",
-                      color: "#FFFFFF",
-                      padding: "12px 22px",
-                      borderRadius: "8px",
-                      fontSize: "14px",
-                      fontWeight: 500,
-                      textDecoration: "none",
-                    }}
-                  >
-                    Build my profile free
-                  </a>
-                  <a
-                    href="#features"
-                    className="shine-btn-secondary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      background: "var(--bg-elevated)",
-                      color: "var(--text-heading)",
-                      padding: "12px 22px",
-                      borderRadius: "8px",
-                      fontSize: "14px",
-                      fontWeight: 500,
-                      textDecoration: "none",
-                      border: "1px solid var(--border)",
-                    }}
-                  >
-                    See how it works
-                  </a>
-                </div>
-                <p
-                  style={{
-                    fontSize: "12px",
-                    color: "var(--text-muted)",
-                    textAlign: "center",
-                    fontWeight: 400,
-                    margin: 0,
-                  }}
-                >
-                  No fake experience. No guesswork.
-                </p>
-              </motion.div>
-            </div>
-
-            {/* App mockup */}
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease, delay: 0.42 }}
-              style={{ marginTop: isMobile ? "32px" : "48px" }}
-            >
-              <div
-                style={{
-                  position: "relative",
-                  height: isMobile ? "220px" : "800px",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: isMobile ? "flex-start" : "center",
-                  paddingTop: isMobile ? "20px" : "0",
-                  overflow: "hidden",
-                }}
-              >
-                {/* Blurred background */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: "-20px",
-                    backgroundImage: "url(/bg-v1.jpeg)",
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    filter: "blur(18px)",
-                    transform: "scale(1.08)",
-                  }}
-                />
-                {/* Grain overlay */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    backgroundImage: GRAIN_URL,
-                    backgroundRepeat: "repeat",
-                    backgroundSize: "200px 200px",
-                    opacity: 0.09,
-                    pointerEvents: "none",
-                    zIndex: 1,
-                  }}
-                />
-                {/* Dashboard screenshot */}
-                <div
-                  style={{
-                    position: "relative",
-                    zIndex: 2,
-                    width: "100%",
-                    maxWidth: "1180px",
-                    padding: "0 16px",
-                  }}
-                >
-                  <img
-                    src="/dashbaord-v1.png"
-                    alt="Entryspaces workspace preview"
-                    style={{
-                      width: "100%",
-                      height: "auto",
-                      display: "block",
-                      borderRadius: 0,
-                      boxShadow: "0 8px 60px rgba(0,0,0,0.22)",
-                    }}
-                  />
-                </div>
-              </div>
+    <section style={{ background: "var(--bg-primary)", paddingTop: 60 }}>
+      <div className="mx-auto px-2" style={{ maxWidth: 1380 }}>
+        <div style={{ paddingTop: isMobile ? 66 : 120, overflow: "hidden", background: "var(--bg-card)", border: "1px solid var(--border)", borderTop: "none" }}>
+          <div className="px-5 md:px-0" style={{ textAlign: "center" }}>
+            <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease }} style={{ display: "flex", justifyContent: "center", marginBottom: 24 }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 13px", borderRadius: 999, background: "var(--bg-chip)", boxShadow: "0 0 0 1px rgba(255,255,255,0.08)", fontSize: 12, color: "var(--text-body)" }}>
+                <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#88d89c" }} />
+                One profile for every role
+              </span>
             </motion.div>
 
-            {/* Feature strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease, delay: 0.55 }}
-            >
-              <FeatureStrip isMobile={isMobile} />
-            </motion.div>
+            <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease, delay: 0.08 }} style={{ maxWidth: 850, margin: "0 auto 18px", fontSize: isMobile ? 36 : 68, fontWeight: 650, lineHeight: 1.04, letterSpacing: 0, color: "var(--text-heading)", textWrap: "balance" }}>
+              Plan your career. <span style={{ color: "var(--text-muted)" }}>Apply with clarity.</span>
+            </motion.h1>
 
-            {/* Ticker bar */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, ease, delay: 0.65 }}
-            >
-              <TickerBar isMobile={isMobile} />
+            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease, delay: 0.16 }} style={{ maxWidth: 620, margin: "0 auto 30px", fontSize: isMobile ? 15 : 17, lineHeight: 1.65, color: "var(--text-body)", textWrap: "pretty" }}>
+              Turn your real experience into one Profile, get a Report on exactly where you stand, and follow a Protocol built around it.
+            </motion.p>
+
+            <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease, delay: 0.24 }} className="flex flex-col sm:flex-row justify-center" style={{ gap: 10 }}>
+              <a href={APP_SIGN_UP_URL} className="shine-btn" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "12px 24px", borderRadius: 8, background: "var(--btn-primary)", color: "#fff", fontSize: 14, fontWeight: 600, textDecoration: "none" }}>Build my profile</a>
+              <a href="#how-it-works" className="shine-btn-secondary" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "12px 24px", borderRadius: 8, background: "var(--bg-elevated)", color: "var(--text-heading)", boxShadow: "0 0 0 1px rgba(255,255,255,0.08)", fontSize: 14, fontWeight: 500, textDecoration: "none" }}>See how it works</a>
             </motion.div>
           </div>
-        </div>
-      </section>
-    </>
-  );
-};
 
-export default Hero;
+          <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease, delay: 0.34 }} style={{ marginTop: isMobile ? 38 : 52 }}>
+            <div className="hero-product-stage">
+              <div className="hero-product-glow" />
+              <div className="hero-product-frame"><ProductPreview variant="protocol" /></div>
+            </div>
+          </motion.div>
+
+          <FeatureStrip isMobile={isMobile} />
+        </div>
+      </div>
+    </section>
+  );
+}

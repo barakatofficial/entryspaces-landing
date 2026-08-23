@@ -17,21 +17,19 @@ const jsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "An AI get-hired workspace that builds a standout, truthful CV from real experience and helps job-seekers reach the people who hire directly.",
-  offers: [
-    {
-      "@type": "Offer",
-      name: "Free",
-      price: "0.00",
+    "A career planning and job application workspace that connects one reusable Profile, a Report on your role fit and application quality, a Protocol of practical next steps, application materials and interview preparation.",
+  offers: {
+    "@type": "Offer",
+    name: "Entryspaces membership",
+    price: "14.99",
+    priceCurrency: "GBP",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: "14.99",
       priceCurrency: "GBP",
+      billingDuration: "P1M",
     },
-    {
-      "@type": "Offer",
-      name: "Pro",
-      price: "12.00",
-      priceCurrency: "GBP",
-    },
-  ],
+  },
 };
 
 export default function Home() {
@@ -49,10 +47,10 @@ export default function Home() {
           <Hero />
           <ProblemSection />
           <FeaturesSection />
+          <BlogSection />
           <TestimonialsSection />
           <PricingSection />
           <FAQSection />
-          <BlogSection />
           <CTARevealSection />
         </main>
       </div>
