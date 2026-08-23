@@ -5,7 +5,7 @@ import { MEMBERSHIP_PRICE } from '@/lib/links';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'The terms that govern your use of Entryspaces, provided by Kuchai Studio Ltd.',
+  description: 'The terms that govern your use of Entryspaces.',
   alternates: { canonical: '/terms' },
   robots: { index: true, follow: true },
 };
@@ -18,7 +18,7 @@ type Block =
   | { type: 'ul'; items: string[] };
 
 const sections: Block[] = [
-  { type: 'p', text: `These Terms of Service ("Terms") govern your access to and use of Entryspaces, including entryspaces.com and the application at app.entryspaces.com (together, the "Service"), provided by Kuchai Studio Ltd, a company registered in England and Wales, company number [insert Companies House registration number], registered office at [insert registered office address] ("Kuchai Studio", "Entryspaces", "we", "us" or "our").` },
+  { type: 'p', text: `These Terms of Service ("Terms") govern your access to and use of Entryspaces, including entryspaces.com and the application at app.entryspaces.com (together, the "Service"), provided by Entryspaces ("we", "us" or "our"). Entryspaces is not currently operated through a registered limited company.` },
   { type: 'p', text: 'By creating an account or otherwise using the Service, you agree to be bound by these Terms and by our Privacy Policy. If you do not agree, do not use the Service.' },
 
   { type: 'h2', text: '1. Eligibility' },
@@ -88,7 +88,7 @@ const sections: Block[] = [
   ]},
 
   { type: 'h2', text: '11. Indemnity' },
-  { type: 'p', text: 'You agree to indemnify and hold Kuchai Studio Ltd, its officers, employees and agents harmless from and against any claims, damages, liabilities, costs and expenses (including reasonable legal fees) arising out of or related to: your breach of these Terms; Your Content, including any false, inaccurate or fabricated information you submit to a third party; your misuse of the Service; or your violation of any law or the rights of a third party.' },
+  { type: 'p', text: 'You agree to indemnify and hold Entryspaces and its agents harmless from and against any claims, damages, liabilities, costs and expenses (including reasonable legal fees) arising out of or related to: your breach of these Terms; Your Content, including any false, inaccurate or fabricated information you submit to a third party; your misuse of the Service; or your violation of any law or the rights of a third party.' },
 
   { type: 'h2', text: '12. Suspension and termination' },
   { type: 'ul', items: [
@@ -119,9 +119,7 @@ const sections: Block[] = [
   { type: 'h2', text: '17. Contact and complaints' },
   { type: 'p', text: 'We aim to resolve any complaint promptly and fairly. Please contact us at:' },
   { type: 'ul', items: [
-    'Kuchai Studio Ltd',
-    '[insert registered office address]',
-    'Company number: [insert Companies House registration number]',
+    'Entryspaces',
     'Email: [insert contact email]',
   ]},
 ];

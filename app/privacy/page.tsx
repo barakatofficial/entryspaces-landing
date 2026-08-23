@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Kuchai Studio Ltd collects, uses and protects your personal data on Entryspaces.',
+  description: 'How Entryspaces collects, uses and protects your personal data.',
   alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
 };
@@ -18,18 +18,16 @@ type Block =
   | { type: 'ul'; items: string[] };
 
 const sections: Block[] = [
-  { type: 'p', text: `This Privacy Policy explains how Kuchai Studio Ltd ("Kuchai Studio", "Entryspaces", "we", "us" or "our") collects, uses, shares and protects personal data when you use the Entryspaces website and application (together, the "Service"). It applies to visitors of entryspaces.com and to registered users of the Entryspaces workspace at app.entryspaces.com.` },
+  { type: 'p', text: `This Privacy Policy explains how Entryspaces ("we", "us" or "our") collects, uses, shares and protects personal data when you use the Entryspaces website and application (together, the "Service"). It applies to visitors of entryspaces.com and to registered users of the Entryspaces workspace at app.entryspaces.com.` },
   { type: 'p', text: 'Please read this policy alongside our Terms of Service. If you do not agree with this policy, please do not use the Service.' },
 
   { type: 'h2', text: '1. Who we are' },
-  { type: 'p', text: 'Entryspaces is operated by Kuchai Studio Ltd, a company registered in England and Wales.' },
+  { type: 'p', text: 'Entryspaces is not currently operated through a registered limited company.' },
   { type: 'ul', items: [
-    'Company name: Kuchai Studio Ltd',
-    'Company number: [insert Companies House registration number]',
-    'Registered office: [insert registered office address]',
+    'Trading name: Entryspaces',
     'Contact for privacy matters: [insert privacy contact email, e.g. privacy@entryspaces.com]',
   ]},
-  { type: 'p', text: 'Kuchai Studio Ltd is the data controller responsible for your personal data. We have not appointed a statutory Data Protection Officer, as this is not currently required for our size and type of processing; the contact above handles all data protection enquiries.' },
+  { type: 'p', text: 'We are the data controller responsible for your personal data. We have not appointed a statutory Data Protection Officer, as this is not currently required for our size and type of processing; the contact above handles all data protection enquiries.' },
 
   { type: 'h2', text: '2. Age requirement' },
   { type: 'p', text: 'The Service is intended for people aged 16 and over. We do not knowingly offer accounts to, or collect personal data from, anyone under the age of 16. By creating an account you confirm that you are at least 16 years old. If we become aware that we hold personal data from someone under 16 without an appropriate lawful basis, we will delete it promptly. If you believe a child under 16 has provided us with personal data, please contact us using the details above.' },
@@ -89,7 +87,7 @@ const sections: Block[] = [
     'Stripe, to process subscription payments',
     'Third-party AI service providers, to help generate Reports, Protocols and draft application materials',
   ]},
-  { type: 'p', text: 'We may also disclose personal data where required by law, to protect the rights, safety or property of Kuchai Studio Ltd, our users or others, or in connection with a merger, acquisition or sale of business assets — in which case we will notify you before your data becomes subject to a different privacy policy.' },
+  { type: 'p', text: 'We may also disclose personal data where required by law, to protect the rights, safety or property of Entryspaces, our users or others, or in connection with a merger, acquisition or sale of business assets — in which case we will notify you before your data becomes subject to a different privacy policy.' },
   { type: 'p', text: 'We never send your Profile, Report or application materials to a prospective employer, recruiter or any other third party unless you take an explicit action to do so (for example, submitting or exporting an application).' },
 
   { type: 'h2', text: '7. International data transfers' },
@@ -131,9 +129,7 @@ const sections: Block[] = [
   { type: 'h2', text: '14. Contact us' },
   { type: 'p', text: 'If you have any questions about this Privacy Policy or how we handle your personal data, please contact:' },
   { type: 'ul', items: [
-    'Kuchai Studio Ltd',
-    '[insert registered office address]',
-    'Company number: [insert Companies House registration number]',
+    'Entryspaces',
     'Email: [insert privacy contact email]',
   ]},
 ];

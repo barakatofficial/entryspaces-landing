@@ -20,7 +20,7 @@ export default function Footer() {
           <div style={{ flex: 1, display: "grid", gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(3, 1fr)", gap: isMobile ? "38px 22px" : 44 }}>{columns.map((column) => <div key={column.title}><h3 style={{ margin: "0 0 18px", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.08em", color: "#fff" }}>{column.title}</h3><nav style={{ display: "flex", flexDirection: "column", gap: 4 }}>{column.links.map((link) => <a key={link.label} href={link.href} style={{ minHeight: 40, display: "flex", alignItems: "center", fontSize: 13, color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>{link.label}</a>)}</nav></div>)}</div>
         </div>
         <div style={{ padding: "22px 0 28px", borderTop: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", gap: 12 }}>
-          <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.35)" }}>© 2026 Kuchai Studio Ltd. All rights reserved.</p>
+          <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.35)" }}>© 2026 Entryspaces. All rights reserved.</p>
           <div style={{ display: "flex", gap: 18 }}>
             <Link href="/privacy" style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", textDecoration: "none" }}>Privacy Policy</Link>
             <Link href="/terms" style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", textDecoration: "none" }}>Terms of Service</Link>
