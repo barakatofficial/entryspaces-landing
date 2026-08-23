@@ -120,7 +120,7 @@ const sections: Block[] = [
   { type: 'p', text: 'We aim to resolve any complaint promptly and fairly. Please contact us at:' },
   { type: 'ul', items: [
     'Entryspaces',
-    'Email: [insert contact email]',
+    'Email: entryspaces@outlook.com',
   ]},
 ];
 

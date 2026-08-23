@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import ProductPreview from "@/components/ProductPreview";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { APP_SIGN_UP_URL } from "@/lib/links";
 
@@ -70,7 +69,11 @@ export default function Hero() {
           <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, ease, delay: 0.34 }} style={{ marginTop: isMobile ? 38 : 52 }}>
             <div className="hero-product-stage">
               <div className="hero-product-glow" />
-              <div className="hero-product-frame"><ProductPreview variant="protocol" /></div>
+              <div className="hero-product-frame">
+                <div className="product-preview">
+                  <img src="/protocol.png" alt="Entryspaces Protocol workspace" style={{ width: "100%", display: "block" }} />
+                </div>
+              </div>
             </div>
           </motion.div>
 

@@ -25,7 +25,7 @@ const sections: Block[] = [
   { type: 'p', text: 'Entryspaces is not currently operated through a registered limited company.' },
   { type: 'ul', items: [
     'Trading name: Entryspaces',
-    'Contact for privacy matters: [insert privacy contact email, e.g. privacy@entryspaces.com]',
+    'Contact for privacy matters: entryspaces@outlook.com',
   ]},
   { type: 'p', text: 'We are the data controller responsible for your personal data. We have not appointed a statutory Data Protection Officer, as this is not currently required for our size and type of processing; the contact above handles all data protection enquiries.' },
 
@@ -130,7 +130,7 @@ const sections: Block[] = [
   { type: 'p', text: 'If you have any questions about this Privacy Policy or how we handle your personal data, please contact:' },
   { type: 'ul', items: [
     'Entryspaces',
-    'Email: [insert privacy contact email]',
+    'Email: entryspaces@outlook.com',
   ]},
 ];
 

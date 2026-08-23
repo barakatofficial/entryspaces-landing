@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import ProductPreview, { type ProductPreviewVariant } from "@/components/ProductPreview";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
 const ease: [number, number, number, number] = [0.25, 0.1, 0.25, 1];
@@ -12,7 +11,7 @@ const features: {
   muted: string;
   body: string;
   bullets: string[];
-  visual: ProductPreviewVariant;
+  image: string;
 }[] = [
   {
     eyebrow: "Profile",
@@ -20,7 +19,7 @@ const features: {
     muted: "Use it for every role.",
     body: "Upload a CV or answer guided questions. Entryspaces turns your confirmed experience and evidence into one reusable Profile — the foundation your Report and Protocol are built from.",
     bullets: ["Works with or without an existing CV", "Includes informal work, projects and responsibilities"],
-    visual: "profile",
+    image: "/profile.png",
   },
   {
     eyebrow: "Report",
@@ -28,7 +27,7 @@ const features: {
     muted: "Not a guess. A benchmark.",
     body: "Entryspaces compares your Profile and your application materials against thousands of CVs and cover letters, and against research from across hiring, recruitment and career progression. It separates who you are as a candidate from how your CV and cover letter currently present that case.",
     bullets: ["Benchmarked, not guessed", "Candidate Position and Application Quality measured separately"],
-    visual: "report",
+    image: "/report.png",
   },
   {
     eyebrow: "Protocol",
@@ -36,7 +35,7 @@ const features: {
     muted: "One useful step at a time.",
     body: "Protocol takes the priorities from your Report and schedules the next actions across your materials, evidence and search.",
     bullets: ["Generated from your Report, not a generic checklist", "Updates as your Profile, Report and applications change"],
-    visual: "protocol",
+    image: "/protocol.png",
   },
   {
     eyebrow: "Applications",
@@ -44,7 +43,7 @@ const features: {
     muted: "From vacancy to interview.",
     body: "Paste a public vacancy URL. Entryspaces compares it against your Profile and Report, tailors a separate application, and tracks the outcome.",
     bullets: ["Truthful CV and cover-letter tailoring", "Submission, follow-up and interview preparation"],
-    visual: "opportunity",
+    image: "/opprutunities.png",
   },
 ];
 
@@ -99,7 +98,9 @@ export default function FeaturesSection() {
 
             const visualPanel = (
               <div style={{ width: isMobile ? "100%" : "50%", minHeight: isMobile ? 300 : 500, padding: isMobile ? 18 : 40, display: "flex", alignItems: "center", overflow: "hidden", background: "var(--bg-elevated)", borderLeft: !isMobile && index % 2 === 0 ? "1px solid var(--border)" : "none", borderRight: !isMobile && index % 2 !== 0 ? "1px solid var(--border)" : "none", borderTop: isMobile ? "1px solid var(--border)" : "none" }}>
-                <ProductPreview variant={feature.visual} compact />
+                <div className="product-preview">
+                  <img src={feature.image} alt={`Entryspaces ${feature.eyebrow} screen`} style={{ width: "100%", display: "block" }} />
+                </div>
               </div>
             );
 
