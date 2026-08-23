@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 
+const CONTACT_EMAIL = 'entryspaces@outlook.com';
+
 type Field = { name: string; email: string; topic: string; message: string };
 const empty: Field = { name: '', email: '', topic: '', message: '' };
 
@@ -41,28 +43,17 @@ export default function ContactForm() {
   const [fields, setFields] = useState<Field>(empty);
   const [focused, setFocused] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
 
   const set = (k: keyof Field) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setFields((f) => ({ ...f, [k]: e.target.value }));
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
-      });
-      if (!res.ok) throw new Error('Failed');
-      setSubmitted(true);
-      setFields(empty);
-    } catch {
-      alert('Something went wrong. Please try again in a moment.');
-    } finally {
-      setSubmitting(false);
-    }
+    const subject = `[Contact] ${fields.topic || 'General enquiry'} — ${fields.name}`;
+    const body = `Name: ${fields.name}\nEmail: ${fields.email}\nTopic: ${fields.topic || '—'}\n\n${fields.message}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setSubmitted(true);
+    setFields(empty);
   };
 
   const borderFor = (name: string) => ({ ...inputBase, borderColor: focused === name ? '#5e6ad2' : 'var(--border)' });
@@ -75,9 +66,9 @@ export default function ContactForm() {
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
-        <h2 style={{ margin: '0 0 12px', fontSize: '24px', fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--text-heading)' }}>Message sent.</h2>
+        <h2 style={{ margin: '0 0 12px', fontSize: '24px', fontWeight: 700, letterSpacing: '-0.025em', color: 'var(--text-heading)' }}>Opening your email app…</h2>
         <p style={{ margin: '0 0 28px', fontSize: '15px', lineHeight: 1.65, color: 'var(--text-body)' }}>
-          Thanks for reaching out. We usually reply within a few hours during business days.
+          A new email addressed to {CONTACT_EMAIL} should now be open — just hit send. If nothing opened, email us directly at {CONTACT_EMAIL}.
         </p>
         <button
           onClick={() => setSubmitted(false)}
@@ -151,24 +142,21 @@ export default function ContactForm() {
       <div>
         <button
           type="submit"
-          disabled={submitting}
           style={{
             display: 'inline-flex', alignItems: 'center', gap: '8px',
-            padding: '13px 28px', backgroundColor: submitting ? 'rgba(94,106,210,0.6)' : '#5e6ad2',
+            padding: '13px 28px', backgroundColor: '#5e6ad2',
             color: '#ffffff', fontSize: '14px', fontWeight: 600,
-            border: 'none', borderRadius: '8px', cursor: submitting ? 'not-allowed' : 'pointer',
+            border: 'none', borderRadius: '8px', cursor: 'pointer',
             transition: 'opacity 0.15s', fontFamily: 'inherit',
           }}
         >
-          {submitting ? 'Sending…' : 'Send message'}
-          {!submitting && (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          )}
+          Send message
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
         </button>
         <p style={{ margin: '12px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
-          We usually reply within a few hours on business days.
+          Opens your email app with a message pre-filled to {CONTACT_EMAIL}.
         </p>
       </div>
     </form>

@@ -9,6 +9,20 @@ import BlogSection from '@/components/BlogSection';
 import CTARevealSection from '@/components/CTARevealSection';
 import ScrollToTop from '@/components/ScrollToTop';
 import Footer from '@/components/Footer';
+import { faqs } from '@/lib/faq';
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,6 +52,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       {/* Content sits above the sticky footer */}
       <div style={{ position: "relative", zIndex: 1, background: "var(--bg-primary)" }}>
