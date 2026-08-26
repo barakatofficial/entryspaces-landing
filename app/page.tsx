@@ -34,12 +34,12 @@ const jsonLd = {
     "A career planning and job application workspace that connects one reusable Profile, a Report on your role fit and application quality, a Protocol of practical next steps, application materials and interview preparation.",
   offers: {
     "@type": "Offer",
-    name: "Entryspaces membership",
-    price: "14.99",
+    name: "Entryspaces subscription — special offer",
+    price: "11.99",
     priceCurrency: "GBP",
     priceSpecification: {
       "@type": "UnitPriceSpecification",
-      price: "14.99",
+      price: "11.99",
       priceCurrency: "GBP",
       billingDuration: "P1M",
     },

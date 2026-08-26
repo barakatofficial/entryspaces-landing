@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { MEMBERSHIP_PRICE } from '@/lib/links';
+import { SPECIAL_OFFER_PRICE, STANDARD_PRICE } from '@/lib/links';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -51,11 +51,11 @@ const sections: Block[] = [
 
   { type: 'h2', text: '5. Subscription, fees and payment' },
   { type: 'ul', items: [
-    `Entryspaces is offered as a paid membership, currently ${MEMBERSHIP_PRICE} per month, billed in advance and charged automatically each billing period until you cancel.`,
+    `Entryspaces is offered as a single paid subscription — there are no feature tiers and no free plan. The standard price is ${STANDARD_PRICE} per month. We currently offer a special price of ${SPECIAL_OFFER_PRICE} per month, which you retain for as long as your subscription remains continuously active. Subscriptions are billed in advance and charged automatically each billing period until you cancel.`,
     'You will typically build and confirm your initial Profile before your paid subscription begins and the full workspace opens.',
     'Payments are processed securely by Stripe. We do not store your full card details.',
-    'You can cancel your subscription at any time through your account settings or by contacting us. Cancellation takes effect at the end of your current billing period, and we do not provide partial refunds for the unused portion of a billing period except where required by law.',
-    'We do not currently offer a free trial or annual plan. We may change our pricing or plans in future; where a price change would affect your existing subscription, we will give you reasonable notice before it takes effect.',
+    'You can cancel your subscription at any time through your account settings, through Stripe, or by contacting us. Cancellation takes effect at the end of your current billing period, and we do not provide partial refunds for the unused portion of a billing period except where required by law.',
+    'We do not currently offer a free trial, free plan or annual plan. We may change our standard or special pricing in future; where a price change would affect your existing subscription, we will give you reasonable notice before it takes effect. If your subscription lapses or is cancelled, resubscribing may be at the standard price or a different current offer.',
     'Under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, you may have a statutory right to cancel a digital service within 14 days without giving a reason. By choosing to access and start using the workspace (rather than waiting out the 14 days), you acknowledge and expressly agree that this cancellation right ends once you have started using the Service, in accordance with those Regulations.',
     'If a payment fails, we may suspend your access to the paid workspace until the outstanding amount is settled.',
   ]},
